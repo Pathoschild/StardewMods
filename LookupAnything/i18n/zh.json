@@ -1,4 +1,4 @@
-﻿{
+{
     /*************************************************
     ** Generic translations (通用翻译)
     *************************************************/
@@ -34,7 +34,7 @@
     "generic.show-x-results": "显示 {{count}} 个结果",
 
     // types (类别)
-    "type.achievement": "Achievement", // TODO
+    "type.achievement": "成就", // TODO
     "type.building": "建筑",
     "type.bush": "灌木丛",
     "type.fruit-tree": "果树",
@@ -82,7 +82,7 @@
     "bundle-area.boiler-room": "锅炉房",
     "bundle-area.vault": "地下室",
     "bundle-area.bulletin-board": "布告栏",
-    "bundle-area.abandoned-joja-mart": "废弃的乔家超市",
+    "bundle-area.abandoned-joja-mart": "废弃 Joja 超市",
 
     // shop names (商店名称)
     "shop.adventure-guild": "探险家公会",
@@ -115,20 +115,20 @@
     "data.item.box.description": "打碎之后可以获得各种物品。",
 
     // location names (地点名称)
-    "location.beach.east-pier": "海滩（码头东侧）",
+    "location.beach.east-pier": "{{locationName}}（码头东侧）",
     "location.bugLand": "突变虫穴",
-    "location.desert.topPond": "沙漠池塘",
+    "location.desert.topPond": "{{locationName}}（北侧池塘）",
     "location.farmCave": "农场洞穴",
     "location.farmHouse": "农舍",
-    "location.forest.island-tip": "煤矿森林（河流小岛南端）",
-    "location.forest.lake": "煤矿森林（湖泊）",
-    "location.forest.river": "煤矿森林（河流）",
+    "location.forest.island-tip": "{{locationName}}（大岛南端附近的河流）",
+    "location.forest.lake": "{{locationName}}（湖泊）",
+    "location.forest.river": "{{locationName}}（河流）",
     "location.HarveyRoom": "哈维的房间",
     "location.LeoTreeHouse": "树屋",
     "location.SandyHouse": "绿洲",
     "location.SebastianRoom": "塞巴斯蒂安的房间",
     "location.submarine": "夜市潜艇",
-    "location.town.northmost-bridge": "鹈鹕镇（北部桥区）",
+    "location.town.northmost-bridge": "{{locationName}}（最北端的桥）",
     "location.undergroundMine": "矿井",
     "location.undergroundMine.level": "矿井层数：{{level}}",
     "location.witchSwamp": "女巫的沼泽",
@@ -143,7 +143,7 @@
     "location.islandWest.freshwater": "姜岛西部（淡水）",
     "location.islandWest.ocean": "姜岛西部（海洋）",
 
-    "location.fish-area": "{{locationName}} ({{areaName}})",
+    "location.fish-area": "{{locationName}}（{{areaName}}）",
     "location.unknown-fish-area": "{{locationName}}（钓鱼区 {{id}}）",
 
 
@@ -166,7 +166,7 @@
 
     "condition.item-context-tag": "{{item}}有{{tags}}标签",
     "condition.item-context-tags": "{{item}}有{{tags}}标签",
-    "condition.item-context-tag.value": "'{{tag}}'", // the format of each context tag in the list (each context tag isn't translated) (列表中每个上下文标签的格式 (每个上下文标签没有翻译))
+    "condition.item-context-tag.value": "“{{tag}}”", // the format of each context tag in the list (each context tag isn't translated) (列表中每个上下文标签的格式 (每个上下文标签没有翻译))
 
     "condition.item-edibility.edible": "{{item}}是可食用的",
     "condition.item-edibility.min": "{{item}}的可食用性大于等于{{min}}",
@@ -183,12 +183,12 @@
     *********/
     // TODO
     // labels
-    "achievement.unlocked": "Unlocked",
-    "achievement.hat-shop": "Hat shop",
+    "achievement.unlocked": "已解锁",
+    "achievement.hat-shop": "帽子店",
 
     // values
-    "achievement.hat-shop.hats-added": "These hats are added to the Hat Mouse shop when the achievement is unlocked:",
-    "achievement.hat-shop.no-hats-added": "No hats are unlocked by this achievement.",
+    "achievement.hat-shop.hats-added": "解锁该成就后，以下帽子会加入帽子鼠商店：",
+    "achievement.hat-shop.no-hats-added": "该成就不会解锁任何帽子。",
 
 
     /*********
@@ -386,7 +386,7 @@
     "item.number-owned.summary": "你目前拥有的总数为{{count}}",
     "item.number-owned-flavored.summary": "你目前拥有{{count}}个{{name}}（总共拥有{{baseCount}}个{{baseName}}）", // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these" (例如，"你目前拥有5个鲟鱼籽（总共拥有20个鱼籽）")
     "item.number-crafted.summary": "你已制造{{count}}个此物",
-    "item.internal-id.summary": "{{itemId}}（全局唯一'限定性ID'：{{qualifiedItemId}}）",
+    "item.internal-id.summary": "{{itemId}}（全局唯一“限定性 ID”：{{qualifiedItemId}}）",
 
 
     /*********
@@ -436,7 +436,7 @@
     "item.fish-spawn-rules.extended-family-quest-active": "“大家族”任务正在进行",
     "item.fish-spawn-rules.locations": "地点：{{locations}}",
     "item.fish-spawn-rules.locations-by-season.label": "地点：",
-    "item.fish-spawn-rules.locations-by-season.season-locations": "{{season}}: {{locations}}",
+    "item.fish-spawn-rules.locations-by-season.season-locations": "{{season}}：{{locations}}",
     "item.fish-spawn-rules.season-any": "任何季节",
     "item.fish-spawn-rules.season-list": "季节：{{seasons}}",
     "item.fish-spawn-rules.time": "一天中出现时间： {{times}}",
@@ -733,7 +733,7 @@
     "data-mining.name.map-location": "原始数据（位置）",
 
     // TODO
-    "data-mining.section-pinned": "Pinned", // 'pinned' section has notable values (i.e. it's pinned at the top of the list)
+    "data-mining.section-pinned": "已固定", // 'pinned' section has notable values (i.e. it's pinned at the top of the list)
 
 
     /*************************************************
@@ -820,7 +820,7 @@
     "config.show-invalid-recipes.name": "显示无效配方",
     "config.show-invalid-recipes.desc": "是否显示含有错误物品的配方。",
     "config.target-redirection.name": "目标重定向",
-    "config.target-redirection.desc": "游戏在某些情况下会生成一个暂时的替身来指代某个目标。比如，矿井中的阿比盖尔实际上只是一个暂时的npc，导致查询时并不会显示阿比盖尔的信息。开启该选项后，才能显示阿比盖尔的真正信息。",
+    "config.target-redirection.desc": "游戏在某些情况下会生成一个暂时的替身来指代某个目标。比如，矿井中的阿比盖尔实际上只是一个暂时的 NPC，导致查询时并不会显示阿比盖尔的信息。开启该选项后，才能显示阿比盖尔的真正信息。",
     "config.scroll-amount.name": "滚动值",
     "config.scroll-amount.desc": "每次上下滚动时移动的像素数。",
 
@@ -832,10 +832,10 @@
     "config.toggle-lookup.desc": "自定义查询快捷键",
 
     // TODO
-    "config.toggle-lookup-on-double-click.name": "Toggle lookup on double click",
-    "config.toggle-lookup-on-double-click.description": "Whether to toggle the lookup UI by clicking the left mouse button twice. This looks up the tapped position if possible.",
-    "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap",
-    "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.",
+    "config.toggle-lookup-on-double-click.name": "双击鼠标左键切换查询界面",
+    "config.toggle-lookup-on-double-click.description": "是否通过点击两次鼠标左键来开关查询界面。若可行，会查询点击的位置。",
+    "config.toggle-lookup-on-double-tap.name": "双击屏幕切换查询界面",
+    "config.toggle-lookup-on-double-tap.description": "是否通过点按两次屏幕来开关查询界面。若可行，会查询点按的位置。",
     "config.toggle-search.name": "搜索",
     "config.toggle-search.desc": "自定义搜索快捷键",
     "config.scroll-up.name": "向上滚动",
