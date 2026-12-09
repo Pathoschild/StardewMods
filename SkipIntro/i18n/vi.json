@@ -1,0 +1,11 @@
+{
+    /*********
+     ** Generic Mod Config Menu UI
+     *********/
+    "config.skip-to.name": "Chuyển thẳng đến",
+    "config.skip-to.tooltip": "Màn hình sẽ chuyển thẳng đến khi vào game. Mặc định là Màn hình chính.",
+    "config.skip-to.values.title-menu": "Màn hình chính",
+    "config.skip-to.values.load-menu": "Tải bản lưu",
+    "config.skip-to.values.join-coop": "Tham gia Co-op",
+    "config.skip-to.values.host-coop": "Tạo phòng Co-op"
+}
