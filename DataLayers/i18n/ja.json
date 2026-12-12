@@ -1,4 +1,4 @@
-﻿{
+{
     /*********
     ** Data Layers UI
     *********/
@@ -6,10 +6,9 @@
     // Note for translators:
     //   This layer chooses what to show based on the context (e.g. "Auto (Buildable)" when placing a building).
     //   {{layerName}} is one of the layer name translations below.
-    // TODO
-    "auto.name": "Auto",
-    "auto.name-active": "Auto ({{layerName}})",
-    "auto.name-inactive": "Auto (nothing to show)",
+    "auto.name": "自動",
+    "auto.name-active": "自動（{{layerName}}）",
+    "auto.name-inactive": "自動（表示する情報なし）",
 
     // accessible
     "accessible.name": "移動可能",
@@ -25,68 +24,66 @@
     "buildable.not-buildable": "建築できない",
 
     // coverage: bee houses
-    "bee-houses.name": "範囲: 蜂の巣",
-    "bee-houses.range": "花の範囲",
+    "bee-houses.name": "ハチの巣箱の範囲",
+    "bee-houses.range": "花の影響範囲",
 
     // coverage: bombs
-    // TODO
-    "bombs.name": "Coverage: Bombs",
-    "bombs.dig": "Dig Radius",
-    "bombs.explosion": "Destroy Object Radius",
-    "bombs.shockwave": "Shockwave Radius",
+    "bombs.name": "爆弾の範囲",
+    "bombs.dig": "地面を掘り起こす範囲",
+    "bombs.explosion": "物を壊す範囲",
+    "bombs.shockwave": "衝撃波の範囲",
 
     // coverage: Junimo huts
-    "junimo-huts.name": "範囲: ジュニモ小屋",
+    "junimo-huts.name": "ジュニモ小屋の範囲",
     "junimo-huts.can-harvest": "収穫できる",
     "junimo-huts.cannot-harvest": "収穫できない",
 
     // coverage: scarecrows
-    "scarecrows.name": "範囲: カカシ",
+    "scarecrows.name": "カカシの範囲",
     "scarecrows.protected": "守られている",
     "scarecrows.exposed": "範囲外",
 
     // coverage: sprinklers
-    "sprinklers.name": "範囲: スプリンクラー",
+    "sprinklers.name": "スプリンクラーの範囲",
     "sprinklers.covered": "範囲内",
-    "sprinklers.dry-crops": "乾いた作物",
+    "sprinklers.dry-crops": "水が届かない作物",
 
     // crops: harvest
-    "crop-harvest.name": "作物: 収穫可能",
+    "crop-harvest.name": "作物の収穫状況",
     "crop-harvest.ready": "収穫可能",
-    "crop-harvest.not-ready": "収穫不可能",
-    "crop-harvest.not-enough-time-or-dead": "成長日数不足、枯れている",
+    "crop-harvest.not-ready": "成長中",
+    "crop-harvest.not-enough-time-or-dead": "収穫までの日数が足りない、または枯れている",
 
     // crops: watered
-    "crop-water.name": "作物: 水やり",
-    "crop-water.watered": "潤った作物",
-    "crop-water.dry": "乾いた作物",
+    "crop-water.name": "作物の水やり状況",
+    "crop-water.watered": "水やり済み",
+    "crop-water.dry": "水やり前",
 
     // crops: water for paddy crops
-    "crop-paddy-water.name": "作物: 水田の栽培処理",
-    "crop-paddy-water.in-range": "かんがい栽培",
-    "crop-paddy-water.not-in-range": "通常栽培",
+    "crop-paddy-water.name": "水田作物への水の供給",
+    "crop-paddy-water.in-range": "水辺の範囲内",
+    "crop-paddy-water.not-in-range": "水辺の範囲外",
 
     // crops: fertilized
-    "crop-fertilizer.name": "作物: 肥料",
+    "crop-fertilizer.name": "作物の肥料",
     "crop-fertilizer.fertilizer": "肥料",
     "crop-fertilizer.retaining-soil": "保水土",
     "crop-fertilizer.speed-gro": "グングンノビール",
     "crop-fertilizer.multiple": "複数の肥料",
 
     // fishing depth
-    // TODO
-    "fishing-depth.name": "Fishing Depth",
-    "fishing-depth.one": "Next to shore",
-    "fishing-depth.two": "Two",
-    "fishing-depth.three": "Three",
-    "fishing-depth.four": "Four",
-    "fishing-depth.max": "Max depth",
+    "fishing-depth.name": "釣りの深さ",
+    "fishing-depth.one": "岸のすぐそば",
+    "fishing-depth.two": "深さ2",
+    "fishing-depth.three": "深さ3",
+    "fishing-depth.four": "深さ4",
+    "fishing-depth.max": "最大の深さ",
 
     // machine processing
     "machines.name": "加工設備",
     "machines.empty": "空",
-    "machines.processing": "処理中",
-    "machines.finished": "処理終了",
+    "machines.processing": "加工中",
+    "machines.finished": "加工完了",
 
     // tile grid
     "grid.name": "タイルグリッド",
@@ -111,37 +108,35 @@
     "config.show-grid.name": "グリッド表示",
     "config.show-grid.desc": "レイヤーが開いているときにタイルグリッドを表示する。",
 
-    "config.combine-borders.name": "重なったボーダーを組み合わせる",
-    "config.combine-borders.desc": "同じ色の2つのグループが重なっている場合、それぞれのボーダーではなく、組み合わされたエッジの周りに1つのボーダーを描く。",
+    "config.combine-borders.name": "重なる輪郭線をまとめる",
+    "config.combine-borders.desc": "同じ色の範囲が重なるとき、範囲をまとめて外周に1本の輪郭線を表示します。",
 
     "config.color-scheme.name": "配色",
     "config.color-scheme.desc": "適用する配色で、すべてのデータレイヤー全体の色を変更する。",
     "config.color-schemes.default": "標準の色",
 
-    // TODO
-    "config.legend-alpha-on-hover.name": "Legend opacity on hover",
-    "config.legend-alpha-on-hover.desc": "How see-through the legend info box should be when the cursor is over it, as a value between 0 (transparent) and 1 (opaque).",
+    "config.legend-alpha-on-hover.name": "カーソルを重ねたときの凡例の不透明度",
+    "config.legend-alpha-on-hover.desc": "カーソルが凡例の上にあるときの不透明度を、0（透明）から1（不透明）の範囲で指定します。",
 
     // main controls
     "config.toggle-layer-key.name": "データレイヤーの切り替え",
     "config.toggle-layer-key.desc": "データレイヤーのオーバーレイを表示または非表示にするキー。",
 
     "config.prev-layer-key.name": "前のレイヤー",
-    "config.prev-layer-key.desc": "利用可能なデータレイヤーを循環させるキー。",
+    "config.prev-layer-key.desc": "表示できるレイヤーを逆順に切り替えるキーです。",
 
     "config.next-layer-key.name": "次のレイヤー",
-    "config.next-layer-key.desc": "利用可能なデータレイヤーを循環させるキー。",
+    "config.next-layer-key.desc": "表示できるレイヤーを順に切り替えるキーです。",
 
     // data layers
     "config.layer-enabled.name": "有効",
     "config.layer-enabled.desc": "このレイヤーをゲーム内で利用可能にする。",
 
-    // TODO
-    "config.layer-enabled-for-auto-layer.name": "Enabled for '{{autoLayerName}}' layer",
-    "config.layer-enabled-for-auto-layer.desc": "Whether this layer can be shown automatically when you select the '{{autoLayerName}}' layer (even if it's otherwise disabled).",
+    "config.layer-enabled-for-auto-layer.name": "「{{autoLayerName}}」で表示する",
+    "config.layer-enabled-for-auto-layer.desc": "「{{autoLayerName}}」を選んだときに、このレイヤーを自動で表示できるようにします。このレイヤー自体が無効でも適用されます。",
 
-    "config.layer-update-on-view-change.name": "適時更新",
-    "config.layer-update-on-view-change.desc": "「1秒あたりの更新数」の設定に関係なく、ワールドの新しい部分が視界に入ったときに描画レイヤー情報を更新するかどうか。",
+    "config.layer-update-on-view-change.name": "表示範囲が変わったときに更新する",
+    "config.layer-update-on-view-change.desc": "画面に新しい範囲が入ったとき、1秒あたりの更新数にかかわらずレイヤーを更新します。",
 
     "config.layer-updates-per-second.name": "1秒あたりの更新数",
     "config.layer-updates-per-second.desc": "レイヤーを表示する際の更新頻度を1秒あたりの数値で指定する。デフォルトより高い値を設定すると、ラグが発生する可能性があります。標準は{{defaultValue}}。",
@@ -153,7 +148,6 @@
     /*********
     ** Iconic Framework icon
     *********/
-    // TODO
-    "icon.toggle-data-layers.name": "Data Layers",
-    "icon.toggle-data-layers.desc": "Toggle Data Layers"
+    "icon.toggle-data-layers.name": "データレイヤー",
+    "icon.toggle-data-layers.desc": "データレイヤーの表示を切り替えます。"
 }
