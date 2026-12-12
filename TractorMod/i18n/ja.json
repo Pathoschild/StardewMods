@@ -1,4 +1,4 @@
-﻿{
+{
     /*********
     ** Tractor
     *********/
@@ -62,7 +62,7 @@
 
 
     /****
-    ** Audio
+    ** Audio options
     ****/
     "config.tractor-sounds.name": "エンジン音",
     "config.tractor-sounds.tooltip": "トラクター乗車中に再生する効果音。セーブをリロードするまで変更が完全に反映されない場合があります。標準は{{defaultValue}}。",
@@ -73,12 +73,11 @@
     "config.tractor-volume.name": "エンジン音の音量",
     "config.tractor-volume.tooltip": "トラクターの効果音の音量レベル。標準は{{defaultValue}}%。",
 
-    // TODO
-    "config.tool-use-sounds-limit.name": "Tool Use Sounds",
-    "config.tool-use-sounds-limit.tooltip": "When applying a tool to many tiles around the tractor, which tool sounds should be played. The default option is '{{defaultOption}}'. Note that '{{unlimitedOption}}' may cause errors if the '{{distanceOption}}' option is too high, due to playing too many sounds at once.",
-    "config.tool-use-sounds-limit.value.Default": "default",
-    "config.tool-use-sounds-limit.value.OncePerTick": "first tile applied",
-    "config.tool-use-sounds-limit.value.Unlimited": "play every sound (not recommended)",
+    "config.tool-use-sounds-limit.name": "道具の使用音",
+    "config.tool-use-sounds-limit.tooltip": "トラクターの周囲で複数のマスに道具を使ったときに、どの使用音を再生するかを設定します。初期設定は「{{defaultOption}}」です。「{{distanceOption}}」の値が大きいと、「{{unlimitedOption}}」では一度に多くの音が鳴り、エラーが起きることがあります。",
+    "config.tool-use-sounds-limit.value.Default": "標準",
+    "config.tool-use-sounds-limit.value.OncePerTick": "最初に処理したマスのみ",
+    "config.tool-use-sounds-limit.value.Unlimited": "すべての使用音を再生（非推奨）",
 
 
     /****
@@ -93,12 +92,11 @@
     "config.hold-to-activate-key.name": "長押しで起動",
     "config.hold-to-activate-key.tooltip": "設定した場合、トラクターはこのボタンを押している間だけアクションをします。何も指定しない場合、乗車中は自動でアクションをする。",
 
-    // TODO
-    "config.increase-distance-key.name": "Increase Distance",
-    "config.increase-distance-key.tooltip": "Temporarily increase the distance at which tools are applied around the tractor by one, up to the recommended maximum of {{maxRecommendedValue}} tiles. This applies until you reload the save.",
+    "config.increase-distance-key.name": "作業範囲を広げる",
+    "config.increase-distance-key.tooltip": "トラクターの作業範囲を一時的に1マス広げます。推奨上限は{{maxRecommendedValue}}マスです。セーブデータを読み直すと元に戻ります。",
 
-    "config.reduce-distance-key.name": "Reduce Distance",
-    "config.reduce-distance-key.tooltip": "Temporarily reduce the distance at which tools are applied around the tractor by one, down to the recommended minimum of 1 tile. This applies until you reload the save.",
+    "config.reduce-distance-key.name": "作業範囲を狭める",
+    "config.reduce-distance-key.tooltip": "トラクターの作業範囲を一時的に1マス狭めます。推奨下限は1マスです。セーブデータを読み直すと元に戻ります。",
 
 
     /****
@@ -172,9 +170,8 @@
     "config.clear-debris.name": "障害物の除去",
     "config.clear-debris.tooltip": "雑草、枝、おおきな切り株、おおきな丸太などを除去する。",
 
-    // TODO
-    "config.clear-mine-stones.name": "Break Mine Stones",
-    "config.clear-mine-stones.tooltip": "Whether to break stones in the mine.",
+    "config.clear-mine-stones.name": "鉱山の石を壊す",
+    "config.clear-mine-stones.tooltip": "鉱山の石を壊すかを設定します。",
 
     "config.clear-weeds.name": "雑草の除去",
     "config.clear-weeds.tooltip": "雑草を除去する。",
@@ -197,7 +194,6 @@
 
     "config.clear-dirt-with-fertilizer.name": "肥料をまいた耕地を埋め戻す",
     "config.clear-dirt-with-fertilizer.tooltip": "肥料をまいた耕地を埋め戻す",
-
 
     /****
     ** Mining
@@ -266,7 +262,6 @@
     /*********
     ** Iconic Framework icon
     *********/
-    // TODO
     "icon.summon-tractor.name": "Tractor Mod",
-    "icon.summon-tractor.desc": "Summon Tractor"
+    "icon.summon-tractor.desc": "トラクターを呼ぶ"
 }
