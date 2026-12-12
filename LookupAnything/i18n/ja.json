@@ -1,4 +1,4 @@
-﻿{
+{
     /*************************************************
     ** Generic translations
     *************************************************/
@@ -34,7 +34,7 @@
     "generic.show-x-results": "{{count}}個（詳細確認）",
 
     // types
-    "type.achievement": "Achievement", // TODO
+    "type.achievement": "実績",
     "type.building": "建物",
     "type.bush": "茂み",
     "type.fruit-tree": "果樹",
@@ -51,7 +51,7 @@
     "quality.iridium": "イリジウム",
 
     // item names shown in recipes
-    "item.wild-seeds": "Wild Seeds (Any)", // TODO
+    "item.wild-seeds": "野生のタネ（いずれか）",
 
     // NPC friendship
     "friendship-status.friendly": "仲良し",
@@ -62,12 +62,11 @@
     "friendship-status.kicked-out": "追い出した",
 
     // custom content (shows which mod added an item, NPC, etc)
-    // TODO
-    "added-by-mod": "Added by mod",
+    "added-by-mod": "追加元MOD",
     "added-by-mod.summary": "{{modName}}",
 
     // internal ID
-    "internal-id": "Internal ID", // TODO
+    "internal-id": "内部ID",
 
 
     /*************************************************
@@ -116,20 +115,20 @@
     "data.item.box.description": "壊すと色々なアイテムが手に入る",
 
     // location names
-    "location.beach.east-pier": "ビーチ（東の桟橋）",
+    "location.beach.east-pier": "{{locationName}}（東の桟橋）",
     "location.bugLand": "ミュータントバグのすみか",
-    "location.desert.topPond": "砂漠の池",
+    "location.desert.topPond": "{{locationName}}（北の池）",
     "location.farmCave": "牧場の洞窟",
     "location.farmHouse": "自宅",
-    "location.forest.island-tip": "森の川（南の小島の南端）",
-    "location.forest.lake": "森の池",
-    "location.forest.river": "森の川",
-    "location.HarveyRoom": "Harvey's Room", // TODO
-    "location.LeoTreeHouse": "Treehouse", // TODO
-    "location.SandyHouse": "Oasis", // TODO
-    "location.SebastianRoom": "Sebastian's Room", // TODO
+    "location.forest.island-tip": "{{locationName}}（大きな島の南端付近の川）",
+    "location.forest.lake": "{{locationName}}（池）",
+    "location.forest.river": "{{locationName}}（川）",
+    "location.HarveyRoom": "ハーヴィーの部屋",
+    "location.LeoTreeHouse": "ツリーハウス",
+    "location.SandyHouse": "オアシス",
+    "location.SebastianRoom": "セバスチャンの部屋",
     "location.submarine": "夜の市 潜水艦",
-    "location.town.northmost-bridge": "ペリカンタウン（北端の橋）",
+    "location.town.northmost-bridge": "{{locationName}}（いちばん北の橋）",
     "location.undergroundMine": "鉱山",
     "location.undergroundMine.level": "鉱山{{level}}階",
     "location.witchSwamp": "魔女の沼",
@@ -155,15 +154,15 @@
 
     "condition-or-context-tag.negate": "（{{value}}以外の）",
 
-    "condition.day-of-month": "on specific days ({{days}})", // TODO
-    "condition.day-of-month.even": "even days", // TODO
-    "condition.day-of-month.odd": "odd days", // TODO
+    "condition.day-of-month": "特定の日（{{days}}）",
+    "condition.day-of-month.even": "偶数日",
+    "condition.day-of-month.odd": "奇数日",
 
     "condition.item-type.input": "原料",
     "condition.item-type.target": "対象",
 
     "condition.raw-context-tag": "コンテキストタグ「{{tag}}」",
-    "condition.raw-condition": "処理「{{tag}}」",
+    "condition.raw-condition": "条件式「{{tag}}」",
 
     "condition.item-context-tag": "{{item}}がコンテンキストタグ{{tags}}",
     "condition.item-context-tags": "{{item}}がコンテンキストタグ{{tags}}",
@@ -182,14 +181,13 @@
     /*********
     ** Achievement lookups
     *********/
-    // TODO
     // labels
-    "achievement.unlocked": "Unlocked",
-    "achievement.hat-shop": "Hat shop",
+    "achievement.unlocked": "解除済み",
+    "achievement.hat-shop": "帽子屋",
 
     // values
-    "achievement.hat-shop.hats-added": "These hats are added to the Hat Mouse shop when the achievement is unlocked:",
-    "achievement.hat-shop.no-hats-added": "No hats are unlocked by this achievement.",
+    "achievement.hat-shop.hats-added": "この実績を解除すると、ネズミの帽子屋に次の帽子が並びます。",
+    "achievement.hat-shop.no-hats-added": "この実績で追加される帽子はありません。",
 
 
     /*********
@@ -203,7 +201,7 @@
     "animal.produce-ready": "回収可能",
     "animal.growth": "成長",
     "animal.sells-for": "売値",
-    "animal.golden-cracker": "Golden animal cracker", // also used for fish ponds // TODO
+    "animal.golden-cracker": "金の動物ビスケット", // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "昨日エサを食べることができなかった",
@@ -212,8 +210,8 @@
     "animal.complaints.no-heater": "冬なのにヒーターがない",
     "animal.complaints.not-petted": "まだなでられていない",
     "animal.complaints.wild-animal-attack": "夜に野生動物に襲われた",
-    "animal.golden-cracker.none": "None. Add a golden animal cracker to double produced items.", // TODO
-    "animal.golden-cracker.applied": "Applied; produced items are doubled.", // TODO
+    "animal.golden-cracker.none": "未使用。金の動物ビスケットを与えると、生産物の数が2倍になります。",
+    "animal.golden-cracker.applied": "使用済み。生産物の数が2倍になります。",
 
 
     /*********
@@ -222,7 +220,7 @@
     // labels
     "building.animals": "動物",
     "building.construction": "建設",
-    "building.construction-costs": "Construction costs", // TODO
+    "building.construction-costs": "建設費用",
     "building.feed-trough": "給餌台",
     "building.horse": "馬",
     "building.horse-location": "馬の場所",
@@ -334,8 +332,8 @@
     "crop.summary.drops-X-to-Y": " {{min}}-{{max}}個収穫可能（{{percent}}%の確率で追加の収穫）",
     "crop.summary.harvest-once": " 植えてから{{daysToFirstHarvest}}日後に収穫可能",
     "crop.summary.harvest-multi": " 植えてから{{daysToFirstHarvest}}日後に収穫可能。また{{daysToNextHarvests}}日毎に再収穫可能",
-    "crop.summary.farming-xp": "gives +{{amount}} farming XP per harvest", // TODO
-    "crop.summary.foraging-xp": "gives +{{amount}} foraging XP per harvest", // TODO
+    "crop.summary.farming-xp": "収穫するたびに農業経験値 +{{amount}}",
+    "crop.summary.foraging-xp": "収穫するたびに採取経験値 +{{amount}}",
     "crop.summary.seasons": " {{seasons}}に成長する",
     "crop.summary.sells-for": " {{price}}で売れる",
     "crop.harvest.too-late": "次の収穫には間に合わない（{{date}}で収穫可能になるため）",
@@ -352,7 +350,7 @@
     "item.dislikes-this": "これが嫌いな人",
     "item.hates-this": "これが大嫌いな人",
     "item.needed-for": "要求されるもの",
-    "item.flavor": "Flavor", // TODO // links to the flavor item (e.g. 'Blueberry' for Blueberry Wine)
+    "item.flavor": "風味", // links to the flavor item (e.g. 'Blueberry' for Blueberry Wine)
     "item.number-owned": "所有数",
     "item.number-cooked": "調理数",
     "item.number-crafted": "作成数",
@@ -369,15 +367,15 @@
     "item.contents.partial": "{{time}}で{{name}}",
     "item.undiscovered-gift-taste": "{{count}}人に贈っていない",
     "item.undiscovered-gift-taste-appended": ", 他{{count}}人に贈っていない",
-    "item.needed-for.community-center": "コミュニティーセンター({{bundles}}）",
+    "item.needed-for.community-center": "公民館（{{bundles}}）",
     "item.needed-for.full-shipment": "実績：満タン出荷箱（一つ出荷）",
-    "item.needed-for.monoculture": "monoculture achievement (ship {{count}} more)", // TODO
-    "item.needed-for.polyculture": "実績：混作農業（{{count}}個出荷）",
+    "item.needed-for.monoculture": "実績：単作農業（あと{{count}}個出荷）",
+    "item.needed-for.polyculture": "実績：混作農業（あと{{count}}個出荷）",
     "item.needed-for.full-collection": "実績：コンプリートコレクション（博物館に一つ寄付）",
     "item.needed-for.gourmet-chef": "実績：グルメマスター（{{recipes}}を調理する）",
     "item.needed-for.craft-master": "実績：クラフトマスター（{{recipes}}を作成する）",
-    "item.needed-for.quests": "進行中の依頼：({{quests}}）",
-    "item.needed-for.trash-bear": "trash bear (deliver one)", // TODO
+    "item.needed-for.quests": "進行中のクエスト（{{quests}}）",
+    "item.needed-for.trash-bear": "ゴミグマ（1個渡す）",
     "item.unknown-recipes": "未知のレシピ：{{count}}個",
     "item.sells-to.shipping-box": "出荷箱",
     "item.recipes-for-ingredient.entry": "{{name}}（{{count}}個必要）",
@@ -385,9 +383,9 @@
     "item.recipes-for-machine.same-as-input": "原料と同じ", // e.g. crystalarium produces same item that was put in
     "item.recipes-for-machine.too-complex": "情報が多すぎるため表示することができない",
     "item.number-owned.summary": "{{count}}個持っている",
-    "item.number-owned-flavored.summary": "you own {{count}} ({{name}}) or {{baseCount}} ({{baseName}}) of these", // TODO // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
+    "item.number-owned-flavored.summary": "所持数は{{name}}が{{count}}個、{{baseName}}が{{baseCount}}個", // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
     "item.number-crafted.summary": "{{count}}個作成した",
-    "item.internal-id.summary": "{{itemId}} (globally unique 'qualified ID': {{qualifiedItemId}})", // TODO
+    "item.internal-id.summary": "{{itemId}}（全体で一意の修飾ID：{{qualifiedItemId}}）",
 
 
     /*********
@@ -434,7 +432,7 @@
     // values
     "item.fish-spawn-rules.min-fishing-level": "必要釣りレベル：{{level}}",
     "item.fish-spawn-rules.not-caught-yet": "まだ釣った事がない（釣れるのは一度だけです）",
-    "item.fish-spawn-rules.extended-family-quest-active": "\"Extended Family\" quest active", // TODO
+    "item.fish-spawn-rules.extended-family-quest-active": "「大家族」のクエスト進行中",
     "item.fish-spawn-rules.locations": "場所：{{locations}}",
     "item.fish-spawn-rules.locations-by-season.label": "場所：",
     "item.fish-spawn-rules.locations-by-season.season-locations": "{{season}}：{{locations}}",
@@ -443,7 +441,7 @@
     "item.fish-spawn-rules.time": "釣れる時間：{{times}}",
     "item.fish-spawn-rules.weather-sunny": "天気：晴れ",
     "item.fish-spawn-rules.weather-rainy": "天気：雨",
-    "item.uncaught-fish": "{{count}} uncaught fish", // TODO
+    "item.uncaught-fish": "まだ釣っていない魚：{{count}}種",
 
 
     /*********
@@ -528,7 +526,7 @@
     "npc.neutral-gifts": "普通の贈り物",
     "npc.dislikes-gifts": "嫌いな贈り物",
     "npc.hates-gifts": "大嫌いな贈り物",
-    "npc.schedule": "Today's schedule", // TODO
+    "npc.schedule": "今日の行動予定",
 
     // values
     "npc.can-romance.married": "あなたと結婚しました！", // < turns into a heart
@@ -538,12 +536,12 @@
     "npc.friendship.need-points": "次のハートまで{{count}}ポイント必要",
     "npc.undiscovered-gift-taste": "{{count}}個の贈った事のないアイテム",
     "npc.unowned-gift-taste": "{{count}}個のアイテムは未所有",
-    "npc.schedule.current-position": "Currently at {{locationName}} ({{x}}, {{y}}).", // TODO
-    "npc.schedule.no-entries": "No schedule loaded.", // TODO
-    "npc.schedule.not-following-schedule": "Currently not following a schedule. This usually means the NPC is doing special behaviors (e.g. at the movie theater).", //  TODO
-    "npc.schedule.entry": "{{time}}: walk to {{locationName}} ({{x}}, {{y}}).", // TODO
-    "npc.schedule.farmhand.unknown-position": "Currently in an unknown location on the host.", // TODO
-    "npc.schedule.farmhand.unknown-schedule": "In multiplayer, NPCs are managed by the host so their schedule isn't available.", // TODO
+    "npc.schedule.current-position": "現在地は{{locationName}}（{{x}}、{{y}}）。",
+    "npc.schedule.no-entries": "行動予定が読み込まれていません。",
+    "npc.schedule.not-following-schedule": "現在、行動予定に従っていません。映画館にいるときなど、特殊な行動中にこうなることがあります。",
+    "npc.schedule.entry": "{{time}}：{{locationName}}（{{x}}、{{y}}）へ歩いて移動。",
+    "npc.schedule.farmhand.unknown-position": "ホスト側での現在地は不明です。",
+    "npc.schedule.farmhand.unknown-schedule": "マルチプレイではNPCをホストが管理するため、行動予定を表示できません。",
 
 
     /*********
@@ -668,13 +666,13 @@
     "tile.title": "マップタイル ({{x}}, {{y}})",
     "tile.description": "マップでのタイル位置です 設定で有効化されたので表示しています",
     "tile.map-name": "マップ名",
-    "tile.map-properties": "Map properties", // TODO
-    "tile.layer-tile": "{{layer}} tile", // TODO
+    "tile.map-properties": "マップのプロパティ",
+    "tile.layer-tile": "{{layer}}レイヤーのタイル",
     "tile.layer-tile-none": "タイル",
 
     // values
-    "tile.map-properties.value": "{{name}}: {{value}}", // TODO
-    "tile.layer-tile.appearance": "index {{index}} from tilesheet '{{tilesheetId}}' (path: '{{tilesheetPath}}')", // TODO
+    "tile.map-properties.value": "{{name}}：{{value}}",
+    "tile.layer-tile.appearance": "タイルシート「{{tilesheetId}}」のインデックス{{index}}（パス：「{{tilesheetPath}}」）",
     "tile.layer-tile.blend-mode": "ブレンド方法: {{value}}",
     "tile.layer-tile.index-property": "インデックスプロパティ: {{name}}: {{value}}",
     "tile.layer-tile.tile-property": "プロパティ: {{name}}: {{value}}",
@@ -729,42 +727,39 @@
     /*********
     ** Data mining fields
     *********/
-    // TODO
-    "data-mining.name": "Raw data",
-    "data-mining.name.map-tile": "Raw data (map tile)",
-    "data-mining.name.map-location": "Raw data (location)",
+    "data-mining.name": "元データ",
+    "data-mining.name.map-tile": "元データ（マップタイル）",
+    "data-mining.name.map-location": "元データ（場所）",
 
-    "data-mining.section-pinned": "Pinned", // 'pinned' section has notable values (i.e. it's pinned at the top of the list)
+    "data-mining.section-pinned": "ピン留め", // 'pinned' section has notable values (i.e. it's pinned at the top of the list)
 
 
     /*************************************************
     ** Search UI
     *************************************************/
     // screen reader text
-    // TODO
-    "search-menu.screen-reader.instructions": "Lookup Anything search menu. Search box selected. Enter text to search.",
-    "search-menu.screen-reader.search-results": "Search box. {{count}} results found for \"{{search}}\". Navigate down for results.",
-    "search-menu.screen-reader.search-no-results": "Search box. No results found for \"{{search}}\".",
-    "search-menu.screen-reader.search-empty": "Search box. Currently empty.",
-    "search-menu.screen-reader.result": "{{name}} ({{type}}).",
+    "search-menu.screen-reader.instructions": "Lookup Anythingの検索メニューです。検索欄が選択されています。検索する文字を入力してください。",
+    "search-menu.screen-reader.search-results": "検索欄。「{{search}}」の検索結果が{{count}}件あります。下に移動すると検索結果を確認できます。",
+    "search-menu.screen-reader.search-no-results": "検索欄。「{{search}}」の検索結果はありません。",
+    "search-menu.screen-reader.search-empty": "検索欄。まだ何も入力されていません。",
+    "search-menu.screen-reader.result": "{{name}}（{{type}}）。",
 
 
     /*************************************************
     ** Generic Mod Config Menu UI
     *************************************************/
     // appearance
-    // TODO
-    "config.title.appearance": "Appearance",
+    "config.title.appearance": "表示",
 
-    "config.theme.name": "Visual theme",
-    "config.theme.desc": "The appearance to apply for the lookup and search menu.",
+    "config.theme.name": "画面テーマ",
+    "config.theme.desc": "調査画面と検索メニューの見た目を変更します。",
 
-    "config.theme.values.Parchment": "Parchment",
+    "config.theme.values.Parchment": "羊皮紙",
     "config.theme.values.Joja": "Joja",
-    "config.theme.values.MenuBox_Border": "Menu box (border)",
-    "config.theme.values.MenuBox_Inset": "Menu box (inset)",
-    "config.theme.values.MenuBox_Raised": "Menu box (raised)",
-    "config.theme.values.Plain": "Plain",
+    "config.theme.values.MenuBox_Border": "メニュー枠（縁取り）",
+    "config.theme.values.MenuBox_Inset": "メニュー枠（くぼみ）",
+    "config.theme.values.MenuBox_Raised": "メニュー枠（浮き出し）",
+    "config.theme.values.Plain": "シンプル",
 
     "config.force-full-screen.name": "フルスクリーン表示",
     "config.force-full-screen.desc": "メニューを画面中央ではなく、フルスクリーンで表示。これは主に、データマイニングのフィールドを表示するときに便利です。",
@@ -772,8 +767,8 @@
     // progression mode
     "config.title.progression": "プログレッションモード",
 
-    "config.progression.show-uncaught-fish-spawn-rules.name": "Show uncaught fish spawn rules", // TODO
-    "config.progression.show-uncaught-fish-spawn-rules.desc": "Whether to show spawn conditions for fish you haven't caught yet.", // TODO
+    "config.progression.show-uncaught-fish-spawn-rules.name": "まだ釣っていない魚の出現条件を表示",
+    "config.progression.show-uncaught-fish-spawn-rules.desc": "まだ釣ったことのない魚が出現する条件を表示するか設定します。",
 
     "config.progression.show-unknown-gift-tastes.name": "未知の贈り物の好みを表示",
     "config.progression.show-unknown-gift-tastes.desc": "ゲーム内でまだ知らない贈り物の好みを表示する。",
@@ -820,8 +815,8 @@
     "config.tile-lookups.desc": "マップタイルを検索対象に含める。",
     "config.data-mining-fields.name": "データマイニングのフィールドを表示",
     "config.data-mining-fields.desc": "データマイニングに役立つライブデータを表示するかどうか（確認結果の下部に別フィールドとして表示される）。これは上級者向けの機能であり、一般的なプレーヤーを対象としたものではありません。",
-    "config.show-invalid-recipes.name": "Show invalid recipes", // TODO
-    "config.show-invalid-recipes.desc": "Whether to show recipes which require or produce broken items.", // TODO
+    "config.show-invalid-recipes.name": "無効なレシピを表示",
+    "config.show-invalid-recipes.desc": "無効なアイテムを素材に使う、または作成結果に含むレシピを表示するか設定します。",
     "config.target-redirection.name": "ターゲットのリダイレクト",
     "config.target-redirection.desc": "場合によっては、ゲームは別のエンティティを表すために一時的なエンティティを生成する。例えば、鉱山にいるアビゲイルは実際には「AbigailMine」という名前の仮のNPCなので、そこで彼女を調べてもアビゲイルの情報は表示されません。このオプションを有効にすると、Lookup Anythingが代わりにオリジナルのアビゲイルを調べます。",
     "config.scroll-amount.name": "スクロール量",
@@ -833,13 +828,10 @@
     "config.hide-on-key-up.desc": "確認キーを押した状態から離した時に、確認UIを非表示にする。",
     "config.toggle-lookup.name": "確認キー",
     "config.toggle-lookup.desc": "マウスカーソルを合わせた状態で、確認画面を表示するキー設定。",
-
-    // TODO
-    "config.toggle-lookup-on-double-click.name": "Toggle lookup on double click",
-    "config.toggle-lookup-on-double-click.description": "Whether to toggle the lookup UI by clicking the left mouse button twice. This looks up the tapped position if possible.",
-    "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap",
-    "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.",
-
+    "config.toggle-lookup-on-double-click.name": "ダブルクリックで調査画面を切り替える",
+    "config.toggle-lookup-on-double-click.description": "マウスの左ボタンを2回押すと、調査画面の表示を切り替えます。調査できる場合は、クリックした位置を調べます。",
+    "config.toggle-lookup-on-double-tap.name": "ダブルタップで調査画面を切り替える",
+    "config.toggle-lookup-on-double-tap.description": "画面を2回タップすると、調査画面の表示を切り替えます。調査できる場合は、タップした位置を調べます。",
     "config.toggle-search.name": "検索キー",
     "config.toggle-search.desc": "検索画面を表示するためのキー設定。",
     "config.scroll-up.name": "上スクロール",
@@ -857,7 +849,6 @@
     /*************************************************
     ** Iconic Framework icon
     *************************************************/
-    // TODO
     "icon.toggle-search.name": "Lookup Anything",
-    "icon.toggle-search.desc": "Toggle Lookup Anything Search"
+    "icon.toggle-search.desc": "Lookup Anythingの検索画面を開閉する"
 }
