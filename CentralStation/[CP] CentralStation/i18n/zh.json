@@ -139,7 +139,7 @@
     "tourist.governor.1": "很奇怪，没人知道车站是谁运营的。#所有手续都合规，但没人记得审批过程。#不过这一带怪事也不止这一件。",
     "tourist.governor.2": "终于能亲自坐火车了，真好。#下次该带夫人一起来。",
 
-    "tourist.lupini.1": "日安，年轻的${先生^女士^孩子}$。可曾赏鉴我的新作？", // note for translators: ${……}$ is a gender-switch block which switches between text for male, female, or non-binary players.
+    "tourist.lupini.1": "日安，年轻的${先生^女士^孩子}$。可曾赏鉴我的新作？", // note for translators: ${...}$ is a gender-switch block which switches between text for male, female, or non-binary players.
     "tourist.lupini.2": "我正要去开办新的画展，如果您想跟来随时欢迎。",
 
     "tourist.red-cap-guy.1": "旅行的妙处就是能见识各种人和时尚。",

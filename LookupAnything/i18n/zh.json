@@ -1,10 +1,10 @@
-{
+﻿{
     /*************************************************
     ** Generic translations
     *************************************************/
     // language info
-    "generic.list-separator": "、", // text between listed values (like "，" in "A，B，C")
-    "generic.line-wrap-on": "、", // characters after which we can line-wrap text if needed，even if there's no space
+    "generic.list-separator": "、", // text between listed values (like ", " in "A, B, C")
+    "generic.line-wrap-on": "、", // characters after which we can line-wrap text if needed, even if there's no space
 
     // date names
     "generic.now": "今天",
@@ -61,7 +61,7 @@
     "friendship-status.divorced": "已离婚",
     "friendship-status.kicked-out": "关系解除",
 
-    // custom content (shows which mod added an item，NPC，etc)
+    // custom content (shows which mod added an item, NPC, etc)
     "added-by-mod": "由模组添加",
     "added-by-mod.summary": "{{modName}}",
 
@@ -201,7 +201,7 @@
     "animal.produce-ready": "产物已就绪",
     "animal.growth": "生长",
     "animal.sells-for": "售价",
-    "animal.golden-cracker": "金色动物饼干", // also used for fish ponds 
+    "animal.golden-cracker": "金色动物饼干", // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "昨天没有喂食",
@@ -657,8 +657,8 @@
     // The translations in this section are a bit more technical. Quick summary:
     //
     //  - A 'map' sets the layout and appearance for an in-game location (like the farmhouse).
-    //  - Each map is divided into a grid of 64x64 pixel 'tiles'. A map can have multiple 'layers' of tiles (e.g. 'Back'，'Front'，'Buildings'，etc).
-    //  - Each tile's visual appearance is set by assigning it a 'tile index'，which is its position in a larger texture called a 'tilesheet'.
+    //  - Each map is divided into a grid of 64x64 pixel 'tiles'. A map can have multiple 'layers' of tiles (e.g. 'Back', 'Front', 'Buildings', etc).
+    //  - Each tile's visual appearance is set by assigning it a 'tile index', which is its position in a larger texture called a 'tilesheet'.
     //  - Each tile can be assigned 'properties'. These are metadata which tell the game about the tile (like "Type: Dirt" or "Action: OpenShop HatMouse").
     //  - There are two property types: 'tile property' (set for a specific tile position) and 'index property' (set for all tiles which use that tile index).
 
@@ -667,11 +667,11 @@
     "tile.description": "地图上此位置的图块。显示此信息是因为你在设置中启用了图块查询功能。",
     "tile.map-name": "地图名称",
     "tile.map-properties": "地图属性",
-    "tile.layer-tile": "{{layer}} 图块", // note: this still doesn't work perfectly since the layer name remains untranslated in zh
+    "tile.layer-tile": "{{layer}} 图块", // note from translator: this still doesn't work perfectly since the layer name remains untranslated in zh
     "tile.layer-tile-none": "图块",
 
     // values (数值)
-    "tile.map-properties.value": "{{name}}：{{value}}", // 例如，Outdoors: T  -> 地图属性 Outdoors：T
+    "tile.map-properties.value": "{{name}}：{{value}}", // note from translator: 例如，Outdoors: T  -> 地图属性 Outdoors：T
     "tile.layer-tile.appearance": "贴图集：{{tilesheetId}}，索引编号：{{index}}（路径：“{{tilesheetPath}}”）",
     "tile.layer-tile.blend-mode": "混合模式：{{value}}",
     "tile.layer-tile.index-property": "索引属性 {{name}}：{{value}}",
@@ -828,12 +828,10 @@
     "config.hide-on-key-up.desc": "松开查询键时自动关闭查询窗口",
     "config.toggle-lookup.name": "查询",
     "config.toggle-lookup.desc": "设置切换查询界面的按键。",
-
     "config.toggle-lookup-on-double-click.name": "双击鼠标切换查询",
     "config.toggle-lookup-on-double-click.description": "是否通过双击鼠标左键来打开/关闭查询界面。此功能会尽量查询所点击的位置。",
     "config.toggle-lookup-on-double-tap.name": "双击屏幕切换查询",
     "config.toggle-lookup-on-double-tap.description": "是否通过双击屏幕来打开/关闭查询界面。此功能会尽量查询所点击的位置。",
-
     "config.toggle-search.name": "搜索",
     "config.toggle-search.desc": "设置打开/关闭搜索菜单的按键。",
     "config.scroll-up.name": "向上滚动",
@@ -849,7 +847,7 @@
 
 
     /*************************************************
-    ** Iconic Framework icons
+    ** Iconic Framework icon
     *************************************************/
     "icon.toggle-search.name": "查询一切",
     "icon.toggle-search.desc": "打开或关闭搜索菜单"
