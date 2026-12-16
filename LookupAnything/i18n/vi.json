@@ -201,7 +201,7 @@
     "animal.produce-ready": "Sản phẩm đã sẵn sàng",
     "animal.growth": "Trưởng thành",
     "animal.sells-for": "Giá bán",
-    "animal.golden-cracker": "Nhân đôi nông sản\n(Bánh quy động vật hoàng kim)", // also used for fish ponds
+    "animal.golden-cracker": "Bánh quy động vật hoàng kim", // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "không được cho ăn hôm qua",
@@ -349,7 +349,7 @@
     "item.neutral-about-this": "Thái độ bình thường về cái này",
     "item.dislikes-this": "Không thích cái này",
     "item.hates-this": "Ghét cái này",
-    "item.needed-for": "Thành tựu",
+    "item.needed-for": "Cần cho",
     "item.flavor": "Hương vị", // links to the flavor item (e.g. 'Blueberry' for Blueberry Wine)
     "item.number-owned": "Sở hữu",
     "item.number-cooked": "Đã nấu",
