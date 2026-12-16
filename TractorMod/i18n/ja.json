@@ -1,4 +1,4 @@
-{
+﻿{
     /*********
     ** Tractor
     *********/
@@ -194,6 +194,7 @@
 
     "config.clear-dirt-with-fertilizer.name": "肥料をまいた耕地を埋め戻す",
     "config.clear-dirt-with-fertilizer.tooltip": "肥料をまいた耕地を埋め戻す",
+
 
     /****
     ** Mining
