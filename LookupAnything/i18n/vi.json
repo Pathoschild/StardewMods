@@ -1,7 +1,7 @@
 ﻿{
     /*************************************************
-     ** Generic translations
-     *************************************************/
+    ** Generic translations
+    *************************************************/
     // language info
     "generic.list-separator": ", ", // text between listed values (like ", " in "A, B, C")
     "generic.line-wrap-on": "", // characters after which we can line-wrap text if needed, even if there's no space
@@ -51,7 +51,7 @@
     "quality.iridium": "iridium", // TODO
 
     // item names shown in recipes
-    "item.wild-seeds": "Hạt giống cây dại", // TODO
+    "item.wild-seeds": "Hạt giống cây dại",
 
     // NPC friendship
     "friendship-status.friendly": "Thân thiện",
@@ -68,12 +68,13 @@
     // internal ID
     "internal-id": "Internal ID", // TODO
 
+
     /*************************************************
-     ** Lookup UI
-     *************************************************/
+    ** Lookup UI
+    *************************************************/
     /*********
-     ** Data translations
-     *********/
+    ** Data translations
+    *********/
     // Community Center bundle areas
     "bundle-area.pantry": "Nhà bếp",
     "bundle-area.crafts-room": "Phòng thủ công",
@@ -145,9 +146,10 @@
     "location.fish-area": "{{locationName}} ({{areaName}})",
     "location.unknown-fish-area": "{{locationName}} (khu vực câu cá {{id}})",
 
+
     /*********
-     ** Conditions & context tags
-     *********/
+    ** Conditions & context tags
+    *********/
     "conditions-summary": "[điều kiện: {{conditions}}]", // wraps 'game state query' conditions that often can't be translated. For example: "[conditions: ITEM_ID Input (O)128]".
 
     "condition-or-context-tag.negate": "không phải {{value}}",
@@ -175,9 +177,10 @@
     "context-tag.large-egg": "bất kì trứng lớn nào",
     "context-tag.preserved-item": "{{name}} được bảo quản",
 
+
     /*********
-     ** Achievement lookups
-     *********/
+    ** Achievement lookups
+    *********/
     // labels
     "achievement.unlocked": "Đã mở khóa",
     "achievement.hat-shop": "Cửa hàng mũ",
@@ -186,9 +189,10 @@
     "achievement.hat-shop.hats-added": "Các mũ sau sẽ được thêm vào cửa hàng Chuột Mũ khi mở khóa thành tựu:",
     "achievement.hat-shop.no-hats-added": "Thành tựu này không mở khóa mũ nào.",
 
+
     /*********
-     ** Animal lookups
-     *********/
+    ** Animal lookups
+    *********/
     // labels
     "animal.love": "Yêu thích",
     "animal.happiness": "Hạnh phúc",
@@ -197,7 +201,7 @@
     "animal.produce-ready": "Sản phẩm đã sẵn sàng",
     "animal.growth": "Trưởng thành",
     "animal.sells-for": "Giá bán",
-    "animal.golden-cracker": "Nhân đôi nông sản\n(Bánh quy động vật hoàng kim)",
+    "animal.golden-cracker": "Nhân đôi nông sản\n(Bánh quy động vật hoàng kim)", // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "không được cho ăn hôm qua",
@@ -209,9 +213,10 @@
     "animal.golden-cracker.none": "Chưa có. Thêm \"Bánh quy động vật hoàng kim\" để nhân đôi sản phẩm tạo ra.",
     "animal.golden-cracker.applied": "Đã áp dụng. Sản phẩm tạo ra được nhân đôi.",
 
+
     /*********
-     ** Building > generic lookups
-     *********/
+    ** Building > generic lookups
+    *********/
     // labels
     "building.animals": "Động vật",
     "building.construction": "Xây dựng",
@@ -248,9 +253,10 @@
     "building.upgrades.coop.2": "tối đa 12 con vật; thêm hệ thống tự động cho ăn và thỏ",
     "building.water-trough.summary": "{{filled}} trong số {{max}} máng nước đã được lấp đầy",
 
+
     /*********
-     ** Building > fish pond lookups
-     *********/
+    ** Building > fish pond lookups
+    *********/
     // labels
     "building.fish-pond.population": "Số lượng",
     "building.fish-pond.drops": "Rơi ra",
@@ -266,9 +272,10 @@
     "building.fish-pond.quests.incomplete-random": "{{count}} con cá: sẽ cần một trong {{itemList}}",
     "building.fish-pond.quests.available": "có sẵn vào {{relativeDate}}",
 
+
     /*********
-     ** Bush lookups
-     *********/
+    ** Bush lookups
+    *********/
     // labels
     "bush.name.berry": "Bụi Dâu Mọng",
     "bush.name.plain": "Bụi Cây",
@@ -285,9 +292,10 @@
     "bush.schedule.berry": "20% tỷ lệ có mâm xôi đỏ vào mùa xuân 15-18 và mâm xôi đen vào mùa thu 8-11.",
     "bush.schedule.tea": "Có lá trà vào ngày 22 mỗi mùa(ngoại trừ mùa đông nếu không ở trong nhà kính).",
 
+
     /*********
-     ** Fruit tree lookups
-     *********/
+    ** Fruit tree lookups
+    *********/
     // labels
     "fruit-tree.complaints": "Than Phiền",
     "fruit-tree.name": "{{fruitName}} Cây",
@@ -308,9 +316,10 @@
     "fruit-tree.quality.on-date-next-year": "{{quality}} vào {{date}} năm sau",
     "fruit-tree.season.summary": "{{season}} (hoặc bất kỳ lúc nào trong nhà kính)",
 
+
     /*********
-     ** Crop lookups
-     *********/
+    ** Crop lookups
+    *********/
     // labels
     "crop.summary": "Cây trồng",
     "crop.harvest": "Thu hoạch",
@@ -329,9 +338,10 @@
     "crop.summary.sells-for": "bán được {{price}}",
     "crop.harvest.too-late": "quá muộn thu hoạch trong mùa này (thu hoạch sẽ vào {{date}})",
 
+
     /*********
-     ** Item > generic lookups
-     *********/
+    ** Item > generic lookups
+    *********/
     // labels
     "item.contents": "Nội dung",
     "item.loves-this": "Yêu cái này",
@@ -373,13 +383,14 @@
     "item.recipes-for-machine.same-as-input": "[giống như đầu vào]", // e.g. crystalarium produces same item that was put in
     "item.recipes-for-machine.too-complex": "Một số quy tắc của máy quá phức tạp để hiển thị.",
     "item.number-owned.summary": "Bạn sở hữu {{count}} cái",
-    "item.number-owned-flavored.summary": "sở hữu {{count}} ({{name}}) trong số {{baseCount}} ({{baseName}})",
+    "item.number-owned-flavored.summary": "sở hữu {{count}} ({{name}}) trong số {{baseCount}} ({{baseName}})", // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
     "item.number-crafted.summary": "Bạn đã chế tạo {{count}} cái",
     "item.internal-id.summary": "{{itemId}} (globally unique 'qualified ID': {{qualifiedItemId}})", // TODO
 
+
     /*********
-     ** Item > cask lookups
-     *********/
+    ** Item > cask lookups
+    *********/
     // labels
     "item.cask-contents": "Nội Dung",
     "item.cask-schedule": "Lên men",
@@ -390,17 +401,19 @@
     "item.cask-schedule.tomorrow": "{{quality}} ngày mai",
     "item.cask-schedule.in-x-days": "{{quality}} trong {{count}} ngày ({{date}})",
 
+
     /*********
-     ** Item > crab pot lookups
-     *********/
+    ** Item > crab pot lookups
+    *********/
     // labels
     "item.crabpot-bait": "Mồi",
     "item.crabpot-bait-needed": "Cần mồi!",
     "item.crabpot-bait-not-needed": "Không cần mồi do nghề Luremaster.",
 
+
     /*********
-     ** Item > fence lookups
-     *********/
+    ** Item > fence lookups
+    *********/
     // labels
     "item.fence-health": "HP",
 
@@ -408,9 +421,10 @@
     "item.fence-health.gold-clock": "Đồng hồ vàng không bị hư",
     "item.fence-health.summary": "{{percent}}% (Trụ được {{count}} ngày)",
 
+
     /*********
-     ** Item > fish lookups
-     *********/
+    ** Item > fish lookups
+    *********/
     // labels
     "item.fish-pond-drops": "Thu hoạch ao cá",
     "item.fish-spawn-rules": "Quy luật sinh sản",
@@ -429,9 +443,10 @@
     "item.fish-spawn-rules.weather-rainy": "Thời tiết: mưa",
     "item.uncaught-fish": "{{count}} loài cá chưa bắt",
 
+
     /*********
-     ** Item > melee weapon lookups
-     *********/
+    ** Item > melee weapon lookups
+    *********/
     // labels
     "item.melee-weapon.accuracy": "Độ chính xác",
     "item.melee-weapon.critical-chance": "Tỷ lệ bạo kích",
@@ -450,9 +465,10 @@
     "item.melee-weapon.speed.shown-vs-actual": "hiện tại: {{shownSpeed}}{{lineBreak}}thực tế: {{actualSpeed}}",
     "item.melee-weapon.speed.summary": "{{speed}} ({{milliseconds}} mili giây mỗi lần vung, trước khi cộng thêm tốc độ)",
 
+
     /*********
-     ** Item > movie lookups
-     *********/
+    ** Item > movie lookups
+    *********/
     // labels
     "item.movie-snack-preference": "Sở thích",
     "item.movie-ticket.movie-this-week": "Phim trong tuần này",
@@ -467,16 +483,18 @@
     "item.movie-snack-preference.dislike": "{{name}} không thích cái này",
     "item.movie-ticket.movie-this-week.none": "Không có phim nào trong tuần này",
 
+
     /*********
-     ** Item > music block lookups
-     *********/
+    ** Item > music block lookups
+    *********/
     // labels
     "item.music-block.pitch": "Âm cao",
     "item.music-block.drum-type": "Loại trống",
 
+
     /*********
-     ** Monster lookups
-     *********/
+    ** Monster lookups
+    *********/
     // labels
     "monster.invincible": "Bất hoại",
     "monster.health": "HP",
@@ -490,9 +508,10 @@
     "monster.drops.nothing": "Không có",
     "monster.adventure-guild.eradication-goal": "Diệt trừ quái vật: {{name}} (killed {{count}} của {{requiredCount}})",
 
+
     /*********
-     ** NPC > generic lookups
-     *********/
+    ** NPC > generic lookups
+    *********/
     // labels
     "npc.birthday": "Sinh nhật",
     "npc.can-romance": "Có thể hẹn hò",
@@ -524,9 +543,10 @@
     "npc.schedule.farmhand.unknown-position": "Hiện đang ở vị trí không xác định trên máy chủ.",
     "npc.schedule.farmhand.unknown-schedule": "Trong chế độ nhiều người chơi, NPC do máy chủ quản lý nên không xem được lịch trình.",
 
+
     /*********
-     ** NPC > child lookups
-     *********/
+    ** NPC > child lookups
+    *********/
     // labels
     "npc.child.age": "Tuổi",
 
@@ -538,9 +558,10 @@
     "npc.child.age.crawler": "Biết bò",
     "npc.child.age.toddler": "Biết đi",
 
+
     /*********
-     ** Pet lookups
-     *********/
+    ** Pet lookups
+    *********/
     // labels
     "pet.love": "Tình cảm",
     "pet.petted-today": "Đã vuốt ve",
@@ -554,9 +575,10 @@
     "pet.water-bowl.empty": "trống",
     "pet.water-bowl.filled": "có (+6 Tình cảm)",
 
+
     /*********
-     ** Player lookups
-     *********/
+    ** Player lookups
+    *********/
     // labels
     "player.farm-name": "Tên nông trại",
     "player.farm-map": "Bản đồ nông trại",
@@ -581,9 +603,10 @@
     "player.skill.progress": "đang ở cấp {{level}} cần ({{expNeeded}} XP để lên cấp)",
     "player.skill.progress-last": "cấp {{level}}",
 
+
     /*********
-     ** Puzzles
-     *********/
+    ** Puzzles
+    *********/
     // labels
     "puzzle.solution": "Gợi ý",
 
@@ -591,9 +614,10 @@
     "puzzle.solution.solved": "Giải được câu đố!",
     "puzzle.solution.hidden": "Gợi ý ẩn trong progression mode.",
 
+
     /*********
-     ** Puzzles > Fern Islands crystal cave
-     *********/
+    ** Puzzles > Fern Islands crystal cave
+    *********/
     // labels
     "puzzle.island-crystal-cave.title": "Câu đố Hang Pha Lê",
     "puzzle.island-crystal-cave.crystal-id": "Crystal ID", // TODO
@@ -603,16 +627,18 @@
     "puzzle.island-crystal-cave.solution.waiting": "Đang chờ trò chơi tạo lại...",
     "puzzle.island-crystal-cave.solution.activated": "Lặp lại theo chỉ dẫn của các viên pha lê đã được kích hoạt:",
 
+
     /*********
-     ** Puzzles > Fern Islands mermaid puzzle
-     *********/
+    ** Puzzles > Fern Islands mermaid puzzle
+    *********/
     // labels
     "puzzle.island-mermaid.title": "Câu đố đảo tiên cá",
     "puzzle.island-mermaid.solution.intro": "Dùng khối nhạc để chơi bài hát của tiên cá trong chợ đêm. Cao độ (bạn có thể kiểm tra khối nhạc để xem):",
 
+
     /*********
-     ** Puzzles > Fern Islands shrine puzzle
-     *********/
+    ** Puzzles > Fern Islands shrine puzzle
+    *********/
     // labels
     "puzzle.island-shrine.title": "Câu đố ở đền thờ trên đảo",
 
@@ -623,9 +649,10 @@
     "puzzle.island-shrine.solution.south": "Nam: {{item}}",
     "puzzle.island-shrine.solution.west": "Tây: {{item}}",
 
+
     /*********
-     ** Tile lookups
-     *********/
+    ** Tile lookups
+    *********/
     // Note for translators:
     // The translations in this section are a bit more technical. Quick summary:
     //
@@ -651,16 +678,18 @@
     "tile.layer-tile.tile-property": "thuộc tính: {{name}}: {{value}}",
     "tile.layer-tile.none-here": "không có ô ở đây",
 
+
     /*********
-     ** Trash Bear or Gourmand lookups
-     *********/
+    ** Trash Bear or Gourmand lookups
+    *********/
     // labels
     "trash-bear-or-gourmand.item-wanted": "Vật phẩm mong muốn",
     "trash-bear-or-gourmand.quest-progress": "Tiến trình nhiệm vụ",
 
+
     /*********
-     ** Wild tree lookups
-     *********/
+    ** Wild tree lookups
+    *********/
     // labels
     "tree.stage": "Quá trình sinh trưởng",
     "tree.next-growth": "Lần sinh trưởng tiếp theo",
@@ -694,9 +723,10 @@
     "tree.stages.smallTree": "cây vừa",
     "tree.stages.tree": "cây lớn",
 
+
     /*********
-     ** Data mining fields
-     *********/
+    ** Data mining fields
+    *********/
     // TODO
     "data-mining.name": "Raw data",
     "data-mining.name.map-tile": "Raw data (map tile)",
@@ -704,9 +734,10 @@
 
     "data-mining.section-pinned": "Pinned", // 'pinned' section has notable values (i.e. it's pinned at the top of the list)
 
+
     /*************************************************
-     ** Search UI
-     *************************************************/
+    ** Search UI
+    *************************************************/
     // screen reader text
     // TODO
     "search-menu.screen-reader.instructions": "Lookup Anything search menu. Search box selected. Enter text to search.",
@@ -715,9 +746,10 @@
     "search-menu.screen-reader.search-empty": "Search box. Currently empty.",
     "search-menu.screen-reader.result": "{{name}} ({{type}}).",
 
+
     /*************************************************
-     ** Generic Mod Config Menu UI
-     *************************************************/
+    ** Generic Mod Config Menu UI
+    *************************************************/
     // appearance
     // TODO
     "config.title.appearance": "Appearance",
@@ -799,11 +831,10 @@
     "config.hide-on-key-up.desc": "Có ẩn giao diện tra cứu khi bạn thả phím tra cứu hay không.",
     "config.toggle-lookup.name": "Chuyển đổi tra cứu",
     "config.toggle-lookup.desc": "Các phím để chuyển đổi giao diện tra cứu cho một đối tượng dưới con trỏ.",
-
     "config.toggle-lookup-on-double-click.name": "Tra cứu khi nhấp đúp",
     "config.toggle-lookup-on-double-click.description": "Tra cứu bằng cách nhấp chuột trái hai lần. Tính năng này sẽ tra cứu vị trí được nhấn nếu có thể.",
-    "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap",
-    "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.",
+    "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap", // TODO
+    "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.", // TODO
     "config.toggle-search.name": "Chuyển đổi tìm kiếm",
     "config.toggle-search.desc": "Các phím để chuyển đổi giao diện tìm kiếm.",
     "config.scroll-up.name": "Cuộn lên",
@@ -817,10 +848,10 @@
     "config.toggle-debug.name": "Chuyển đổi chế độ gỡ lỗi",
     "config.toggle-debug.desc": "Các phím để chuyển đổi hiển thị thông tin gỡ lỗi.",
 
+
     /*************************************************
-     ** Iconic Framework icon
-     *************************************************/
-    // TODO
+    ** Iconic Framework icon
+    *************************************************/
     "icon.toggle-search.name": "Lookup Anything",
     "icon.toggle-search.desc": "Bật/tắt Tìm kiếm Lookup Anything"
 }
