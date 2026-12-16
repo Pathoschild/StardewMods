@@ -25,21 +25,21 @@
     /*********
     ** Shop dialogues
     *********/
-    "food-court.dialogue.1": "芋虫のようにお腹が空いたらここへ！原材料に虫は、まぁ、使われてないよ。", // note for translators: this is a pun in English, since grub can mean either 'food' or 'larvae'. If you can't translate the pun, I suggest translating as "Get your food here! Mostly not made from grubs" or similar instead.
-    "food-court.dialogue.2": "フードコート最安値を保証。", // note for translators: this is a joke, since it's the only food shop in the food court.
-    "food-court.dialogue.3": "前回の食品安全検査はほぼ通ったよ！",
-    "food-court.dialogue.4": "ああ、お客さんだ。何か用？",
-    "food-court.dialogue.5": "出来立てアツアツだよ！まぁまぁ熱い。電子レンジで温めればね。", // note for translators: this is a joke which implies the food is neither hot nor fresh.
+    "food-court.dialogue.1": "お食事はこちらで！ほとんどは虫を原材料としていません。", // note for translators: this is a pun in English, since grub can mean either 'food' or 'larvae'. If you can't translate the pun, I suggest translating as "Get your food here! Mostly not made from grubs" or similar instead.
+    "food-court.dialogue.2": "フードコート最安値を保証します。", // note for translators: this is a joke, since it's the only food shop in the food court.
+    "food-court.dialogue.3": "前回の食品安全検査ではほぼ合格点を取ったんだ！",
+    "food-court.dialogue.4": "ああ、お客さんか。何か用かい？",
+    "food-court.dialogue.5": "できたてアツアツの料理があるよ！まあ、アツアツというのはレンジで温めればの話だが。", // note for translators: this is a joke which implies the food is neither hot nor fresh.
 
-    "gift-shop.dialogue.1": "遠出ですか？必要なものを必ず全部揃えてください！",
-    "gift-shop.dialogue.2": "ご帰宅ですか？お土産を買って帰りましょう！",
-    "gift-shop.dialogue.3": "ノベルティシャツの商品も充実しています！(たくさんありすぎるから是非お買い求めください)。",
-    "gift-shop.dialogue.4": "収納先がわからない商品であふれているんです。是非何かお買い求めください！",
+    "gift-shop.dialogue.1": "遠出かな？必要なものは全部揃えておいてね！",
+    "gift-shop.dialogue.2": "家に帰るのかな？お土産を買って帰るといい！",
+    "gift-shop.dialogue.3": "ノベルティシャツの品揃えが豊富だよ。 (たくさんありすぎるので、ぜひお買い求めください。)",
+    "gift-shop.dialogue.4": "物が多すぎて収納に困っているんだ。何か買って行って！",
     "gift-shop.dialogue.5": "寒いところへお出かけですか？防寒具の在庫がありますよ！",
-    "gift-shop.dialogue.6": "このイヤーマフを試してみてください。どうです？本物のキャッスル村産のベルベットが使われているんです！",
-    "gift-shop.dialogue.7": "これはジェム海を渡って来た珍しい木材なんです。他のところでは手に入りませんよ。",
+    "gift-shop.dialogue.6": "このイヤマフを試してみて。どうかな？本物のキャッスルヴィレッジ産のベルベットでできているんだ！",
+    "gift-shop.dialogue.7": "これはジェム海を渡ってきた珍しい木材なんだ。他のところでは手に入らないよ。",
 
-    "vendor-shop.dialogue.coming-soon": "小さな看板に「もうすぐ地元のポップアップショップが開店します！」と書かれている。中で作業員が準備する音が聞こえた。",
+    "vendor-shop.dialogue.coming-soon": "小さな看板に\"もうすぐ地元のポップアップショップがオープンします！\"と書かれている。中から作業員が準備をしている音が聞こえてくる。",
 
 
     /*********
@@ -54,19 +54,19 @@
     "books.geography.2": "『グランプルトン林業：第7巻』",
     "books.geography.3": "『ズズシティの夜』",
     "books.geography.4": "『プレーリーアイランドのアライグマ』",
-    "books.geography.5": "『スターデューバレーと趣ある土地』",
+    "books.geography.5": "『スターデューバレーと趣のある土地』",
     "books.geography.6": "サンディ女史著 『フェーンギル共和国の花』",
 
-    "books.history.1": "『スモルアヌ百科事典：文化、歴史、固定観念、推論』",
+    "books.history.1": "『スモルアヌ百科事典：文化、歴史、固定観念、推測』",
     "books.history.2": "M.ラスモディウス著『神秘学入門』",
     "books.history.3": "『侵略者と影：エレメンタル戦争の歴史』",
     "books.history.4": "『凍てつく海の向こうのツンドラの住人たち』",
-    "books.history.5": "『帝国と共和国』：フェーンギル協和国とゴトロ帝国の対立の徹底分析。",
-    "books.history.6": "Z.C.レアクロウ協会著 『珍しいカカシの歴史完全カタログ』",
+    "books.history.5": "『帝国と共和国』：フェーンギル協和国とゴトロ帝国の対立を徹底分析する",
+    "books.history.6": "Z.C.レアクロウ・ソサエティ著 『レアクロウ史の網羅的カタログ』",
 
-    "books.promotional.1": "『素晴らしきかなペリカンタウン』ルイス町長作の宣伝チラシだ。",
+    "books.promotional.1": "『素晴らしきペリカンタウン』ルイス町長による宣伝用のチラシだ。",
 
-    "books.religion.1": "『ヨバの見つけ方』 スターデューバレーから出された匿名冊子",
+    "books.religion.1": "『ヨバの見つけ方』 スターデューバレー発行の匿名パンフレット",
 
     "books.science.1": "『ジュニモとフェーンギル共和国の民俗学』",
 
@@ -75,17 +75,17 @@
     ** Location flavor text
     *********/
     // message from the transit area doors
-    "location.transit-area-doors": "駅のドックとホームに戻ります。まずはチケットカウンターでチケットを購入してください。",
+    "location.transit-area-doors": "ドックとホームに戻ります。まずチケットカウンターでチケットを購入してください。",
 
     // rare messages in Central Station
-    "location.exit-door.strange-sounds": "…？",
+    "location.exit-door.strange-sounds": "...？",
 
-    "location.ticket-counter.1": "（チケット売り場を覗き込もうとしたが、カラーガラス越しにぼんやりと影が見えるだけだ。）",
+    "location.ticket-counter.1": "（チケット売り場を覗き込もうとしたが、色ガラス越しにぼんやりと影が見えるだけだ。）",
     "location.ticket-counter.2": "（ガラスの向こうから奇妙なささやき声が聞こえてくる。）",
-    "location.ticket-counter.3": "（突然、一瞬だけカラーガラスの向こうが見える。思い返すが何を見たのか思い出せない。）",
+    "location.ticket-counter.3": "（今一瞬だけガラスの向こう側が見えた気がする。でもなぜだか、何を見たのか思い出せない。）",
 
-    "location.ticket-machine.1": "（チケットカウンターから微妙に非難を感じる。あるいはただの気のせいかもしれない。）",
-    "location.ticket-machine.2": "（チケットカウンターを飛ばすことに漠然とした不安を覚える。）",
+    "location.ticket-machine.1": "（チケットカウンターからひんしゅくを買った気がする。気のせいかもしれない。）",
+    "location.ticket-machine.2": "（チケットカウンターを通らなかったことに漠然とした不安を覚えた。）",
     "location.ticket-machine.3": "（機械が聞いたこともない何十もの目的地をリストアップする。瞬きをすると、通常のリストに戻った。）",
 
     "location.cola-machine.1": "（この販売機ではJojaコーラしか売っていない。しかし、あなたが近づくと、何かがトレイにドサッと落ちた。）",
@@ -100,98 +100,96 @@
     /*********
     ** Tourist dialogue
     *********/
-    "tourist.young-boy.1": "こんにちは。",
+    "tourist.young-boy.1": "やぁ。",
     "tourist.young-boy.2": "ママを待ってるんだ。",
-    "tourist.young-boy.3": "知らない人に話しかけちゃいけないんだ。",
+    "tourist.young-boy.3": "知らない人に話しかけちゃいけないんだよ。",
 
-    "tourist.woman-in-black-dress": "色んな小さな町のお祭りで旅行するのが好きなの。仕事の息抜きにもなるしね。",
+    "tourist.woman-in-black-dress": "いろんな町のお祭り目当てに旅をするのが好きなの。仕事の息抜きにもなるしね。",
 
     "tourist.man-with-drink.1": "旅行のだいごみは食事だよ。",
     "tourist.man-with-drink.2": "フードコートには行ってみた？正直、ほとんど食べられたものじゃない。でも、これも経験だね！",
 
-    "tourist.man-with-sunglasses": "チケット売り場を覗いてみたか？誰がそこにいるのか全くわからないんだ。#どの店主も従業員じゃない。",
+    "tourist.man-with-sunglasses": "チケット売り場を覗いてみたか？誰がいるのかよくわからないんだ。#あの辺にいる店主も従業員じゃないらしい。",
 
     "tourist.man-with-top-hat.1": "やあ、若いの。金持ちになるひけつを知りたいか？",
-    "tourist.man-with-top-hat.2": "一攫千金のスキームさ。ギャンブルだよ。カジノに勝てばいいって話だ。へへ",
+    "tourist.man-with-top-hat.2": "一攫千金の話さ。ギャンブルだよ。カジノって結局、胴元が必ず勝つようになってるだろ？ へへっ。",
 
-    "tourist.strong-man": "俺みたいに強いだと？石を砕いてみろ！#だがここに石はない。悲しいな。",
+    "tourist.strong-man": "俺みたいに強いだと？なら石を砕いてみろ！#でもここには石がない。残念だな。",
 
-    "tourist.desert-racer-man.1": "レースへ出かけるよ！",
-    "tourist.desert-racer-man.2": "あぁ、本当だとも。引退してようやく、自分の目でレースイベントを見に行けるんだ。旅行で。#砂漠のレースに行ったことあるかい？とんでもなく楽しいよ。",
+    "tourist.desert-racer-man.1": "レースに行ってくるよ！",
+    "tourist.desert-racer-man.2": "ああ、本当だよ。引退した今、やっと現地までレースを見に行ける。#砂漠のレースは見たことあるか？最高に楽しいぞ。",
 
-    "tourist.desert-scholar-man.1": "ごきげんよう、友よ！新しい図書館がズズシティでオープンしたんだ。",
-    "tourist.desert-scholar-man.2": "私が探している本はたくさんある。そこにあるといいんだが。",
-    "tourist.desert-scholar-man.3": "そうでなくとも、きっと新しい本に出合えるだろう！",
+    "tourist.desert-scholar-man.1": "やあ、友よ！ズズシティに新しい図書館がオープンしたんだ。",
+    "tourist.desert-scholar-man.2": "探している本がたくさんあるんだよ。図書館に置いてあるといいんだが。",
+    "tourist.desert-scholar-man.3": "もしなくても、新しい本との出会いがあるだろう！",
 
-    "tourist.flamingo.1": "…",
-    "tourist.flamingo.2": "…？",
-    "tourist.flamingo.3": "*(威嚇音)*",
-    "tourist.flamingo.4": "（彼女はわざと君を無視している。）",
+    "tourist.flamingo.1": "...",
+    "tourist.flamingo.2": "...？",
+    "tourist.flamingo.3": "*クラクションの音*",
+    "tourist.flamingo.4": "（彼女は徹底的にあなたを無視している。）",
 
-    "tourist.shrouded-figure": "お金を払えば、家まで送ってあげるよ。#まあ、君はバスに乗るだけでいいだろう。",
+    "tourist.shrouded-figure": "代金さえ払えば、お前を家へ送り返してやってもいい。#まあ、バスでも帰れるがな。",
 
     "tourist.welwick.1": "私の旧友ラスモディウスと話をしたようだね。",
-    "tourist.welwick.2": "あいつの陰謀に巻き込まれていないことを祈るよ。ヘッヘッ。",
+    "tourist.welwick.2": "彼の計画に巻き込まれていないことを願っていますよ、ふふ。",
 
     "tourist.cashier-girl.1": "私は長時間立ちっぱなしで仕事をしているの。疲れるし、自分の時間もほとんどないわ。",
-    "tourist.cashier-girl.2": "家で休みたいわ。でも冒険のない人生なんて考えられる？！",
-    "tourist.cashier-girl.3": "無料で行ける場所はたくさんあるわ。全部行くつもりよ！",
+    "tourist.cashier-girl.2": "本当は家でゆっくり休みたい。でも、冒険のない人生なんてつまらないでしょ！？",
+    "tourist.cashier-girl.3": "無料で行ける場所はたくさんあるの。全部行ってみるつもりよ！",
 
-    "tourist.governor.1": "実に変だな。誰もこの駅を運営している者を知らない。#駅の運営に必要な許可書は全て交付されたのに、誰もそのことを覚えていない。#まぁ、この辺りでは奇妙ではないが。",
-    "tourist.governor.2": "ようやく電車に乗ることが出来て嬉しいよ。#次は妻を連れてくるかも。",
+    "tourist.governor.1": "実に奇妙な話なんだが、この駅を誰が運営しているのか、誰も知らないんだ。#必要な許可申請は正式に提出されていたはずなのに、その手続きを覚えている者が誰ひとりいなくてね。#まあいいさ。この辺りじゃ、こんなことは別に珍しくもない。",
+    "tourist.governor.2": "ようやく列車に乗ることができてうれしいよ。#今度は妻も連れてこよう。",
 
-    "tourist.lupini.1": "ごきけんよう、若き${青年^女レディ^者}$よ。私の最新作を見たことあるかね？", // note for translators: ${...}$ is a gender-switch block which switches between text for male, female, or non-binary players.
-    "tourist.lupini.2": "新しいギャラリーを開きに行くよ。もしよろしければご一緒にどうぞ。",
+    "tourist.lupini.1": "こんにちは、若き${紳士^淑女^旅人}$よ。私の最新作はご覧いただけたかな？", // note for translators: ${...}$ is a gender-switch block which switches between text for male, female, or non-binary players.
+    "tourist.lupini.2": "新しいギャラリーを開きに行ってくるよ。よかったら一緒にどうだい。",
 
-    "tourist.red-cap-guy.1": "旅行の素晴らしさは、様々な人とファッションに出会えることさ。",
-    "tourist.red-cap-guy.2": "みんながこんなに違うと、着飾りすぎてるなんて感じないよ！",
+    "tourist.red-cap-guy.1": "旅の素晴らしいところは、いろんな人やファッションに出会えることだよ。",
+    "tourist.red-cap-guy.2": "みんな個性的だから、着飾りすぎだなんて気にならないんだ！",
 
     "tourist.shorts-man": "ここ、やたらと寒いな。#ギフトショップで防寒具を買おうか...",
 
     "tourist.red-pirate": "（彼は飲み物に夢中で、あなたに気づかない。）",
 
-    "tourist.grim-pirate": "かの線路から聞こえてくるのは、ぞっとするような物語...#駅の奥底で聞こえたアナウンス...#ありゃ、電車を逃しちまった。",
+    "tourist.grim-pirate": "あの線路から聞こえてくるのは、ぞっとするような物語...#駅の奥深くから聞こえたアナウンス...#ああ、列車に乗り遅れただけなんだ。",
 
-    "tourist.blackgull-pirate.1": "なんだと！他の連中はどこだ？",
+    "tourist.blackgull-pirate.1": "なんてこった！他の連中はどこだ？",
     "tourist.blackgull-pirate.2": "もうすぐ乗船の時間だぞ...",
 
-    "tourist.bag-dog.1": "(彼女は冒険中だ)",
-    "tourist.bag-dog.2": "(彼女はキャリーのベッドの中で休んでいる)",
+    "tourist.bag-dog.1": "（彼女は冒険の真っ最中だ）",
+    "tourist.bag-dog.2": "（キャリーバッグの中で休憩中だ）",
 
 
     /*********
     ** Furniture
     *********/
     // calendars
-    "furniture.calendar-city.name": "都会カレンダー",
+    "furniture.calendar-city.name": "町カレンダー",
     "furniture.calendar-nature.name": "自然カレンダー",
 
     // wall decor
     "furniture.clock.name": "時計",
     "furniture.transit-map.name": "路線図",
-    "furniture.travel-pictures.name": "旅行写真",
-    "furniture.welcome-sign.name": "ウェルコムボード",
+    "furniture.travel-pictures.name": "旅の写真",
+    "furniture.welcome-sign.name": "ウェルカムサイン",
 
     // rugs
     "furniture.posh-rug.name": "高級ラグ",
 
     // general decor
-    "furniture.board-sign.name": "掲示板ボード",
+    "furniture.board-sign.name": "案内板",
     "furniture.postbox.name": "郵便ポスト",
     "furniture.suitcase-blue.name": "青のスーツケース",
     "furniture.suitcase-pink.name": "ピンクのスーツケース",
-    "furniture.trash-can.name": "大型ゴミ箱",
-    "furniture.trash-can-messy.name": "散らかった大型ゴミ箱",
+    "furniture.trash-can.name": "ゴミ箱",
+    "furniture.trash-can-messy.name": "散らかったゴミ箱",
 
 
     /*********
     ** Generic Mod Config Menu UI
     *********/
-    // TODO
-    "config.require-pam-bus.name": "Require Pam's bus",
-    "config.require-pam-bus.desc": "Whether you must repair Pam's bus before departing from the Stardew Valley bus stop. If not required, you can take the bus to Central Station (but not the desert) before it's repaired.",
+    "config.require-pam-bus.name": "パムのバス修理を必須にする",
+    "config.require-pam-bus.desc": "スターデューバレーのバス停から出発する前に、パムのバスを修理済みである必要があるかどうか。無効の場合、修理前でも中央駅へは行けます（ただし砂漠へは行けません）。",
 
-    // TODO
-    "config.require-pam.name": "Require Pam",
-    "config.require-pam.desc": "Whether Pam must be standing at the Stardew Valley bus stop before you can depart from there (equivalent to when the mod isn't installed)."
+    "config.require-pam.name": "パムを必須にする",
+    "config.require-pam.desc": "スターデューバレーのバス停から出発する際、パムがバス停に立っている必要があるかどうか（MOD未導入時と同じ仕様）。"
 }
