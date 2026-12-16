@@ -2,7 +2,7 @@
 
 # Release notes
 ## Upcoming release
-* Improved translations. Thanks to AcTePuKc (added Bulgarian) and zeashel (added Indonesian)!
+* Improved translations. Thanks to AcTePuKc (added Bulgarian), Quan2808 (added Vietnamese), and zeashel (added Indonesian)!
 
 ## 1.9.25
 Released 14 March 2026 for SMAPI 4.1.10 or later.

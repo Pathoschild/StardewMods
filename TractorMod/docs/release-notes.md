@@ -4,7 +4,7 @@
 ## Upcoming release
 * Removed timer on the tractor buff icon (since it's active until you dismount it).
 * Fixed typo in config UI.
-* Improved translations. Thanks to AcTePuKc (added Bulgarian), Fen1kks (updated Turkish), and kr0n0m3tr0-88 (updated Spanish)!
+* Improved translations. Thanks to AcTePuKc (added Bulgarian), CuteCat233 (updated Chinese), Fen1kks (updated Turkish), kr0n0m3tr0-88 (updated Spanish), and mitekano23 (updated Japanese)!
 
 ## 4.24.4
 Released 14 March 2026 for SMAPI 4.1.10 or later.
