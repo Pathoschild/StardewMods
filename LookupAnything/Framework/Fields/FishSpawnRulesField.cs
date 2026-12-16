@@ -89,14 +89,30 @@ internal class FishSpawnRulesField : CheckboxListField
     /// <param name="showUncaughtFishSpawnRules">Whether to show spawn conditions for uncaught fish.</param>
     private static IEnumerable<CheckboxList> GetConditions(GameHelper gameHelper, GameLocation location, Vector2 tile, string fishAreaId, bool showUncaughtFishSpawnRules)
     {
+        HashSet<string> added = [];
+
         foreach (FishSpawnData spawnRules in gameHelper.GetFishSpawnRules(location, tile, fishAreaId))
         {
+            // parse item data
             ParsedItemData fishItemData = ItemRegistry.GetDataOrErrorItem(spawnRules.FishItem.QualifiedItemId);
             bool isCheckboxListHidden = !showUncaughtFishSpawnRules && !FishSpawnRulesField.HasPlayerCaughtFish(fishItemData);
+            Checkbox[] conditions = FishSpawnRulesField.GetConditions(gameHelper, fishItemData).ToArray();
 
-            CheckboxList checkboxList = new(FishSpawnRulesField.GetConditions(gameHelper, fishItemData), isCheckboxListHidden);
+            // skip duplicates
+            {
+                string textRepresentation =
+                    $"""
+                    {fishItemData.QualifiedItemId}
+                    -{string.Join("\n-", conditions.Select(checkbox => string.Join("", checkbox.Text.Select(p => p.Text))))}
+                    """;
+
+                if (!added.Add(textRepresentation))
+                    continue;
+            }
+
+            // add field
+            CheckboxList checkboxList = new(conditions, isCheckboxListHidden);
             checkboxList.AddIntro(fishItemData.DisplayName, new SpriteInfo(fishItemData.GetTexture(), fishItemData.GetSourceRect()));
-
             yield return checkboxList;
         }
     }
@@ -166,7 +182,7 @@ internal class FishSpawnRulesField : CheckboxListField
             yield return FishSpawnRulesField.GetCondition(
                 label: I18n.Item_FishSpawnRules_Locations(
                     locations: I18n.List(
-                        spawnRules.Locations.Select(gameHelper.GetLocationDisplayName).OrderBy(p => p)
+                        spawnRules.Locations.Select(gameHelper.GetLocationDisplayName).OrderBy(p => p).Distinct()
                     )
                 ),
                 isMet: spawnRules.MatchesLocation(Game1.currentLocation.Name)
@@ -189,7 +205,7 @@ internal class FishSpawnRulesField : CheckboxListField
                 if (locationsBySeason.TryGetValue(season, out string[]? locationNames))
                 {
                     summary.Add(new FormattedText(
-                        text: Environment.NewLine + I18n.Item_FishSpawnRules_LocationsBySeason_SeasonLocations(season: gameHelper.TranslateSeason(season), locations: I18n.List(locationNames)),
+                        text: Environment.NewLine + I18n.Item_FishSpawnRules_LocationsBySeason_SeasonLocations(season: gameHelper.TranslateSeason(season), locations: I18n.List(locationNames.OrderBy(p => p).Distinct())),
                         color: season == Game1.currentSeason ? Color.Black : Color.Gray
                     ));
                 }

@@ -76,20 +76,17 @@
     // message from the transit area doors
     "location.transit-area-doors": "Bu yol rıhtıma ve platformlara geri dönüyor. Öncelikle bilet gişesinden bir bilet almalısın.",
 
-    // messages from exit door
+    // rare messages in Central Station
     "location.exit-door.strange-sounds": "...?",
 
-    // rare messages from ticket counter
     "location.ticket-counter.1": "(Bilet gişesine bakmaya çalışıyorsun, ama renkli camın ardında belirsiz bir gölgeden başka bir şey göremiyorsun.)",
     "location.ticket-counter.2": "(Camın ardından tuhaf fısıltılar geliyor.)",
     "location.ticket-counter.3": "(Aniden bir saniyeliğine renkli camın arkasını görebildin. Tekrar düşününce, ne gördüğünü hatırlayamıyorsun.)",
 
-    // rare messages from ticket machine
     "location.ticket-machine.1": "(Bilet gişesinden belirsiz bir onaylamama seziyorsun. Belki de sadece hayal ediyorsundur.)",
     "location.ticket-machine.2": "(Bilet gişesini atladığın için belirsiz bir huzursuzluk hissediyorsun.)",
     "location.ticket-machine.3": "(Makine hayatında hiç duymadığın düzinelerce yer listeliyor. Gözünü kırpar kırpmaz liste eski hâline döner.)",
 
-    // rare messages from cola machine
     "location.cola-machine.1": "(Bu makine sadece Joja Kola satıyor, ama yaklaştıkça bir şey pikap tepsisine çarpıyor.)",
     "location.cola-machine.2": "(Kola makinesine yaklaşıyorsun. Sen daha hiçbir şey yapmadan, bir şey takırdayarak düşüveriyor.)",
     "location.cola-machine.3": "(Bir şekilde kola makinesinin yardım etmek istediğini hissediyorsun.)",
@@ -127,7 +124,7 @@
 
     "tourist.flamingo.1": "...",
     "tourist.flamingo.2": "...?",
-    "tourist.flamingo.3": "*honk!*",
+    "tourist.flamingo.3": "*honk!*", // TODO
     "tourist.flamingo.4": "(Seni titizlikle görmezden geliyor.)",
 
     "tourist.shrouded-figure": "Bir ücret karşılığında seni eve yollayabilirim.#Ama sadece otobüse binebilirsin.",
@@ -192,7 +189,6 @@
     "config.require-pam-bus.name": "Pam'in Otobüsü Gerekiyor",
     "config.require-pam-bus.desc": "Pam'in otobüsünü Stardew Valley durağından ayrılmadan önce tamir etmenizin gerekip gerekmediğini belirler. Eğer zorunlu değilse, otobüs henüz tamir edilmeden Merkez İstasyon'a gidebilirsiniz (ancak Çöl'e gidemezsiniz).",
 
-    // TODO
-    "config.require-pam.name": "Require Pam",
-    "config.require-pam.desc": "Whether Pam must be standing at the Stardew Valley bus stop before you can depart from there (equivalent to when the mod isn't installed)."
+    "config.require-pam.name": "Pam Gerekli",
+    "config.require-pam.desc": "Stardew Valley otobüs durağından yola çıkabilmeniz için Pam'in orada bulunmasının zorunlu olup olmayacağı (mod yüklü olmadığındaki davranış ile aynı)."
 }

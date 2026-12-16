@@ -1,8 +1,13 @@
 ﻿[← back to readme](README.md)
 
 # Release notes
+## Upcoming release
+* Removed timer on the tractor buff icon (since it's active until you dismount it).
+* Fixed typo in config UI.
+* Improved translations. Thanks to AcTePuKc (added Bulgarian), Fen1kks (updated Turkish), and kr0n0m3tr0-88 (updated Spanish)!
+
 ## 4.24.4
-Released 14 March 2016 for SMAPI 4.1.10 or later.
+Released 14 March 2026 for SMAPI 4.1.10 or later.
 
 * Tractor Mod downloads are now created via [automated and attested builds](https://www.patreon.com/posts/automated-builds-148417912).  
   _This guarantees that the download only contains what's in the public source code and hasn't been tampered with._

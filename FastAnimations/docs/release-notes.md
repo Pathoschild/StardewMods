@@ -1,8 +1,11 @@
 ﻿[← back to readme](README.md)
 
 # Release notes
+## Upcoming release
+* Improved translations. Thanks to AcTePuKc (added Bulgarian), jjongleee (updated Korean), and kr0n0m3tr0-88 (updated Spanish)!
+
 ## 1.16.2
-Released 14 March 2016 for SMAPI 4.2.0 or later.
+Released 14 March 2026 for SMAPI 4.2.0 or later.
 
 * Fast Animations downloads are now created via [automated and attested builds](https://www.patreon.com/posts/automated-builds-148417912).  
   _This guarantees that the download only contains what's in the public source code and hasn't been tampered with._

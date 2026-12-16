@@ -9,6 +9,10 @@ When releasing a format change, don't forget to update the smapi.io/json schema!
 
 
 -->
+## Upcoming release
+* Fixed `{{PathPart}}` not handling numeric indexes correctly.
+* Fixed debug texture view not navigating between textures consistently.
+
 ## 2.9.1
 Released 14 March 2026 for SMAPI 4.4.0 or later.
 
@@ -560,7 +564,7 @@ Released 09 July 2021 for SMAPI 3.9.5 or later.
 ## 1.23.1
 Released 25 May 2021 for SMAPI 3.9.5 or later.
 
-* `EditMap` patches with `FromFile` no longer require `ToArea`. (It now defaults defaults to an area starting from the the top-left.)
+* `EditMap` patches with `FromFile` no longer require `ToArea`. (It now defaults defaults to an area starting from the top-left.)
 * Fixed 'unknown reserved argument' errors in Content Patcher 1.23.0 for content packs which use `inputSeparator`.
 
 ## 1.23.0

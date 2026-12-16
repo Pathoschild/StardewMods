@@ -1,8 +1,21 @@
 ﻿[← back to readme](README.md)
 
 # Release notes
+## Upcoming release
+* When using the on-screen keyboard on the search menu, closing the keyboard now snaps back to the search box so navigation is more intuitive.
+* Improved the optional 'raw data' field:
+  * Friendship data is now extracted where applicable.
+  * List/dictionary values are now shown as multi-line lists for readability.
+* Improved input handling in search UI when search box is selected (thanks to khanshoaib3!).
+* Extended [custom menu conventional fields](author-guide.md#hovered-content-in-custom-menus) to support properties too (thanks to Mushymato!).
+* Fixed bush lookup error when Custom Bush reports no applicable seasons; the lookup will now show 'unknown' as the next harvest date in that case.
+* Fixed item lookups' fish spawn rules showing duplicate entries. These are now merged automatically.
+* Fixed item lookups' fish spawn locations not always sorted.
+* Fixed item/NPC lookup from a custom menu with an invalid field type.
+* Improved translations. Thanks to AcTePuKc (added Bulgarian), Fen1kks (updated Turkish), jjongleee (updated Korean), and kr0n0m3tr0-88 (updated Spanish)!
+
 ## 1.55.0
-Released 14 March 2016 for SMAPI 4.3.1 or later.
+Released 14 March 2026 for SMAPI 4.3.1 or later.
 
 * You can now double-tap the screen on Android to look up whatever's under the tap (thanks to ferrles124!).
 * Improved performance when viewing lookups with a lot of information shown.

@@ -162,7 +162,7 @@
     "condition.item-type.input": "vật phẩm đầu vào",
     "condition.item-type.target": "vật phẩm mục tiêu",
 
-    "condition.raw-context-tag": "context tag \"{{tag}}\"",
+    "condition.raw-context-tag": "context tag \"{{tag}}\"", // TODO
     "condition.raw-condition": "query \"{{tag}}\"", // TODO
 
     "condition.item-context-tag": "{{item}} có thẻ ngữ cảnh {{tags}}",
@@ -203,7 +203,7 @@
     "animal.produce-ready": "Sản phẩm đã sẵn sàng",
     "animal.growth": "Trưởng thành",
     "animal.sells-for": "Giá bán",
-    "animal.golden-cracker": "Golden animal cracker", // also used for fish ponds // TODO
+    "animal.golden-cracker": "Golden animal cracker", // TODO // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "không được cho ăn hôm qua",
@@ -382,7 +382,7 @@
     "item.sells-to.shipping-box": "Thùng bán hàng",
     "item.recipes-for-ingredient.entry": "{{name}} (cần {{count}})",
     "item.recipes-for-machine.multiple-items": "{{name}} x{{count}}",
-    "item.recipes-for-machine.same-as-input": "[giống như đầu vào]",
+    "item.recipes-for-machine.same-as-input": "[giống như đầu vào]", // e.g. crystalarium produces same item that was put in
     "item.recipes-for-machine.too-complex": "Một số quy tắc của máy quá phức tạp để hiển thị.",
     "item.number-owned.summary": "Bạn sở hữu {{count}} cái",
     "item.number-owned-flavored.summary": "you own {{count}} ({{name}}) or {{baseCount}} ({{baseName}}) of these", // TODO // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
@@ -463,7 +463,7 @@
     "item.melee-weapon.critical-damage.label": "tăng {{multiplier}} sát thương cơ bản (trước khi được cộng thêm)",
     "item.melee-weapon.defense.label": "{{amount}} khi trang bị",
     "item.melee-weapon.knockback.label": "{{amount}} ({{multiplier}} lần tầm cơ bản)",
-    "item.melee-weapon.reach.label": "{{amount}} pixels",
+    "item.melee-weapon.reach.label": "{{amount}} pixels", // TODO
     "item.melee-weapon.speed.shown-vs-actual": "hiện tại: {{shownSpeed}}{{lineBreak}}thực tế: {{actualSpeed}}",
     "item.melee-weapon.speed.summary": "{{speed}} ({{milliseconds}} mili giây mỗi lần vung, trước khi cộng thêm tốc độ)",
 
@@ -540,7 +540,7 @@
     "npc.unowned-gift-taste": "{{count}} vật phẩm chưa biết",
     "npc.schedule.current-position": "Currently at {{locationName}} ({{x}}, {{y}}).", // TODO
     "npc.schedule.no-entries": "No schedule loaded.", // TODO
-    "npc.schedule.not-following-schedule": "Currently not following a schedule. This usually means the NPC is doing special behaviors (e.g. at the movie theater).", //  TODO
+    "npc.schedule.not-following-schedule": "Currently not following a schedule. This usually means the NPC is doing special behaviors (e.g. at the movie theater).", // TODO
     "npc.schedule.entry": "{{time}}: walk to {{locationName}} ({{x}}, {{y}}).", // TODO
     "npc.schedule.farmhand.unknown-position": "Currently in an unknown location on the host.", // TODO
     "npc.schedule.farmhand.unknown-schedule": "In multiplayer, NPCs are managed by the host so their schedule isn't available.", // TODO
@@ -839,7 +839,6 @@
     "config.toggle-lookup-on-double-click.description": "Whether to toggle the lookup UI by clicking the left mouse button twice. This looks up the tapped position if possible.",
     "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap",
     "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.",
-
     "config.toggle-search.name": "Chuyển đổi tìm kiếm",
     "config.toggle-search.desc": "Các phím để chuyển đổi giao diện tìm kiếm.",
     "config.scroll-up.name": "Cuộn lên",
