@@ -15,12 +15,6 @@ internal class ReloadCommand : BaseCommand
     /*********
     ** Fields
     *********/
-    /// <summary>Manages loading and unloading patches.</summary>
-    private readonly Func<PatchLoader> GetPatchLoader;
-
-    /// <summary>Manages loaded patches.</summary>
-    private readonly Func<PatchManager> GetPatchManager;
-
     /// <summary>Manages content assets for a screen.</summary>
     private readonly Func<ScreenManager> GetScreenManager;
 
@@ -36,15 +30,11 @@ internal class ReloadCommand : BaseCommand
     *********/
     /// <summary>Construct an instance.</summary>
     /// <param name="monitor">Encapsulates monitoring and logging.</param>
-    /// <param name="getPatchLoader">Manages loading and unloading patches.</param>
-    /// <param name="getPatchManager">Manages loaded patches.</param>
     /// <param name="contentPacks">The loaded content packs.</param>
     /// <param name="updateContext">A callback which immediately updates the current condition context.</param>
-    public ReloadCommand(IMonitor monitor, Func<PatchLoader> getPatchLoader, Func<PatchManager> getPatchManager, Func<ScreenManager> getScreenManager, LoadedContentPack[] contentPacks, Action updateContext)
+    public ReloadCommand(IMonitor monitor, Func<ScreenManager> getScreenManager, LoadedContentPack[] contentPacks, Action updateContext)
         : base(monitor, "reload")
     {
-        this.GetPatchLoader = getPatchLoader;
-        this.GetPatchManager = getPatchManager;
         this.GetScreenManager = getScreenManager;
         this.ContentPacks = contentPacks;
         this.UpdateContext = updateContext;
@@ -67,9 +57,10 @@ internal class ReloadCommand : BaseCommand
     /// <inheritdoc />
     public override void Handle(string[] args)
     {
-        var patchLoader = this.GetPatchLoader();
-        var patchManager = this.GetPatchManager();
-        var screenManager = this.GetScreenManager();
+        // get managers
+        ScreenManager screenManager = this.GetScreenManager();
+        PatchLoader patchLoader = screenManager.PatchLoader;
+        PatchManager patchManager = screenManager.PatchManager;
 
         // get args
         string packId = ArgUtility.Get(args, 0, allowBlank: false);

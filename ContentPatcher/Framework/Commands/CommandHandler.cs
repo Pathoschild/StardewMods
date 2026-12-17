@@ -55,8 +55,6 @@ internal class CommandHandler : GenericCommandHandler
             ),
             new ReloadCommand(
                 monitor: monitor,
-                getPatchLoader: () => screenManager.Value.PatchLoader,
-                getPatchManager: () => screenManager.Value.PatchManager,
                 getScreenManager: () => screenManager.Value,
                 contentPacks: contentPacks,
                 updateContext: updateContext
