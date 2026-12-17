@@ -112,11 +112,18 @@ internal class ReloadCommand : BaseCommand
         }
         else
         {
-            // reload patches
-            patchLoader.UnloadPatchesLoadedBy(pack);
-            if (!pack.TryReloadContent(out string? loadContentError))
+            // reload content
+            try
             {
-                this.Monitor.Log($"Failed to reload content pack '{pack.Manifest.Name}' for configuration changes: {loadContentError}. The content pack may not be in a valid state.", LogLevel.Error); // should never happen
+                if (!pack.TryReloadContent(out string? loadContentError))
+                {
+                    this.Monitor.Log($"Failed to reload content pack '{pack.Manifest.Name}': {loadContentError.TrimEnd('.')}. Its patches weren't changed.", LogLevel.Error);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Monitor.Log($"Failed to reload content pack '{pack.Manifest.Name}'. Its patches weren't changed. Technical details:\n{ex}", LogLevel.Error);
                 return;
             }
 
@@ -140,7 +147,8 @@ internal class ReloadCommand : BaseCommand
                 this.Monitor.Log($"Error updating the Generic Mod Config Menu options for content pack '{pack.ContentPack.Manifest.Name}'. Technical details:\n{ex}", LogLevel.Error);
             }
 
-            // reapply
+            // reload tokens & patches
+            patchLoader.UnloadPatchesLoadedBy(pack);
             screenManager.ReloadContentPack(pack);
         }
 
