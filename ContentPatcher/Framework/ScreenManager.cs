@@ -55,6 +55,7 @@ internal class ScreenManager
     /// <summary>Whether <see cref="Initialize"/> has been called for this instance.</summary>
     public bool IsInitialized { get; private set; }
 
+    /// <summary>The installed mod IDs.</summary>
     private IInvariantSet InstalledMods;
 
 
@@ -218,6 +219,9 @@ internal class ScreenManager
         this.PatchManager.UpdateContext(this.Helper.GameContent, changedGlobalTokens, updateType);
     }
 
+    /// <summary>Reload a content pack's tokens and patches for this screen.</summary>
+    /// <param name="contentPack">The content pack to reload. Its content and config should already be reloaded, and its patches unloaded.</param>
+    /// <remarks>This has no effect on <see cref="ContentConfig.CustomLocations"/>.</remarks>
     public void ReloadContentPack(LoadedContentPack contentPack)
     {
         this.TokenManager.ClearLocalToken(contentPack.ContentPack);

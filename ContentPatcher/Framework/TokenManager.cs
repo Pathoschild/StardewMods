@@ -76,6 +76,9 @@ internal class TokenManager : IContext
             this.GlobalContext.Save(new Token(valueProvider));
     }
 
+    /// <summary>Stop tracking the local tokens for a content pack, so the next <see cref="TrackLocalTokens"/> call creates a new token context for it.</summary>
+    /// <param name="pack">The content pack whose local tokens to remove.</param>
+    /// <returns>Returns whether the content pack's local tokens were being tracked.</returns>
     public bool ClearLocalToken(IContentPack pack)
     {
         string scope = pack.Manifest.UniqueID.Trim();

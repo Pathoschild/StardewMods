@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using ContentPatcher.Framework.Conditions;
+using ContentPatcher.Framework.ConfigModels;
 using ContentPatcher.Framework.Patches;
 using Pathoschild.Stardew.Common.Commands;
 using StardewModdingAPI;
@@ -33,6 +34,7 @@ internal class ReloadCommand : BaseCommand
     *********/
     /// <summary>Construct an instance.</summary>
     /// <param name="monitor">Encapsulates monitoring and logging.</param>
+    /// <param name="getScreenManager">Manages content assets for a screen.</param>
     /// <param name="contentPacks">The loaded content packs.</param>
     /// <param name="updateContext">A callback which immediately updates the current condition context.</param>
     /// <param name="registerConfigMenu">Reset a content pack's config menu registration with Generic Mod Config Menu to match its data.</param>
@@ -52,10 +54,10 @@ internal class ReloadCommand : BaseCommand
             $"""
             patch reload
                Usage: patch reload "<content pack ID>"
-               Reloads every patch for the content pack with this mod ID. Non-patch content (like config schema and dynamic tokens) aren't reloaded.
+               Reloads the content pack with this mod ID (including its patches, config schema and config.json, dynamic tokens, and aliases). The deprecated {nameof(ContentConfig.CustomLocations)} field isn't reloaded.
 
                Usage: patch reload "<content pack ID>" "<include file>"
-               Reloads patches for the content pack with this mod ID, but only those loaded through an {PatchType.Include} patch with this relative path. Non-patch content (like config schema and dynamic tokens) aren't reloaded.
+               Reloads patches for the content pack with this mod ID, but only those loaded through an {PatchType.Include} patch with this relative path.
             """;
     }
 

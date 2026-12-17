@@ -30,6 +30,8 @@ internal class LoadedContentPack : RawContentPack
         this.Config = config;
     }
 
+    /// <summary>Reload the content pack's <c>config.json</c> file from the loaded content, and save the normalized file.</summary>
+    /// <remarks>This reloads the config schema from the content loaded by <see cref="RawContentPack.TryReloadContent"/> (not from disk directly).</remarks>
     public void ReloadConfig()
     {
         var config = this.ConfigFileHandler.Read(this.ContentPack, this.Content.ConfigSchema, this.Content.Format!);
