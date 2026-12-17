@@ -93,7 +93,7 @@ internal class ScreenManager
         this.UpdateContext(ContextUpdateType.All);
 
         // load context
-        this.LoadContentPacks(contentPacks, installedMods);
+        this.LoadContentPacks(contentPacks, installedMods, loadCustomLocations: true);
 
         // set initial context once patches + dynamic tokens + custom tokens are loaded
         this.UpdateContext(ContextUpdateType.All);
@@ -221,16 +221,11 @@ internal class ScreenManager
     public void ReloadContentPack(LoadedContentPack contentPack)
     {
         this.TokenManager.ClearLocalToken(contentPack.ContentPack);
-        int oldLocations = this.CustomLocationManager.ClearContentPack(contentPack.ContentPack);
 
-        this.LoadContentPacks([contentPack], this.InstalledMods);
+        this.LoadContentPacks([contentPack], this.InstalledMods, loadCustomLocations: false);
 
-        int newLocations = this.CustomLocationManager.GetCustomLocationData().Where(location => location.ContentPack.Manifest.UniqueID == contentPack.Manifest.UniqueID).Count();
-
-        if (oldLocations > 0 || newLocations > 0)
-        {
-            this.Helper.GameContent.InvalidateCache("Data/Locations");
-        }
+        if (contentPack.Content.CustomLocations.Any() || this.CustomLocationManager.GetCustomLocationData().Any(location => location.ContentPack.Manifest.UniqueID == contentPack.Manifest.UniqueID))
+            this.Monitor.Log($"Content pack '{contentPack.Manifest.Name}' uses the deprecated {nameof(ContentConfig.CustomLocations)} field, which can't be reloaded. You'll need to restart the game to apply changes to it.", LogLevel.Info);
     }
 
     /*********
@@ -239,9 +234,10 @@ internal class ScreenManager
     /// <summary>Load the patches from all registered content packs.</summary>
     /// <param name="contentPacks">The content packs to load.</param>
     /// <param name="installedMods">The mod IDs which are currently installed.</param>
+    /// <param name="loadCustomLocations">Whether to load the content packs' custom locations. This should only be enabled for the initial load, since custom locations can't be reloaded.</param>
     /// <returns>Returns the loaded content pack IDs.</returns>
     [SuppressMessage("ReSharper", "AccessToModifiedClosure", Justification = "The value is used immediately, so this isn't an issue.")]
-    private void LoadContentPacks(IEnumerable<LoadedContentPack> contentPacks, IInvariantSet installedMods)
+    private void LoadContentPacks(IEnumerable<LoadedContentPack> contentPacks, IInvariantSet installedMods, bool loadCustomLocations)
     {
         // load content packs
         foreach (LoadedContentPack current in contentPacks)
@@ -370,10 +366,13 @@ internal class ScreenManager
                 );
 
                 // load custom locations
-                foreach (CustomLocationConfig? location in content.CustomLocations)
+                if (loadCustomLocations)
                 {
-                    if (!this.CustomLocationManager.TryAddCustomLocationConfig(location, current.ContentPack, out string? error))
-                        this.Monitor.Log($"Ignored {current.Manifest.Name} > custom location '{location?.Name}': {error}", LogLevel.Warn);
+                    foreach (CustomLocationConfig? location in content.CustomLocations)
+                    {
+                        if (!this.CustomLocationManager.TryAddCustomLocationConfig(location, current.ContentPack, out string? error))
+                            this.Monitor.Log($"Ignored {current.Manifest.Name} > custom location '{location?.Name}': {error}", LogLevel.Warn);
+                    }
                 }
             }
             catch (Exception ex)
@@ -382,7 +381,8 @@ internal class ScreenManager
             }
         }
 
-        this.CustomLocationManager.EnforceUniqueNames();
+        if (loadCustomLocations)
+            this.CustomLocationManager.EnforceUniqueNames();
     }
 
     /// <summary>Reapply a content pack when its configuration changes.</summary>
