@@ -308,15 +308,14 @@ internal class ModEntry : Mod
         {
             if (contentPack.Config.Any())
             {
-                InvariantDictionary<ConfigField> config = contentPack.Config;
                 var api = new GenericModConfigMenuIntegration<InvariantDictionary<ConfigField>>(
                     modRegistry: this.Helper.ModRegistry,
                     monitor: this.Monitor,
                     manifest: contentPack.Manifest,
-                    getConfig: () => config,
+                    getConfig: () => contentPack.Config,
                     reset: () =>
                     {
-                        foreach (ConfigField configField in config.Values)
+                        foreach (ConfigField configField in contentPack.Config.Values)
                             configField.SetValue(configField.DefaultValues);
                     },
                     saveAndApply: () => this.OnContentPackConfigChanged(contentPack)
@@ -324,7 +323,7 @@ internal class ModEntry : Mod
                 if (!api.IsLoaded)
                     break;
 
-                var configMenu = new GenericModConfigMenuIntegrationForContentPack(contentPack.ContentPack, this.ParseCommaDelimitedField, config);
+                var configMenu = new GenericModConfigMenuIntegrationForContentPack(contentPack.ContentPack, this.ParseCommaDelimitedField, contentPack.Config);
                 contentPack.GMCMAPI = api;
                 contentPack.GMCMConfigMenu = configMenu;
                 configMenu.Register(api, this.Monitor);
