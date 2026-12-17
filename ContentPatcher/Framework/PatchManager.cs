@@ -408,6 +408,13 @@ internal class PatchManager
         return this.PermanentlyDisabledPatches;
     }
 
+    /// <summary>Remove the permanently disabled patches for a content pack, so they're no longer listed after the content pack's patches are unloaded.</summary>
+    /// <param name="contentPack">The content pack whose permanently disabled patches to remove.</param>
+    public void ClearPermanentlyDisabledPatchesForPack(IContentPack contentPack)
+    {
+        this.PermanentlyDisabledPatches.RemoveWhere(patch => patch.ContentPack.Manifest.UniqueID == contentPack.Manifest.UniqueID);
+    }
+
     /// <summary>Get patches which load the given asset in the current context.</summary>
     /// <param name="request">The asset request being intercepted.</param>
     public IEnumerable<LoadPatch> GetCurrentLoaders(AssetRequestedEventArgs request)
