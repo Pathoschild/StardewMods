@@ -13,7 +13,7 @@ internal class LoadedContentPack : RawContentPack
     public ConfigFileHandler ConfigFileHandler { get; }
 
     /// <summary>The content pack's configuration.</summary>
-    public InvariantDictionary<ConfigField> Config { get; }
+    public InvariantDictionary<ConfigField> Config { get; private set; }
 
 
     /*********
@@ -27,6 +27,15 @@ internal class LoadedContentPack : RawContentPack
         : base(contentPack)
     {
         this.ConfigFileHandler = configFileHandler;
+        this.Config = config;
+    }
+
+    /// <summary>Reload the content pack's <c>config.json</c> file from the loaded content, and save the normalized file.</summary>
+    /// <remarks>This reloads the config schema from the content loaded by <see cref="RawContentPack.TryReloadContent"/> (not from disk directly).</remarks>
+    public void ReloadConfig()
+    {
+        var config = this.ConfigFileHandler.Read(this.ContentPack, this.Content.ConfigSchema, this.Content.Format!);
+        this.ConfigFileHandler.Save(this.ContentPack, config);
         this.Config = config;
     }
 }

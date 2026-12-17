@@ -121,9 +121,9 @@ This is mainly useful if you change conditions through the console (like the dat
 update patches without going to bed.
 
 ### `reload`
-`patch reload` reloads patches added by a specific content pack. That lets you change your content pack's JSON files
-while the game is running, and see the changes in-game without restarting the game. Non-patch content (like config
-schema and dynamic tokens) aren't reloaded.
+`patch reload` reloads a specific content pack (including its patches, config schema and `config.json`, dynamic tokens,
+and aliases). That lets you change your content pack's JSON files while the game is running, and see the changes
+in-game without restarting the game. (The deprecated [`CustomLocations`](custom-locations.md) field isn't reloaded.)
 
 For example:
 
