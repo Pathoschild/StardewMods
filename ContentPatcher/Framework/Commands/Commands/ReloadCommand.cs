@@ -24,6 +24,9 @@ internal class ReloadCommand : BaseCommand
     /// <summary>A callback which immediately updates the current condition context.</summary>
     private readonly Action UpdateContext;
 
+    /// <summary>Reset a content pack's config menu registration with Generic Mod Config Menu to match its data.</summary>
+    private readonly Action<LoadedContentPack> RegisterConfigMenu;
+
 
     /*********
     ** Public methods
@@ -32,12 +35,14 @@ internal class ReloadCommand : BaseCommand
     /// <param name="monitor">Encapsulates monitoring and logging.</param>
     /// <param name="contentPacks">The loaded content packs.</param>
     /// <param name="updateContext">A callback which immediately updates the current condition context.</param>
-    public ReloadCommand(IMonitor monitor, Func<ScreenManager> getScreenManager, LoadedContentPack[] contentPacks, Action updateContext)
+    /// <param name="registerConfigMenu">Reset a content pack's config menu registration with Generic Mod Config Menu to match its data.</param>
+    public ReloadCommand(IMonitor monitor, Func<ScreenManager> getScreenManager, LoadedContentPack[] contentPacks, Action updateContext, Action<LoadedContentPack> registerConfigMenu)
         : base(monitor, "reload")
     {
         this.GetScreenManager = getScreenManager;
         this.ContentPacks = contentPacks;
         this.UpdateContext = updateContext;
+        this.RegisterConfigMenu = registerConfigMenu;
     }
 
     /// <inheritdoc />
@@ -107,16 +112,15 @@ internal class ReloadCommand : BaseCommand
         }
         else
         {
-            // unload patches
+            // reload patches
             patchLoader.UnloadPatchesLoadedBy(pack);
-
-            // load pack patches
             if (!pack.TryReloadContent(out string? loadContentError))
             {
                 this.Monitor.Log($"Failed to reload content pack '{pack.Manifest.Name}' for configuration changes: {loadContentError}. The content pack may not be in a valid state.", LogLevel.Error); // should never happen
                 return;
             }
 
+            // reload config
             try
             {
                 pack.ReloadConfig();
@@ -126,6 +130,17 @@ internal class ReloadCommand : BaseCommand
                 this.Monitor.Log($"Error reloading configuration for content pack '{pack.ContentPack.Manifest.Name}'. Technical details:\n{ex}", LogLevel.Error);
             }
 
+            // reload config menu
+            try
+            {
+                this.RegisterConfigMenu(pack);
+            }
+            catch (Exception ex)
+            {
+                this.Monitor.Log($"Error updating the Generic Mod Config Menu options for content pack '{pack.ContentPack.Manifest.Name}'. Technical details:\n{ex}", LogLevel.Error);
+            }
+
+            // reapply
             screenManager.ReloadContentPack(pack);
         }
 
