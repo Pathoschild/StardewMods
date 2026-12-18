@@ -320,20 +320,12 @@ internal class MigrateIdsAction
         // migrate items
         Utility.ForEachItem(item =>
         {
-            MaybeApplyItemMigration(mapQualifiedIds, item);
-
-            // migrate preserved item id (unqualified IDs)
-            if (item is SObject obj2 &&
-                obj2.preservedParentSheetIndex.Value is string preserveId &&
-                mapLocalObjectIds.TryGetValue(preserveId, out ItemMetadata? preserveData))
-            {
-                obj2.preservedParentSheetIndex.Value = preserveData.LocalItemId;
-            }
+            TryMigrateItem(item);
 
             // migrate signs
             if (item is Sign sign)
             {
-                MaybeApplyItemMigration(mapQualifiedIds, sign.displayItem.Value);
+                TryMigrateItem(sign.displayItem.Value);
             }
 
             return true;
@@ -421,30 +413,43 @@ internal class MigrateIdsAction
                 {
                     pond.fishType.Value = data.LocalItemId;
                 }
-                MaybeApplyItemMigration(mapQualifiedIds, pond.output.Value);
-                MaybeApplyItemMigration(mapQualifiedIds, pond.neededItem.Value);
+                TryMigrateItem(pond.output.Value);
+                TryMigrateItem(pond.neededItem.Value);
                 return true;
             });
         }
 
         error = null;
         return true;
-    }
 
-    private static void MaybeApplyItemMigration(Dictionary<string, ItemMetadata> mapQualifiedIds, Item? item)
-    {
-        if (item == null)
-            return;
-        if (!mapQualifiedIds.TryGetValue(item.QualifiedItemId, out ItemMetadata? data))
-            return;
+        void TryMigrateItem(Item? item)
+        {
+            if (item is null)
+                return;
 
-        if (item.ParentSheetIndex == 0 || (int.TryParse(item.ItemId, out int oldIndex) && item.ParentSheetIndex == oldIndex))
-            item.ParentSheetIndex = data.GetParsedData()?.SpriteIndex ?? item.ParentSheetIndex;
+            // migrate main item
+            bool changed = false;
+            if (mapQualifiedIds.TryGetValue(item.QualifiedItemId, out ItemMetadata? data))
+            {
+                if (item.ParentSheetIndex == 0 || (int.TryParse(item.ItemId, out int oldIndex) && item.ParentSheetIndex == oldIndex))
+                    item.ParentSheetIndex = data.GetParsedData()?.SpriteIndex ?? item.ParentSheetIndex;
 
-        item.ItemId = data.LocalItemId;
+                item.ItemId = data.LocalItemId;
 
-        if (item is SObject obj)
-            obj.reloadSprite();
+                changed = true;
+            }
+
+            // migrate preserved item id (unqualified IDs)
+            if (item is SObject obj && obj.preservedParentSheetIndex.Value is { } preserveId && mapLocalObjectIds.TryGetValue(preserveId, out ItemMetadata? preserveData))
+            {
+                obj.preservedParentSheetIndex.Value = preserveData.LocalItemId;
+                changed = true;
+            }
+
+            // update data
+            if (changed)
+                (item as SObject)?.reloadSprite();
+        }
     }
 
     /// <summary>Try to migrate mail IDs.</summary>
