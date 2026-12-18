@@ -396,21 +396,18 @@ internal class MigrateIdsAction
                 }
 #pragma warning restore CS0618
             }
-
-            // fish ponds (unqualified IDs, must be a fish)
-            Utility.ForEachBuilding<FishPond>(pond =>
-            {
-                if (pond.fishType.Value != null && mapLocalObjectIds.TryGetValue(pond.fishType.Value, out ItemMetadata? data)
-                    && data.GetParsedData()?.Category == SObject.FishCategory
-                    && FishPond.GetRawData(data.LocalItemId) != null)
-                {
-                    pond.fishType.Value = data.LocalItemId;
-                }
-                TryMigrateItem(pond.output.Value);
-                TryMigrateItem(pond.neededItem.Value);
-                return true;
-            });
         }
+        Utility.ForEachBuilding<FishPond>(pond =>
+        {
+            // fish ponds (unqualified IDs, must be a fish)
+            if (pond.fishType.Value is not null && mapLocalObjectIds.TryGetValue(pond.fishType.Value, out ItemMetadata? fishData) && fishData.GetParsedData()?.Category is SObject.FishCategory && FishPond.GetRawData(fishData.LocalItemId) != null)
+                pond.fishType.Value = fishData.LocalItemId;
+
+            TryMigrateItem(pond.output.Value);
+            TryMigrateItem(pond.neededItem.Value);
+
+            return true;
+        });
 
         error = null;
         return true;
