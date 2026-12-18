@@ -399,8 +399,8 @@ internal class MigrateIdsAction
         }
         Utility.ForEachBuilding<FishPond>(pond =>
         {
-            // fish ponds (unqualified IDs, must be a fish)
-            if (pond.fishType.Value is not null && mapLocalObjectIds.TryGetValue(pond.fishType.Value, out ItemMetadata? fishData) && fishData.GetParsedData()?.Category is SObject.FishCategory && FishPond.GetRawData(fishData.LocalItemId) != null)
+            // fish ponds (unqualified IDs)
+            if (pond.fishType.Value is not null && mapLocalObjectIds.TryGetValue(pond.fishType.Value, out ItemMetadata? fishData))
                 pond.fishType.Value = fishData.LocalItemId;
 
             TryMigrateItem(pond.output.Value);
