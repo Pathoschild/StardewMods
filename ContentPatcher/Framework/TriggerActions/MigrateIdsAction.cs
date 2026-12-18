@@ -401,7 +401,11 @@ internal class MigrateIdsAction
         {
             // fish ponds (unqualified IDs)
             if (pond.fishType.Value is not null && mapLocalObjectIds.TryGetValue(pond.fishType.Value, out ItemMetadata? fishData))
+            {
                 pond.fishType.Value = fishData.LocalItemId;
+
+                pond.UpdateMaximumOccupancy();
+            }
 
             TryMigrateItem(pond.output.Value);
             TryMigrateItem(pond.neededItem.Value);
