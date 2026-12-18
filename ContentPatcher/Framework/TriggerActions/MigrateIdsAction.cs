@@ -436,7 +436,7 @@ internal class MigrateIdsAction
             }
 
             // migrate preserved item id (unqualified IDs)
-            if (item is SObject obj && obj.preservedParentSheetIndex.Value is { } preserveId && mapLocalObjectIds.TryGetValue(preserveId, out ItemMetadata? preserveData))
+            if (item is SObject obj && obj.GetPreservedItemId() is { } preserveId && mapLocalObjectIds.TryGetValue(preserveId, out ItemMetadata? preserveData))
             {
                 obj.preservedParentSheetIndex.Value = preserveData.LocalItemId;
                 changed = true;
