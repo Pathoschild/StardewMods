@@ -11,7 +11,6 @@ using StardewValley.Delegates;
 using StardewValley.Extensions;
 using StardewValley.GameData.Buildings;
 using StardewValley.ItemTypeDefinitions;
-using StardewValley.Objects;
 using StardewValley.Triggers;
 using SObject = StardewValley.Object;
 
@@ -321,12 +320,6 @@ internal class MigrateIdsAction
         Utility.ForEachItem(item =>
         {
             TryMigrateItem(item);
-
-            // migrate signs
-            if (item is Sign sign)
-            {
-                TryMigrateItem(sign.displayItem.Value);
-            }
 
             return true;
         });
