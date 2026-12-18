@@ -397,6 +397,7 @@ internal class MigrateIdsAction
 #pragma warning restore CS0618
             }
         }
+
         Utility.ForEachBuilding<FishPond>(pond =>
         {
             // fish ponds (unqualified IDs)
@@ -409,6 +410,7 @@ internal class MigrateIdsAction
 
             TryMigrateItem(pond.output.Value);
             TryMigrateItem(pond.neededItem.Value);
+            TryMigrateItem(pond.sign.Value);
 
             return true;
         });
