@@ -135,14 +135,24 @@ internal class CharacterLookupProvider : BaseLookupProvider
                         }
                     }
                     if (selectedDay == -1)
-                        return null;
+                        break;
 
-                    // get villager with a birthday on that date
+                    // get birthday event
+                    Billboard.BillboardDay? dayData = billboard.calendarDayData.GetValueOrDefault(selectedDay);
+                    Billboard.BillboardEvent? birthday =
+                        dayData?.Events.FirstOrDefault(p => p.Type == Billboard.BillboardEventType.Birthday && p.Texture == dayData.Texture) // if target day has multiple birthdays, choose the one that's visible
+                        ?? dayData?.GetEventOfType(Billboard.BillboardEventType.Birthday);
+                    string? npcName = birthday?.Arguments.FirstOrDefault();
+                    if (npcName is null)
+                        break;
+
+                    // get NPC
                     NPC? target = this.GameHelper
                         .GetAllCharacters()
-                        .Where(p => p.Birthday_Season == Game1.currentSeason && p.Birthday_Day == selectedDay)
+                        .Where(p => p.Name == npcName)
                         .MaxBy(p => p.CanSocialize); // SVE duplicates the Marlon NPC, but only one of them is marked social
-                    if (target != null)
+
+                    if (target is not null)
                         return this.BuildSubject(target);
                 }
                 break;
