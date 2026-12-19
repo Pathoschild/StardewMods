@@ -8,6 +8,8 @@
   * List/dictionary values are now shown as multi-line lists for readability.
 * Improved input handling in search UI when search box is selected (thanks to khanshoaib3!).
 * Extended [custom menu conventional fields](author-guide.md#hovered-content-in-custom-menus) to support properties too (thanks to Mushymato!).
+* Improved calendar lookups when multiple NPCs share a birthday to choose the one that's visible,  (thanks to ichortower!).
+* Fixed calendar lookups able to show NPCs who are hidden on the calendar.
 * Fixed bush lookup error when Custom Bush reports no applicable seasons; the lookup will now show 'unknown' as the next harvest date in that case.
 * Fixed item lookups' fish spawn rules showing duplicate entries. These are now merged automatically.
 * Fixed item lookups' fish spawn locations not always sorted.
