@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using ContentPatcher.Framework.Constants;
 
 namespace ContentPatcher.Framework.TextOperations;
@@ -21,10 +22,10 @@ internal class ReplaceDelimitedTextOperation : BaseDelimitedTextOperation
     /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
     /// <param name="search">The value to match.</param>
     /// <param name="replaceWith">The text with which to replace the matched value.</param>
-    /// <param name="delimiter">The text between values in a delimited string.</param>
+    /// <param name="delimit">Info determining to delimit text.</param>
     /// <param name="replaceMode">Which delimited values should be removed.</param>
-    public ReplaceDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, IManagedTokenString replaceWith, string delimiter, TextOperationReplaceMode replaceMode)
-        : base(TextOperationType.ReplaceDelimited, target, search, delimiter, replaceMode)
+    public ReplaceDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, IManagedTokenString replaceWith, DelimitedTextHelper delimit, TextOperationReplaceMode replaceMode)
+        : base(TextOperationType.ReplaceDelimited, target, search, delimit, replaceMode)
     {
         this.ReplaceWith = replaceWith;
 
@@ -36,8 +37,9 @@ internal class ReplaceDelimitedTextOperation : BaseDelimitedTextOperation
     ** Protected methods
     *********/
     /// <inheritdoc />
-    protected override void ApplyToValue(IReadOnlyList<string> values, Lazy<IList<string>> mutableValues, int index)
+    protected override void ApplyToValue(StringBuilder stringBuilder, ReadOnlySpan<char> foundSpan, ReadOnlySpan<char> delimSpan)
     {
-        mutableValues.Value[index] = this.ReplaceWith.Value ?? "";
+        // replace means append the replacement to string builder
+        AppendWithDelim(stringBuilder, this.ReplaceWith.Value.AsSpan(), delimSpan);
     }
 }

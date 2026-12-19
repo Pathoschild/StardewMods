@@ -198,6 +198,44 @@
 </td>
 </tr>
 <tr>
+<td><code>DelimiterStep</code></td>
+<td>
+
+（可选）把原文本分割成此大小的组。
+
+例如，假设原文本为 `a/b/c/d/e/f` ，Delimiter为 `/`:
+
+值                   | 分割
+-------------------- | ------------------------
+`"DelimiterStep": 1` | `["a","b","c","d","e","f"]`
+`"DelimiterStep": 2` | `["a/b","c/d","e/f"]`
+`"DelimiterStep": 4` | `["a/b/c/d","e/f"]`
+
+默认 `1`， 不可低于 `1`.
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterStart</code></td>
+<td>
+
+（可选）原文本分割时，跳过前 N 个 Delimiter。这会改变 DelimiterStep 的分组。
+
+DelimiterStart 从文本开头开始算，即便 ReplaceMode 为 `Last`.
+
+例如，假设原文本为 `a/b/c/d/e/f` ，Delimiter 为 `/`， DelimiterStep 为 2:
+
+值                    | 分割
+--------------------- | ------------------------
+`"DelimiterStart": 0` | `["a/b","c/d","e/f"]`
+`"DelimiterStart": 1` | `["b/c","d/e","f"]`
+`"DelimiterStart": 2` | `["c/d","e/f"]`
+
+默认 `0`， 不可低于 `0`.
+
+</td>
+</tr>
+<tr>
 <td><code>ReplaceMode</code></td>
 <td>
 
