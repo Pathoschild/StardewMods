@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using ContentPatcher.Framework.Constants;
 
 namespace ContentPatcher.Framework.TextOperations;
@@ -13,18 +14,19 @@ internal class RemoveDelimitedTextOperation : BaseDelimitedTextOperation
     /// <summary>Construct an instance.</summary>
     /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
     /// <param name="search">The value to remove from the text.</param>
-    /// <param name="delimiter">The text between values in a delimited string.</param>
+    /// <param name="delimit">Info determining to delimit text.</param>
     /// <param name="replaceMode">Which delimited values should be removed.</param>
-    public RemoveDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, string delimiter, TextOperationReplaceMode replaceMode)
-        : base(TextOperationType.RemoveDelimited, target, search, delimiter, replaceMode) { }
+    public RemoveDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, DelimitedTextHelper delimit, TextOperationReplaceMode replaceMode)
+        : base(TextOperationType.RemoveDelimited, target, search, delimit, replaceMode) { }
 
 
     /*********
     ** Protected methods
     *********/
     /// <inheritdoc />
-    protected override void ApplyToValue(IReadOnlyList<string> values, Lazy<IList<string>> mutableValues, int index)
+    protected override void ApplyToValue(StringBuilder stringBuilder, ReadOnlySpan<char> foundSpan, ReadOnlySpan<char> delimSpan)
     {
-        mutableValues.Value.RemoveAt(index);
+        // removing means no append to string builder
+        return;
     }
 }
