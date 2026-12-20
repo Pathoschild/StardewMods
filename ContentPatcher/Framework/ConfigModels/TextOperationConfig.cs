@@ -24,10 +24,10 @@ internal class TextOperationConfig
 
     /// <summary>When applying <see cref="Delimiter"/>, how many delimited values to skip at the start of the text.</summary>
     /// <remarks>This only changes which text can be replaced by the text operation. It doesn't remove the skipped portion from the final result.</remarks>
-    public int DelimiterStart { get; } = 0;
+    public int DelimiterStart { get; }
 
     /// <summary>When applying <see cref="Delimiter"/>, separate the text into groups of this many values, keeping inner delimiters.</summary>
-    public int DelimiterStep { get; } = 1;
+    public int DelimiterStep { get; }
 
     /****
     ** Append/Prepend/ReplaceDelimited
