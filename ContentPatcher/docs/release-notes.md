@@ -15,6 +15,7 @@ When releasing a format change, don't forget to update the smapi.io/json schema!
   * Fixed `patch reload` unloading all of the content pack's patches if its `content.json` is invalid.
   * Fixed `patch summary` still listing invalid patches after they were fixed and reloaded (thanks to SinZ!).
 * The [`MigrateIds` trigger action](author-guide/trigger-actions.md#migrateids) now also migrates preserved items, and items in fish ponds (thanks to Mushymato!).
+* Added `DelimiterSkip` and `DelimiterStep` fields for `*Delimited` [text operations](author-guide/text-operations.md) (thanks to Mushymato!).
 * Fixed `{{PathPart}}` not handling numeric indexes correctly.
 * Fixed debug texture view not navigating between textures consistently.
 
