@@ -40,7 +40,7 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
         // get values
         string delimiter = this.Delimiter.Delimiter;
         string[] rawValues = text.Split(delimiter);
-        int skip = Math.Clamp(this.Delimiter.DelimiterStart, 0, rawValues.Length);
+        int skip = Math.Clamp(this.Delimiter.DelimiterSkip, 0, rawValues.Length);
         int step = Math.Max(this.Delimiter.DelimiterStep, 1);
         IReadOnlyList<string> values = GroupValuesForOperation(rawValues, delimiter, skip, step);
 

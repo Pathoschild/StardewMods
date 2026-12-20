@@ -21,7 +21,7 @@ internal class Migration_2_10 : BaseMigration
         if (!base.TryMigrate(ref patches, out error))
             return false;
 
-        // 2.10 adds text operation `DelimiterStart` and `DelimiterStep` fields
+        // 2.10 adds text operation `DelimiterSkip` and `DelimiterStep` fields
         foreach (PatchConfig patch in patches)
         {
             foreach (TextOperationConfig? operation in patch.TextOperations)
@@ -29,9 +29,9 @@ internal class Migration_2_10 : BaseMigration
                 if (operation is null)
                     continue;
 
-                if (operation.DelimiterStart is not 0)
+                if (operation.DelimiterSkip is not 0)
                 {
-                    error = this.GetNounPhraseError($"using the {nameof(operation.DelimiterStart)} text operation field");
+                    error = this.GetNounPhraseError($"using the {nameof(operation.DelimiterSkip)} text operation field");
                     return false;
                 }
                 if (operation.DelimiterStep is not (0 or 1))

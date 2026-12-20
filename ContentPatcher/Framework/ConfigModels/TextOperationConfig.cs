@@ -24,7 +24,7 @@ internal class TextOperationConfig
 
     /// <summary>When applying <see cref="Delimiter"/>, how many delimited values to skip at the start of the text.</summary>
     /// <remarks>This only changes which text can be replaced by the text operation. It doesn't remove the skipped portion from the final result.</remarks>
-    public int DelimiterStart { get; }
+    public int DelimiterSkip { get; }
 
     /// <summary>When applying <see cref="Delimiter"/>, separate the text into groups of this many values, keeping inner delimiters.</summary>
     public int DelimiterStep { get; }
@@ -53,18 +53,18 @@ internal class TextOperationConfig
     /// <param name="target"><inheritdoc cref="Target" path="/summary"/></param>
     /// <param name="value"><inheritdoc cref="Value" path="/summary"/></param>
     /// <param name="delimiter"><inheritdoc cref="Delimiter" path="/summary"/></param>
-    /// <param name="delimiterStart"><inheritdoc cref="DelimiterStart" path="/summary"/></param>
+    /// <param name="delimiterSkip"><inheritdoc cref="DelimiterSkip" path="/summary"/></param>
     /// <param name="delimiterStep"><inheritdoc cref="DelimiterStep" path="/summary"/></param>
     /// <param name="search"><inheritdoc cref="Search" path="/summary"/></param>
     /// <param name="replaceMode"><inheritdoc cref="ReplaceMode" path="/summary"/></param>
     [JsonConstructor]
-    public TextOperationConfig(string? operation, string?[]? target, string? value, string? delimiter, int delimiterStart, int delimiterStep, string? search, string? replaceMode)
+    public TextOperationConfig(string? operation, string?[]? target, string? value, string? delimiter, int delimiterSkip, int delimiterStep, string? search, string? replaceMode)
     {
         this.Operation = operation;
         this.Target = target ?? [];
         this.Value = value;
         this.Delimiter = delimiter;
-        this.DelimiterStart = delimiterStart;
+        this.DelimiterSkip = delimiterSkip;
         this.DelimiterStep = delimiterStep;
         this.Search = search;
         this.ReplaceMode = replaceMode;
@@ -78,7 +78,7 @@ internal class TextOperationConfig
             target: other.Target.ToArray(),
             value: other.Value,
             delimiter: other.Delimiter,
-            delimiterStart: other.DelimiterStart,
+            delimiterSkip: other.DelimiterSkip,
             delimiterStep: other.DelimiterStep,
             search: other.Search,
             replaceMode: other.ReplaceMode
@@ -90,6 +90,6 @@ internal class TextOperationConfig
     {
         if (string.IsNullOrEmpty(this.Delimiter))
             return null;
-        return new(this.Delimiter, this.DelimiterStart, this.DelimiterStep);
+        return new(this.Delimiter, this.DelimiterSkip, this.DelimiterStep);
     }
 }
