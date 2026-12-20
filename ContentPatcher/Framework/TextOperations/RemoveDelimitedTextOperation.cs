@@ -14,10 +14,10 @@ internal class RemoveDelimitedTextOperation : BaseDelimitedTextOperation
     /// <summary>Construct an instance.</summary>
     /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
     /// <param name="search">The value to remove from the text.</param>
-    /// <param name="delimit">How to split and join delimited values in the target text.</param>
+    /// <param name="delimiter">How to split and join delimited values in the target text.</param>
     /// <param name="replaceMode">Which delimited values should be removed.</param>
-    public RemoveDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, DelimitedTextHelper delimit, TextOperationReplaceMode replaceMode)
-        : base(TextOperationType.RemoveDelimited, target, search, delimit, replaceMode) { }
+    public RemoveDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, DelimiterOptions delimiter, TextOperationReplaceMode replaceMode)
+        : base(TextOperationType.RemoveDelimited, target, search, delimiter, replaceMode) { }
 
 
     /*********

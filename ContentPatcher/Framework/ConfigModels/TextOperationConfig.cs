@@ -86,7 +86,7 @@ internal class TextOperationConfig
     { }
 
     /// <summary>Get the delimiter options to apply, if any.</summary>
-    public DelimitedTextHelper? GetDelimitedHelper()
+    public DelimiterOptions? GetDelimiterOptions()
     {
         if (string.IsNullOrEmpty(this.Delimiter))
             return null;

@@ -6,4 +6,4 @@ namespace ContentPatcher.Framework.TextOperations;
 /// <param name="Delimiter"><inheritdoc cref="TextOperationConfig.Delimiter" path="/summary"/></param>
 /// <param name="DelimiterStart"><inheritdoc cref="TextOperationConfig.DelimiterStart" path="/summary"/></param>
 /// <param name="DelimiterStep"><inheritdoc cref="TextOperationConfig.DelimiterStep" path="/summary"/></param>
-internal sealed record DelimitedTextHelper(string Delimiter, int DelimiterStart, int DelimiterStep);
+internal sealed record DelimiterOptions(string Delimiter, int DelimiterStart, int DelimiterStep);

@@ -16,7 +16,7 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
     public ITokenString Search { get; }
 
     /// <summary>How to split and join delimited values in the target text.</summary>
-    public DelimitedTextHelper Delimit { get; }
+    public DelimiterOptions Delimiter { get; }
 
     /// <summary>Which delimited values the action should be applied to.</summary>
     public TextOperationReplaceMode ReplaceMode { get; }
@@ -50,10 +50,10 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
         // For ReplaceMode=Last: instead of immediate apply, store the match, then apply at the end when lastness is confirmed
         string result;
         {
-            ReadOnlySpan<char> delimSpan = this.Delimit.Delimiter.AsSpan();
+            ReadOnlySpan<char> delimSpan = this.Delimiter.Delimiter.AsSpan();
             int delimWidth = delimSpan.Length;
-            int start = Math.Max(this.Delimit.DelimiterStart, 0);
-            int step = Math.Max(this.Delimit.DelimiterStep, 1);
+            int start = Math.Max(this.Delimiter.DelimiterStart, 0);
+            int step = Math.Max(this.Delimiter.DelimiterStep, 1);
             int count = 0;
 
             int consumeIdx = 0;
@@ -156,13 +156,13 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
     /// <param name="operation">The text operation to perform.</param>
     /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
     /// <param name="search">The value to match.</param>
-    /// <param name="delimit">How to split and join delimited values in the target text.</param>
+    /// <param name="delimiter">How to split and join delimited values in the target text.</param>
     /// <param name="replaceMode">Which delimited values the action should be applied to.</param>
-    protected BaseDelimitedTextOperation(TextOperationType operation, ICollection<IManagedTokenString> target, IManagedTokenString search, DelimitedTextHelper delimit, TextOperationReplaceMode replaceMode)
+    protected BaseDelimitedTextOperation(TextOperationType operation, ICollection<IManagedTokenString> target, IManagedTokenString search, DelimiterOptions delimiter, TextOperationReplaceMode replaceMode)
         : base(operation, target)
     {
         this.Search = search;
-        this.Delimit = delimit;
+        this.Delimiter = delimiter;
         this.ReplaceMode = replaceMode;
 
         this.Contextuals.Add(search);
