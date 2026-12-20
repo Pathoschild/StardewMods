@@ -1011,7 +1011,7 @@ internal class PatchLoader
 
                 case TextOperationType.RemoveDelimited:
                 case TextOperationType.ReplaceDelimited:
-                    if (string.IsNullOrEmpty(operation.Delimiter))
+                    if (operation.GetDelimiterOptions() is not { } delimiter)
                         return Fail($"{errorPrefix}: the {nameof(operation.Delimiter)} value must be set for a {operationType} text operation.", out error);
                     if (string.IsNullOrWhiteSpace(search.Raw))
                         return Fail($"{errorPrefix}: the {nameof(operation.Search)} value must be set for a {operationType} text operation.", out error);
@@ -1020,14 +1020,14 @@ internal class PatchLoader
                         ? new RemoveDelimitedTextOperation(
                             target: target,
                             search: search,
-                            delimiter: operation.Delimiter,
+                            delimiter: delimiter,
                             replaceMode: replaceMode
                         )
                         : new ReplaceDelimitedTextOperation(
                             target: target,
                             search: search,
                             replaceWith: value,
-                            delimiter: operation.Delimiter,
+                            delimiter: delimiter,
                             replaceMode: replaceMode
                         );
                     break;

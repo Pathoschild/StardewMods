@@ -1,4 +1,5 @@
 using System.Linq;
+using ContentPatcher.Framework.TextOperations;
 using Newtonsoft.Json;
 
 namespace ContentPatcher.Framework.ConfigModels;
@@ -21,6 +22,13 @@ internal class TextOperationConfig
     /// <summary>The text between values in a delimited string.</summary>
     public string? Delimiter { get; }
 
+    /// <summary>When applying <see cref="Delimiter"/>, how many delimited values to skip at the start of the text.</summary>
+    /// <remarks>This only changes which text can be replaced by the text operation. It doesn't remove the skipped portion from the final result.</remarks>
+    public int DelimiterSkip { get; }
+
+    /// <summary>When applying <see cref="Delimiter"/>, separate the text into groups of this many values, keeping inner delimiters.</summary>
+    public int DelimiterStep { get; }
+
     /****
     ** Append/Prepend/ReplaceDelimited
     ****/
@@ -41,19 +49,23 @@ internal class TextOperationConfig
     ** Public methods
     *********/
     /// <summary>Construct an instance.</summary>
-    /// <param name="operation">The text operation to perform.</param>
-    /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
-    /// <param name="value">The operation value (e.g. the value to append or replace with).</param>
-    /// <param name="delimiter">If the target field already has a value, text to add between the previous and inserted values, if any.</param>
-    /// <param name="search">The value to match in the text.</param>
-    /// <param name="replaceMode">Which delimited values should be matched.</param>
+    /// <param name="operation"><inheritdoc cref="Operation" path="/summary"/></param>
+    /// <param name="target"><inheritdoc cref="Target" path="/summary"/></param>
+    /// <param name="value"><inheritdoc cref="Value" path="/summary"/></param>
+    /// <param name="delimiter"><inheritdoc cref="Delimiter" path="/summary"/></param>
+    /// <param name="delimiterSkip"><inheritdoc cref="DelimiterSkip" path="/summary"/></param>
+    /// <param name="delimiterStep"><inheritdoc cref="DelimiterStep" path="/summary"/></param>
+    /// <param name="search"><inheritdoc cref="Search" path="/summary"/></param>
+    /// <param name="replaceMode"><inheritdoc cref="ReplaceMode" path="/summary"/></param>
     [JsonConstructor]
-    public TextOperationConfig(string? operation, string?[]? target, string? value, string? delimiter, string? search, string? replaceMode)
+    public TextOperationConfig(string? operation, string?[]? target, string? value, string? delimiter, int delimiterSkip, int delimiterStep, string? search, string? replaceMode)
     {
         this.Operation = operation;
         this.Target = target ?? [];
         this.Value = value;
         this.Delimiter = delimiter;
+        this.DelimiterSkip = delimiterSkip;
+        this.DelimiterStep = delimiterStep;
         this.Search = search;
         this.ReplaceMode = replaceMode;
     }
@@ -66,8 +78,18 @@ internal class TextOperationConfig
             target: other.Target.ToArray(),
             value: other.Value,
             delimiter: other.Delimiter,
+            delimiterSkip: other.DelimiterSkip,
+            delimiterStep: other.DelimiterStep,
             search: other.Search,
             replaceMode: other.ReplaceMode
         )
     { }
+
+    /// <summary>Get the delimiter options to apply, if any.</summary>
+    public DelimiterOptions? GetDelimiterOptions()
+    {
+        if (string.IsNullOrEmpty(this.Delimiter))
+            return null;
+        return new(this.Delimiter, this.DelimiterSkip, this.DelimiterStep);
+    }
 }
