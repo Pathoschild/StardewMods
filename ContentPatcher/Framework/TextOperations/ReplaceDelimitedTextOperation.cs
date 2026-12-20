@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using ContentPatcher.Framework.Constants;
 
 namespace ContentPatcher.Framework.TextOperations;
@@ -37,9 +36,8 @@ internal class ReplaceDelimitedTextOperation : BaseDelimitedTextOperation
     ** Protected methods
     *********/
     /// <inheritdoc />
-    protected override void ApplyToValue(StringBuilder stringBuilder, ReadOnlySpan<char> foundSpan, ReadOnlySpan<char> delimSpan)
+    protected override void ApplyToValue(IReadOnlyList<string> values, Lazy<IList<string>> mutableValues, int index)
     {
-        // replace means append the replacement to string builder
-        AppendWithDelim(stringBuilder, this.ReplaceWith.Value.AsSpan(), delimSpan);
+        mutableValues.Value[index] = this.ReplaceWith.Value ?? "";
     }
 }

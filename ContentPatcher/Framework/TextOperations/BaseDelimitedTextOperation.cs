@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Text;
+using System.Linq;
 using ContentPatcher.Framework.Constants;
 
 namespace ContentPatcher.Framework.TextOperations;
@@ -37,117 +37,60 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
         if (search is null)
             return text;
 
+        // get values
+        string delimiter = this.Delimiter.Delimiter;
+        string[] rawValues = text.Split(delimiter);
+        int skip = Math.Clamp(this.Delimiter.DelimiterStart, 0, rawValues.Length);
+        int step = Math.Max(this.Delimiter.DelimiterStep, 1);
+        IReadOnlyList<string> values = GroupValuesForOperation(rawValues, delimiter, skip, step);
+
         // apply
-        // 1. the string builder accumulates the final replaced string
-        // 2. search for delim, advancing searchIdx each time
-        // 3. when count number of delim has been found, check string from consumeIdx to now against search
-        //      a. matched: do ApplyToValue if
-        //      b. not matched: put original value on string builder
-        //      c. regardless: advance consumeIdx
-        // 4. after main while loop finishes, handle the remaining span if any
-        //
-        // For ReplaceMode=First: break after first successful apply
-        // For ReplaceMode=Last: instead of immediate apply, store the match, then apply at the end when lastness is confirmed
-        string result;
+        var mutableValues = new Lazy<IList<string>>(() => new List<string>(values));
         {
-            ReadOnlySpan<char> delimSpan = this.Delimiter.Delimiter.AsSpan();
-            int delimWidth = delimSpan.Length;
-            int start = Math.Max(this.Delimiter.DelimiterStart, 0);
-            int step = Math.Max(this.Delimiter.DelimiterStep, 1);
-            int count = 0;
-
-            int consumeIdx = 0;
-            int searchIdx = 0;
-            int searchIdxStep;
-            ReadOnlySpan<char> textSpan = text.AsSpan();
-            StringBuilder stringBuilder = new();
-
-            ReadOnlySpan<char> searchSpan = search.AsSpan();
-            ReadOnlySpan<char> foundSpan;
-
-            int replaceModeLastPos = -1;
-            ReadOnlySpan<char> replaceModeLastFoundSpan = text.AsSpan();
-
-            while ((searchIdxStep = textSpan[searchIdx..].IndexOf(delimSpan)) > 0)
+            int prevCount = values.Count;
+            switch (this.ReplaceMode)
             {
-                searchIdx += searchIdxStep;
-                count++;
-                if (count >= start && (count - start) % step == 0)
-                {
-                    foundSpan = textSpan[consumeIdx..searchIdx];
-                    if (foundSpan.SequenceEqual(searchSpan))
+                case TextOperationReplaceMode.First:
+                    for (int i = 0; i < prevCount; i++)
                     {
-                        // TODO: this implementation for Last does more work than a real backwards search
-                        // TODO: maybe look at refactoring ReplaceMode to ReplaceDirection
-                        if (this.ReplaceMode == TextOperationReplaceMode.Last)
+                        if (values[i] == search)
                         {
-                            // if we previous matched an element, insert it where it should have gone
-                            if (replaceModeLastPos != -1)
-                            {
-                                InsertWithDelim(stringBuilder, replaceModeLastPos, replaceModeLastFoundSpan, delimSpan);
-                            }
-                            replaceModeLastPos = stringBuilder.Length;
-                            replaceModeLastFoundSpan = foundSpan;
-                        }
-                        else
-                        {
-                            this.ApplyToValue(stringBuilder, foundSpan, delimSpan);
-                            if (this.ReplaceMode == TextOperationReplaceMode.First)
-                            {
-                                // immediately append the rest and break
-                                AppendWithDelim(stringBuilder, textSpan[(searchIdx + delimWidth)..], delimSpan);
-                                consumeIdx = textSpan.Length;
-                                break;
-                            }
+                            this.ApplyToValue(values, mutableValues, i);
+                            break;
                         }
                     }
-                    else
-                    {
-                        AppendWithDelim(stringBuilder, foundSpan, delimSpan);
-                    }
-                    consumeIdx = searchIdx + delimWidth;
-                }
-                searchIdx += delimWidth;
-            }
-            // search is done, deal with remaining text
-            if (consumeIdx < textSpan.Length)
-            {
-                foundSpan = textSpan[consumeIdx..];
-                // we need to have seen 1 less than the required number of delim to consider this as a match
-                if ((count - start) % step == (step - 1) && foundSpan.SequenceEqual(searchSpan))
-                {
-                    // this is not the real last match because the not deliminated final element is matched
-                    if (replaceModeLastPos != -1)
-                    {
-                        InsertWithDelim(stringBuilder, replaceModeLastPos, replaceModeLastFoundSpan, delimSpan);
-                    }
-                    this.ApplyToValue(stringBuilder, foundSpan, delimSpan);
-                }
-                else
-                {
-                    // this is the real last match
-                    if (replaceModeLastPos != -1)
-                    {
-                        this.ApplyToValue(stringBuilder, replaceModeLastFoundSpan, delimSpan);
-                    }
-                    AppendWithDelim(stringBuilder, textSpan[consumeIdx..], delimSpan);
-                }
-            }
-            else
-            {
-                // this is the real last match
-                if (replaceModeLastPos != -1)
-                {
-                    this.ApplyToValue(stringBuilder, replaceModeLastFoundSpan, delimSpan);
-                }
-            }
+                    break;
 
-            result = stringBuilder.ToString();
-            stringBuilder.Clear();
+                case TextOperationReplaceMode.Last:
+                    for (int i = prevCount - 1; i >= 0; i--)
+                    {
+                        if (values[i] == search)
+                        {
+                            this.ApplyToValue(values, mutableValues, i);
+                            break;
+                        }
+                    }
+                    break;
+
+                case TextOperationReplaceMode.All:
+                    for (int i = prevCount - 1; i >= 0; i--)
+                    {
+                        if (values[i] == search)
+                            this.ApplyToValue(values, mutableValues, i);
+                    }
+                    break;
+            }
         }
 
-        return result;
+        // update field
+        if (!mutableValues.IsValueCreated)
+            return text;
+
+        return skip > 0
+            ? string.Join(delimiter, rawValues.Take(skip).Concat(mutableValues.Value))
+            : string.Join(delimiter, mutableValues.Value);
     }
+
 
     /*********
     ** Protected methods
@@ -169,38 +112,29 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
     }
 
     /// <summary>Apply the operation to a matched delimited value.</summary>
-    /// <param name="stringBuilder">The string builder to append to.</param>
-    /// <param name="valueSpan">The prior value matched by delimiter.</param>
-    /// <param name="delimSpan">The delimitor.</param>
-    protected abstract void ApplyToValue(StringBuilder stringBuilder, ReadOnlySpan<char> valueSpan, ReadOnlySpan<char> delimSpan);
+    /// <param name="values">The original values before this operation was applied.</param>
+    /// <param name="mutableValues">The modified values. Accessing the value will mark it modified.</param>
+    /// <param name="index">The index of the delimited value that was matched in <paramref name="values"/>. When applying a <see cref="TextOperationReplaceMode.All"/> operation, the list is iterated in reverse order, so you can safely remove values without offsetting the index.</param>
+    protected abstract void ApplyToValue(IReadOnlyList<string> values, Lazy<IList<string>> mutableValues, int index);
 
-
-    /// <summary>
-    /// Append value to string builder, possibly with a delimiter.
-    /// This is used to emulate string.Join behavior.
-    /// </summary>
-    /// <param name="stringBuilder">The string builder to append to.</param>
-    /// <param name="valueSpan">Value to append.</param>
-    /// <param name="delimSpan">Delimitor to append ahead of value when string builder not empty.</param>
-    protected static void AppendWithDelim(StringBuilder stringBuilder, ReadOnlySpan<char> valueSpan, ReadOnlySpan<char> delimSpan)
+    /// <summary>Get the values which can be matched and edited by the operation, omitting values for <paramref name="skip"/> and combining them for <paramref name="step"/>.</summary>
+    /// <param name="rawValues">The values split by the delimiter.</param>
+    /// <param name="delimiter">The text between values in a delimited string.</param>
+    /// <param name="skip">The number of values at the start of <paramref name="rawValues"/> which should be ignored by the operation.</param>
+    /// <param name="step">The target number of values in each group.</param>
+    private static IReadOnlyList<string> GroupValuesForOperation(string[] rawValues, string delimiter, int skip, int step)
     {
-        if (stringBuilder.Length > 0)
-            stringBuilder.Append(delimSpan);
-        stringBuilder.Append(valueSpan);
-    }
+        if (skip == 0 && step == 1)
+            return rawValues;
 
-    /// <summary>
-    /// Insert value to string builder at specific position, possibly with a delimiter.
-    /// This is used to emulate string.Join behavior, it is only used for ReplaceMode=Last.
-    /// </summary>
-    /// <param name="stringBuilder">The string builder to insert to.</param>
-    /// <param name="pos"></param>
-    /// <param name="valueSpan"></param>
-    /// <param name="delimSpan"></param>
-    private static void InsertWithDelim(StringBuilder stringBuilder, int pos, ReadOnlySpan<char> valueSpan, ReadOnlySpan<char> delimSpan)
-    {
-        if (pos > 0)
-            stringBuilder.Insert(pos, delimSpan);
-        stringBuilder.Insert(pos + delimSpan.Length, valueSpan);
+        var groups = new List<string>((rawValues.Length - skip) / step + 1);
+        for (int i = skip; i < rawValues.Length; i += step)
+        {
+            int count = Math.Min(step, rawValues.Length - i);
+            string value = string.Join(delimiter, rawValues, i, count);
+            groups.Add(value);
+        }
+
+        return groups;
     }
 }
