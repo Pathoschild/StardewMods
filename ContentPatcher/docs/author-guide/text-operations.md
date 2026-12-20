@@ -216,17 +216,19 @@ delimiter          | value 1 | value 2 | value 3
 <td><code>DelimiterStep</code></td>
 <td>
 
-Consider the delimited text in groups of this size.
+_(Optional)_ When applying `Delimiter`, separate the text into groups of this many values, keeping
+inner delimiters.
 
 For example, let's say the target text is `a/b/c/d/e/f` and the delimiter is `/`:
 
-step                 | resolves to
--------------------- | ------------------------
-`"DelimiterStep": 1` | `["a","b","c","d","e","f"]`
-`"DelimiterStep": 2` | `["a/b","c/d","e/f"]`
-`"DelimiterStep": 4` | `["a/b/c/d","e/f"]`
+step                 | value 1   | value 2 | value 3 | value 4 | value 5 | value 6
+-------------------- | --------- | ------- | ------- | ------- | ------- | -------
+`"DelimiterStep": 1` | `a`       | `b`     | `c`     | `d`     | `e`     | `f`
+`"DelimiterStep": 2` | `a/b`     | `c/d`   | `e/f`   |         |         |
+`"DelimiterStep": 3` | `a/b/c`   | `d/e/f` |         |         |         |
+`"DelimiterStep": 4` | `a/b/c/d` | `e/f`   |         |         |         |
 
-Defaults to `1`, cannot be lower than `1`.
+Defaults to `1`.
 
 </td>
 </tr>
@@ -234,19 +236,22 @@ Defaults to `1`, cannot be lower than `1`.
 <td><code>DelimiterStart</code></td>
 <td>
 
-How many instances of delimiter to skip. This affects how DelimiterStep resolves groups of delimited text.
+_(Optional)_ When applying `Delimiter`, how many delimited values to skip at the start of the text.
+This is always counted from the start of the text, even when `ReplaceMode` is `Last`.
 
-DelimiterStart is always counted from the first character of the string, even when ReplaceMode is `Last`.
+This only changes which text can be replaced by the text operation. It doesn't remove the skipped
+portion from the final result.
 
-For example, let's say the target text is `a/b/c/d/e/f`, the delimiter is `/`, and delimiter step is 2:
+For example, let's say the target text is `a/b/c/d/e/f`, the `Delimiter` is `/`, and the
+`DelimiterStep` is 2:
 
-step                  | resolves to
---------------------- | ------------------------
-`"DelimiterStart": 0` | `["a/b","c/d","e/f"]`
-`"DelimiterStart": 1` | `["b/c","d/e","f"]`
-`"DelimiterStart": 2` | `["c/d","e/f"]`
+start                 | value 1 | value 2 | value 3
+--------------------- | ------- | ------- | -------
+`"DelimiterStart": 0` | `a/b`   | `c/d`   | `e/f`
+`"DelimiterStart": 1` | `b/c`   | `d/e`   | `f`
+`"DelimiterStart": 2` | `c/d`   | `e/f`   |
 
-Defaults to `0`, cannot be lower than `0`.
+Defaults to `0`.
 
 </td>
 </tr>
@@ -349,17 +354,19 @@ delimiter          | value 1 | value 2 | value 3
 <td><code>DelimiterStep</code></td>
 <td>
 
-_(Optional)_ Consider the delimited text in groups of this size.
+_(Optional)_ When applying `Delimiter`, separate the text into groups of this many values, keeping
+inner delimiters.
 
 For example, let's say the target text is `a/b/c/d/e/f` and the delimiter is `/`:
 
-value                | resolves to
--------------------- | ------------------------
-`"DelimiterStep": 1` | `["a","b","c","d","e","f"]`
-`"DelimiterStep": 2` | `["a/b","c/d","e/f"]`
-`"DelimiterStep": 4` | `["a/b/c/d","e/f"]`
+step                 | value 1   | value 2 | value 3 | value 4 | value 5 | value 6
+-------------------- | --------- | ------- | ------- | ------- | ------- | -------
+`"DelimiterStep": 1` | `a`       | `b`     | `c`     | `d`     | `e`     | `f`
+`"DelimiterStep": 2` | `a/b`     | `c/d`   | `e/f`   |         |         |
+`"DelimiterStep": 3` | `a/b/c`   | `d/e/f` |         |         |         |
+`"DelimiterStep": 4` | `a/b/c/d` | `e/f`   |         |         |         |
 
-Defaults to `1`, cannot be lower than `1`.
+Defaults to `1`.
 
 </td>
 </tr>
@@ -367,19 +374,22 @@ Defaults to `1`, cannot be lower than `1`.
 <td><code>DelimiterStart</code></td>
 <td>
 
-_(Optional)_ How many instances of delimiter to skip. This affects how DelimiterStep resolves groups of delimited text.
+_(Optional)_ When applying `Delimiter`, how many delimited values to skip at the start of the text.
+This is always counted from the start of the text, even when `ReplaceMode` is `Last`.
 
-DelimiterStart is always counted from the first character of the string, even when ReplaceMode is `Last`.
+This only changes which text can be replaced by the text operation. It doesn't remove the skipped
+portion from the final result.
 
-For example, let's say the target text is `a/b/c/d/e/f`, the delimiter is `/`, and delimiter step is 2:
+For example, let's say the target text is `a/b/c/d/e/f`, the `Delimiter` is `/`, and the
+`DelimiterStep` is 2:
 
-value                 | resolves to
---------------------- | ------------------------
-`"DelimiterStart": 0` | `["a/b","c/d","e/f"]`
-`"DelimiterStart": 1` | `["b/c","d/e","f"]`
-`"DelimiterStart": 2` | `["c/d","e/f"]`
+start                 | value 1 | value 2 | value 3
+--------------------- | ------- | ------- | -------
+`"DelimiterStart": 0` | `a/b`   | `c/d`   | `e/f`
+`"DelimiterStart": 1` | `b/c`   | `d/e`   | `f`
+`"DelimiterStart": 2` | `c/d`   | `e/f`   |
 
-Defaults to `0`, cannot be lower than `0`.
+Defaults to `0`.
 
 </td>
 </tr>

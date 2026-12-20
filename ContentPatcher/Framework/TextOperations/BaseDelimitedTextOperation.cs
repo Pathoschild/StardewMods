@@ -15,7 +15,7 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
     /// <summary>The value to match.</summary>
     public ITokenString Search { get; }
 
-    /// <summary>Helper record that handles splitting and joining of deliminated text for text operations</summary>
+    /// <summary>How to split and join delimited values in the target text.</summary>
     public DelimitedTextHelper Delimit { get; }
 
     /// <summary>Which delimited values the action should be applied to.</summary>
@@ -156,7 +156,7 @@ internal abstract class BaseDelimitedTextOperation : BaseTextOperation
     /// <param name="operation">The text operation to perform.</param>
     /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
     /// <param name="search">The value to match.</param>
-    /// <param name="delimit">Info determining to delimit text.</param>
+    /// <param name="delimit">How to split and join delimited values in the target text.</param>
     /// <param name="replaceMode">Which delimited values the action should be applied to.</param>
     protected BaseDelimitedTextOperation(TextOperationType operation, ICollection<IManagedTokenString> target, IManagedTokenString search, DelimitedTextHelper delimit, TextOperationReplaceMode replaceMode)
         : base(operation, target)

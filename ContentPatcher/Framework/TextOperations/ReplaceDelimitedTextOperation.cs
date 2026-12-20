@@ -22,7 +22,7 @@ internal class ReplaceDelimitedTextOperation : BaseDelimitedTextOperation
     /// <param name="target">The specific text field to change as a breadcrumb path. Each value in the list represents a field to navigate into.</param>
     /// <param name="search">The value to match.</param>
     /// <param name="replaceWith">The text with which to replace the matched value.</param>
-    /// <param name="delimit">Info determining to delimit text.</param>
+    /// <param name="delimit">How to split and join delimited values in the target text.</param>
     /// <param name="replaceMode">Which delimited values should be removed.</param>
     public ReplaceDelimitedTextOperation(ICollection<IManagedTokenString> target, IManagedTokenString search, IManagedTokenString replaceWith, DelimitedTextHelper delimit, TextOperationReplaceMode replaceMode)
         : base(TextOperationType.ReplaceDelimited, target, search, delimit, replaceMode)
