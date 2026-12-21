@@ -34,7 +34,7 @@
     "generic.show-x-results": "hiển thị {{count}} kết quả",
 
     // types
-    "type.achievement": "Achievement", // TODO
+    "type.achievement": "Thành tựu",
     "type.building": "Tòa nhà",
     "type.bush": "Bụi cây",
     "type.fruit-tree": "Cây ăn quả",
@@ -51,7 +51,7 @@
     "quality.iridium": "iridium", // TODO
 
     // item names shown in recipes
-    "item.wild-seeds": "Wild Seeds (Any)", // TODO
+    "item.wild-seeds": "Hạt giống cây dại",
 
     // NPC friendship
     "friendship-status.friendly": "Thân thiện",
@@ -62,8 +62,7 @@
     "friendship-status.kicked-out": "Bị đuổi ra ngoài",
 
     // custom content (shows which mod added an item, NPC, etc)
-    // TODO
-    "added-by-mod": "Added by mod",
+    "added-by-mod": "Được thêm từ mod",
     "added-by-mod.summary": "{{modName}}",
 
     // internal ID
@@ -124,10 +123,10 @@
     "location.forest.island-tip": "{{locationName}} (sông gần ngọn phía nam của hòn đảo lớn)",
     "location.forest.lake": "{{locationName}} (ao)",
     "location.forest.river": "{{locationName}} (sông)",
-    "location.HarveyRoom": "Harvey's Room", // TODO
-    "location.LeoTreeHouse": "Treehouse", // TODO
-    "location.SandyHouse": "Oasis", // TODO
-    "location.SebastianRoom": "Sebastian's Room", // TODO
+    "location.HarveyRoom": "Phòng của Harvey",
+    "location.LeoTreeHouse": "Nhà cây của Leo",
+    "location.SandyHouse": "Cửa hàng Ốc đảo",
+    "location.SebastianRoom": "Phòng của Sebastian",
     "location.submarine": "Tàu Ngầm Chợ Đêm",
     "location.town.northmost-bridge": "{{locationName}} (cây cầu phía bắc)",
     "location.undergroundMine": "Mỏ",
@@ -162,11 +161,11 @@
     "condition.item-type.input": "vật phẩm đầu vào",
     "condition.item-type.target": "vật phẩm mục tiêu",
 
-    "condition.raw-context-tag": "context tag \"{{tag}}\"",
-    "condition.raw-condition": "query \"{{tag}}\"", // TODO
+    "condition.raw-context-tag": "nhãn \"{{tag}}\"",
+    "condition.raw-condition": "điều kiện \"{{tag}}\"",
 
-    "condition.item-context-tag": "{{item}} có thẻ ngữ cảnh {{tags}}",
-    "condition.item-context-tags": "{{item}} có các thẻ ngữ cảnh {{tags}}",
+    "condition.item-context-tag": "{{item}} có nhãn {{tags}}",
+    "condition.item-context-tags": "{{item}} có các nhãn {{tags}}",
     "condition.item-context-tag.value": "'{{tag}}'", // the format of each context tag in the list (each context tag isn't translated)
 
     "condition.item-edibility.edible": "{{item}} có thể ăn được",
@@ -182,14 +181,13 @@
     /*********
     ** Achievement lookups
     *********/
-    // TODO
     // labels
-    "achievement.unlocked": "Unlocked",
-    "achievement.hat-shop": "Hat shop",
+    "achievement.unlocked": "Đã mở khóa",
+    "achievement.hat-shop": "Cửa hàng mũ",
 
     // values
-    "achievement.hat-shop.hats-added": "These hats are added to the Hat Mouse shop when the achievement is unlocked:",
-    "achievement.hat-shop.no-hats-added": "No hats are unlocked by this achievement.",
+    "achievement.hat-shop.hats-added": "Các mũ sau sẽ được thêm vào cửa hàng Chuột Mũ khi mở khóa thành tựu:",
+    "achievement.hat-shop.no-hats-added": "Thành tựu này không mở khóa mũ nào.",
 
 
     /*********
@@ -203,7 +201,7 @@
     "animal.produce-ready": "Sản phẩm đã sẵn sàng",
     "animal.growth": "Trưởng thành",
     "animal.sells-for": "Giá bán",
-    "animal.golden-cracker": "Golden animal cracker", // also used for fish ponds // TODO
+    "animal.golden-cracker": "Bánh quy động vật hoàng kim", // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "không được cho ăn hôm qua",
@@ -212,8 +210,8 @@
     "animal.complaints.no-heater": "không có lò sưởi vào mùa đông",
     "animal.complaints.not-petted": "chưa được vuốt ve hôm nay",
     "animal.complaints.wild-animal-attack": "bị tấn công bởi động vật hoang dã vào ban đêm",
-    "animal.golden-cracker.none": "None. Add a golden animal cracker to double produced items.", // TODO
-    "animal.golden-cracker.applied": "Applied; produced items are doubled.", // TODO
+    "animal.golden-cracker.none": "Chưa có. Thêm \"Bánh quy động vật hoàng kim\" để nhân đôi sản phẩm tạo ra.",
+    "animal.golden-cracker.applied": "Đã áp dụng. Sản phẩm tạo ra được nhân đôi.",
 
 
     /*********
@@ -222,7 +220,7 @@
     // labels
     "building.animals": "Động vật",
     "building.construction": "Xây dựng",
-    "building.construction-costs": "Construction costs", // TODO
+    "building.construction-costs": "Chi phí xây dựng",
     "building.feed-trough": "Khay thức ăn",
     "building.horse": "Ngựa",
     "building.horse-location": "Vị trí ngựa",
@@ -334,8 +332,8 @@
     "crop.summary.drops-X-to-Y": "rơi ra từ {{min}} đến {{max}} ({{percent}}% cơ hội có thêm vụ mùa)",
     "crop.summary.harvest-once": "thu hoạch sau {{daysToFirstHarvest}} ngày",
     "crop.summary.harvest-multi": "thu hoạch sau {{daysToFirstHarvest}} ngày, sau đó mỗi {{daysToNextHarvests}} ngày",
-    "crop.summary.farming-xp": "gives +{{amount}} farming XP per harvest", // TODO
-    "crop.summary.foraging-xp": "gives +{{amount}} foraging XP per harvest", // TODO
+    "crop.summary.farming-xp": "cho +{{amount}} XP trồng trọt mỗi lần thu hoạch",
+    "crop.summary.foraging-xp": "cho +{{amount}} XP hái lượm mỗi lần thu hoạch",
     "crop.summary.seasons": "phát triển trong {{seasons}}",
     "crop.summary.sells-for": "bán được {{price}}",
     "crop.harvest.too-late": "quá muộn thu hoạch trong mùa này (thu hoạch sẽ vào {{date}})",
@@ -352,7 +350,7 @@
     "item.dislikes-this": "Không thích cái này",
     "item.hates-this": "Ghét cái này",
     "item.needed-for": "Cần cho",
-    "item.flavor": "Flavor", // TODO // links to the flavor item (e.g. 'Blueberry' for Blueberry Wine)
+    "item.flavor": "Hương vị", // links to the flavor item (e.g. 'Blueberry' for Blueberry Wine)
     "item.number-owned": "Sở hữu",
     "item.number-cooked": "Đã nấu",
     "item.number-crafted": "Đã chế tạo",
@@ -370,22 +368,22 @@
     "item.undiscovered-gift-taste": "{{count}} dân làng chưa biết",
     "item.undiscovered-gift-taste-appended": ", và {{count}} dân làng chưa biết",
     "item.needed-for.community-center": "Nhà văn hóa ({{bundles}})",
-    "item.needed-for.full-shipment": "Thành tựu Người Vận Chuyển (chuyển một cái)",
-    "item.needed-for.monoculture": "monoculture achievement (ship {{count}} more)", // TODO
+    "item.needed-for.full-shipment": "Thành tựu Người Vận Chuyển Trọn Bộ (chuyển một cái)",
+    "item.needed-for.monoculture": "Thành tựu Độc Canh (giao {{count}} lần)",
     "item.needed-for.polyculture": "Thành tựu Đa Canh (giao {{count}} lần)",
     "item.needed-for.full-collection": "Thành tựu nhà thu thập (tặng cho bảo tàng)",
     "item.needed-for.gourmet-chef": "Thành tựu Đầu Bếp Sành Ăn (nấu {{recipes}})",
     "item.needed-for.craft-master": "Thành tựu Bậc Thầy Chế Tạo (làm {{recipes}})",
     "item.needed-for.quests": "Nhiệm vụ hiện tại ({{quests}})",
-    "item.needed-for.trash-bear": "trash bear (deliver one)", // TODO
+    "item.needed-for.trash-bear": "Chú gấu dọn rác (giao 1 lần)",
     "item.unknown-recipes": "{{count}} công thức chưa biết",
     "item.sells-to.shipping-box": "Thùng bán hàng",
     "item.recipes-for-ingredient.entry": "{{name}} (cần {{count}})",
     "item.recipes-for-machine.multiple-items": "{{name}} x{{count}}",
-    "item.recipes-for-machine.same-as-input": "[giống như đầu vào]",
+    "item.recipes-for-machine.same-as-input": "[giống như đầu vào]", // e.g. crystalarium produces same item that was put in
     "item.recipes-for-machine.too-complex": "Một số quy tắc của máy quá phức tạp để hiển thị.",
     "item.number-owned.summary": "Bạn sở hữu {{count}} cái",
-    "item.number-owned-flavored.summary": "you own {{count}} ({{name}}) or {{baseCount}} ({{baseName}}) of these", // TODO // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
+    "item.number-owned-flavored.summary": "sở hữu {{count}} ({{name}}) trong số {{baseCount}} ({{baseName}})", // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
     "item.number-crafted.summary": "Bạn đã chế tạo {{count}} cái",
     "item.internal-id.summary": "{{itemId}} (globally unique 'qualified ID': {{qualifiedItemId}})", // TODO
 
@@ -434,16 +432,16 @@
     // values
     "item.fish-spawn-rules.min-fishing-level": "Cấp câu cá thấp nhất: {{level}}",
     "item.fish-spawn-rules.not-caught-yet": "Chưa bắt được(Chỉ bắt được 1 lần)",
-    "item.fish-spawn-rules.extended-family-quest-active": "\"Extended Family\" quest active", // TODO
+    "item.fish-spawn-rules.extended-family-quest-active": "Nhiệm vụ Đặc biệt của Qi - \"Đại gia đình\"",
     "item.fish-spawn-rules.locations": "Vị trí: {{locations}}",
     "item.fish-spawn-rules.locations-by-season.label": "Vị trí:",
     "item.fish-spawn-rules.locations-by-season.season-locations": "{{season}}: {{locations}}",
     "item.fish-spawn-rules.season-any": "Bốn mùa",
     "item.fish-spawn-rules.season-list": "Mùa: {{seasons}}",
-    "item.fish-spawn-rules.time": "thời gian trong ngày: {{times}}",
-    "item.fish-spawn-rules.weather-sunny": "thời tiết: nắng",
-    "item.fish-spawn-rules.weather-rainy": "thời tiết: mưa",
-    "item.uncaught-fish": "{{count}} uncaught fish", // TODO
+    "item.fish-spawn-rules.time": "Thời gian trong ngày: {{times}}",
+    "item.fish-spawn-rules.weather-sunny": "Thời tiết: nắng",
+    "item.fish-spawn-rules.weather-rainy": "Thời tiết: mưa",
+    "item.uncaught-fish": "{{count}} loài cá chưa bắt",
 
 
     /*********
@@ -463,7 +461,7 @@
     "item.melee-weapon.critical-damage.label": "tăng {{multiplier}} sát thương cơ bản (trước khi được cộng thêm)",
     "item.melee-weapon.defense.label": "{{amount}} khi trang bị",
     "item.melee-weapon.knockback.label": "{{amount}} ({{multiplier}} lần tầm cơ bản)",
-    "item.melee-weapon.reach.label": "{{amount}} pixels",
+    "item.melee-weapon.reach.label": "{{amount}} pixels", // TODO
     "item.melee-weapon.speed.shown-vs-actual": "hiện tại: {{shownSpeed}}{{lineBreak}}thực tế: {{actualSpeed}}",
     "item.melee-weapon.speed.summary": "{{speed}} ({{milliseconds}} mili giây mỗi lần vung, trước khi cộng thêm tốc độ)",
 
@@ -528,7 +526,7 @@
     "npc.neutral-gifts": "Quà bình thường",
     "npc.dislikes-gifts": "Không thích quà",
     "npc.hates-gifts": "Ghét quà",
-    "npc.schedule": "Today's schedule", // TODO
+    "npc.schedule": "Lịch trình hôm nay",
 
     // values
     "npc.can-romance.married": "Hai người đã kết hôn! <", // < turns into a heart
@@ -538,12 +536,12 @@
     "npc.friendship.need-points": "tim tiếp theo cần {{count}} pts",
     "npc.undiscovered-gift-taste": "{{count}} vật phẩm chưa khám phá",
     "npc.unowned-gift-taste": "{{count}} vật phẩm chưa biết",
-    "npc.schedule.current-position": "Currently at {{locationName}} ({{x}}, {{y}}).", // TODO
-    "npc.schedule.no-entries": "No schedule loaded.", // TODO
-    "npc.schedule.not-following-schedule": "Currently not following a schedule. This usually means the NPC is doing special behaviors (e.g. at the movie theater).", //  TODO
-    "npc.schedule.entry": "{{time}}: walk to {{locationName}} ({{x}}, {{y}}).", // TODO
-    "npc.schedule.farmhand.unknown-position": "Currently in an unknown location on the host.", // TODO
-    "npc.schedule.farmhand.unknown-schedule": "In multiplayer, NPCs are managed by the host so their schedule isn't available.", // TODO
+    "npc.schedule.current-position": "Hiện đang ở {{locationName}} ({{x}}, {{y}}).",
+    "npc.schedule.no-entries": "Chưa tải được lịch trình.",
+    "npc.schedule.not-following-schedule": "Hiện không theo lịch trình. Thường là do NPC đang có hành vi đặc biệt (ví dụ: ở rạp chiếu phim).",
+    "npc.schedule.entry": "{{time}}: đi bộ tới {{locationName}} ({{x}}, {{y}}).",
+    "npc.schedule.farmhand.unknown-position": "Hiện đang ở vị trí không xác định trên máy chủ.",
+    "npc.schedule.farmhand.unknown-schedule": "Trong chế độ nhiều người chơi, NPC do máy chủ quản lý nên không xem được lịch trình.",
 
 
     /*********
@@ -772,8 +770,8 @@
     // progression mode
     "config.title.progression": "Chế độ tiến trình",
 
-    "config.progression.show-uncaught-fish-spawn-rules.name": "Show uncaught fish spawn rules", // TODO
-    "config.progression.show-uncaught-fish-spawn-rules.desc": "Whether to show spawn conditions for fish you haven't caught yet.", // TODO
+    "config.progression.show-uncaught-fish-spawn-rules.name": "Hiện quy luật xuất hiện của cá chưa bắt",
+    "config.progression.show-uncaught-fish-spawn-rules.desc": "Hiển thị điều kiện xuất hiện của những loài cá bạn chưa từng bắt.",
 
     "config.progression.show-unknown-gift-tastes.name": "Hiển thị sở thích quà tặng chưa biết",
     "config.progression.show-unknown-gift-tastes.desc": "Có hiển thị những sở thích quà tặng mà bạn chưa tìm hiểu trong trò chơi hay không (ví dụ: từ văn bản đối thoại hoặc thử nghiệm).",
@@ -820,8 +818,8 @@
     "config.tile-lookups.desc": "Có bao gồm các ô bản đồ như là các mục tra cứu hay không.",
     "config.data-mining-fields.name": "Hiển thị các trường khai thác dữ liệu",
     "config.data-mining-fields.desc": "Có hiển thị dữ liệu thô hữu ích cho các nhà khai thác dữ liệu (như các trường riêng biệt ở cuối kết quả tra cứu) hay không. Đây là một tính năng nâng cao không dành cho hầu hết người chơi.",
-    "config.show-invalid-recipes.name": "Show invalid recipes", // TODO
-    "config.show-invalid-recipes.desc": "Whether to show recipes which require or produce broken items.", // TODO
+    "config.show-invalid-recipes.name": "Hiện công thức lỗi",
+    "config.show-invalid-recipes.desc": "Có hiển thị các công thức yêu cầu hoặc tạo ra vật phẩm bị lỗi hay không.",
     "config.target-redirection.name": "Chuyển hướng mục tiêu",
     "config.target-redirection.desc": "Trong một số trường hợp, trò chơi tạo ra một thực thể tạm thời để đại diện cho một thực thể khác. Ví dụ, Abigail trong mỏ thực tế là một NPC tạm thời có tên 'AbigailMine', vì vậy việc tra cứu cô ấy ở đó sẽ không hiển thị thông tin thật của Abigail. Với tùy chọn này được bật, Lookup Anything sẽ tra cứu Abigail gốc thay vì.",
     "config.scroll-amount.name": "Số lượng cuộn",
@@ -833,13 +831,10 @@
     "config.hide-on-key-up.desc": "Có ẩn giao diện tra cứu khi bạn thả phím tra cứu hay không.",
     "config.toggle-lookup.name": "Chuyển đổi tra cứu",
     "config.toggle-lookup.desc": "Các phím để chuyển đổi giao diện tra cứu cho một đối tượng dưới con trỏ.",
-
-    // TODO
-    "config.toggle-lookup-on-double-click.name": "Toggle lookup on double click",
-    "config.toggle-lookup-on-double-click.description": "Whether to toggle the lookup UI by clicking the left mouse button twice. This looks up the tapped position if possible.",
-    "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap",
-    "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.",
-
+    "config.toggle-lookup-on-double-click.name": "Tra cứu khi nhấp đúp",
+    "config.toggle-lookup-on-double-click.description": "Tra cứu bằng cách nhấp chuột trái hai lần. Tính năng này sẽ tra cứu vị trí được nhấn nếu có thể.",
+    "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap", // TODO
+    "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.", // TODO
     "config.toggle-search.name": "Chuyển đổi tìm kiếm",
     "config.toggle-search.desc": "Các phím để chuyển đổi giao diện tìm kiếm.",
     "config.scroll-up.name": "Cuộn lên",
@@ -857,7 +852,6 @@
     /*************************************************
     ** Iconic Framework icon
     *************************************************/
-    // TODO
     "icon.toggle-search.name": "Lookup Anything",
-    "icon.toggle-search.desc": "Toggle Lookup Anything Search"
+    "icon.toggle-search.desc": "Bật/tắt Tìm kiếm Lookup Anything"
 }

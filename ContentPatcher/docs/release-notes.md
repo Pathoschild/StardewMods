@@ -9,6 +9,16 @@ When releasing a format change, don't forget to update the smapi.io/json schema!
 
 
 -->
+## Upcoming release
+* Improved console commands:
+  * [`patch reload`](author-guide/troubleshooting.md#reload) now also reloads the config schema, `config.json`, dynamic tokens, and token aliases (thanks to SinZ!).
+  * Fixed `patch reload` unloading all of the content pack's patches if its `content.json` is invalid.
+  * Fixed `patch summary` still listing invalid patches after they were fixed and reloaded (thanks to SinZ!).
+* The [`MigrateIds` trigger action](author-guide/trigger-actions.md#migrateids) now also migrates preserved items, and items in fish ponds (thanks to Mushymato!).
+* Added `DelimiterSkip` and `DelimiterStep` fields for `*Delimited` [text operations](author-guide/text-operations.md) (thanks to Mushymato!).
+* Fixed `{{PathPart}}` not handling numeric indexes correctly.
+* Fixed debug texture view not navigating between textures consistently.
+
 ## 2.9.1
 Released 14 March 2026 for SMAPI 4.4.0 or later.
 
@@ -560,7 +570,7 @@ Released 09 July 2021 for SMAPI 3.9.5 or later.
 ## 1.23.1
 Released 25 May 2021 for SMAPI 3.9.5 or later.
 
-* `EditMap` patches with `FromFile` no longer require `ToArea`. (It now defaults defaults to an area starting from the the top-left.)
+* `EditMap` patches with `FromFile` no longer require `ToArea`. (It now defaults defaults to an area starting from the top-left.)
 * Fixed 'unknown reserved argument' errors in Content Patcher 1.23.0 for content packs which use `inputSeparator`.
 
 ## 1.23.0

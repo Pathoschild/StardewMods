@@ -20,8 +20,9 @@ internal class CommandHandler : GenericCommandHandler
     /// <param name="contentPacks">The loaded content packs.</param>
     /// <param name="getContext">Get the current token context.</param>
     /// <param name="updateContext">A callback which immediately updates the current condition context.</param>
-    public CommandHandler(PerScreen<ScreenManager> screenManager, IMonitor monitor, IGameContentHelper contentHelper, LoadedContentPack[] contentPacks, Func<string?, IContext> getContext, Action updateContext)
-        : base("patch", "Content Patcher", CommandHandler.BuildCommands(screenManager, monitor, contentHelper, contentPacks, getContext, updateContext), monitor) { }
+    /// <param name="registerConfigMenu">Reset a content pack's config menu registration with Generic Mod Config Menu to match its data.</param>
+    public CommandHandler(PerScreen<ScreenManager> screenManager, IMonitor monitor, IGameContentHelper contentHelper, LoadedContentPack[] contentPacks, Func<string?, IContext> getContext, Action updateContext, Action<LoadedContentPack> registerConfigMenu)
+        : base("patch", "Content Patcher", CommandHandler.BuildCommands(screenManager, monitor, contentHelper, contentPacks, getContext, updateContext, registerConfigMenu), monitor) { }
 
 
     /*********
@@ -34,7 +35,8 @@ internal class CommandHandler : GenericCommandHandler
     /// <param name="contentPacks">The loaded content packs.</param>
     /// <param name="getContext">Get the current token context.</param>
     /// <param name="updateContext">A callback which immediately updates the current condition context.</param>
-    private static ICommand[] BuildCommands(PerScreen<ScreenManager> screenManager, IMonitor monitor, IGameContentHelper contentHelper, LoadedContentPack[] contentPacks, Func<string?, IContext> getContext, Action updateContext)
+    /// <param name="registerConfigMenu">Reset a content pack's config menu registration with Generic Mod Config Menu to match its data.</param>
+    private static ICommand[] BuildCommands(PerScreen<ScreenManager> screenManager, IMonitor monitor, IGameContentHelper contentHelper, LoadedContentPack[] contentPacks, Func<string?, IContext> getContext, Action updateContext, Action<LoadedContentPack> registerConfigMenu)
     {
         return [
             new DumpCommand(
@@ -55,10 +57,10 @@ internal class CommandHandler : GenericCommandHandler
             ),
             new ReloadCommand(
                 monitor: monitor,
-                getPatchLoader: () => screenManager.Value.PatchLoader,
-                getPatchManager: () => screenManager.Value.PatchManager,
+                getScreenManager: () => screenManager.Value,
                 contentPacks: contentPacks,
-                updateContext: updateContext
+                updateContext: updateContext,
+                registerConfigMenu: registerConfigMenu
             ),
             new SummaryCommand(
                 monitor: monitor,

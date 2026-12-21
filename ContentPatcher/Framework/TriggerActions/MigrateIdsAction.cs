@@ -6,6 +6,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Pathoschild.Stardew.Common;
 using StardewValley;
+using StardewValley.Buildings;
 using StardewValley.Delegates;
 using StardewValley.Extensions;
 using StardewValley.GameData.Buildings;
@@ -130,7 +131,7 @@ internal class MigrateIdsAction
         // apply
         Utility.ForEachBuilding(building =>
         {
-            if (building.buildingType.Value is {} oldType && mapIds.TryGetValue(oldType, out string? newType) && Game1.buildingData.TryGetValue(newType, out BuildingData? newData))
+            if (building.buildingType.Value is { } oldType && mapIds.TryGetValue(oldType, out string? newType) && Game1.buildingData.TryGetValue(newType, out BuildingData? newData))
             {
                 building.buildingType.Value = newType;
 
@@ -318,16 +319,7 @@ internal class MigrateIdsAction
         // migrate items
         Utility.ForEachItem(item =>
         {
-            if (mapQualifiedIds.TryGetValue(item.QualifiedItemId, out ItemMetadata? data))
-            {
-                if (item.ParentSheetIndex == 0 || (int.TryParse(item.ItemId, out int oldIndex) && item.ParentSheetIndex == oldIndex))
-                    item.ParentSheetIndex = data.GetParsedData()?.SpriteIndex ?? item.ParentSheetIndex;
-
-                item.ItemId = data.LocalItemId;
-
-                if (item is SObject obj)
-                    obj.reloadSprite();
-            }
+            TryMigrateItem(item);
 
             return true;
         });
@@ -406,8 +398,54 @@ internal class MigrateIdsAction
             }
         }
 
+        Utility.ForEachBuilding<FishPond>(pond =>
+        {
+            // fish ponds (unqualified IDs)
+            if (pond.fishType.Value is not null && mapLocalObjectIds.TryGetValue(pond.fishType.Value, out ItemMetadata? fishData))
+            {
+                pond.fishType.Value = fishData.LocalItemId;
+
+                pond.UpdateMaximumOccupancy();
+            }
+
+            TryMigrateItem(pond.output.Value);
+            TryMigrateItem(pond.neededItem.Value);
+            TryMigrateItem(pond.sign.Value);
+
+            return true;
+        });
+
         error = null;
         return true;
+
+        void TryMigrateItem(Item? item)
+        {
+            if (item is null)
+                return;
+
+            // migrate main item
+            bool changed = false;
+            if (mapQualifiedIds.TryGetValue(item.QualifiedItemId, out ItemMetadata? data))
+            {
+                if (item.ParentSheetIndex == 0 || (int.TryParse(item.ItemId, out int oldIndex) && item.ParentSheetIndex == oldIndex))
+                    item.ParentSheetIndex = data.GetParsedData()?.SpriteIndex ?? item.ParentSheetIndex;
+
+                item.ItemId = data.LocalItemId;
+
+                changed = true;
+            }
+
+            // migrate preserved item id (unqualified IDs)
+            if (item is SObject obj && obj.GetPreservedItemId() is { } preserveId && mapLocalObjectIds.TryGetValue(preserveId, out ItemMetadata? preserveData))
+            {
+                obj.preservedParentSheetIndex.Value = preserveData.LocalItemId;
+                changed = true;
+            }
+
+            // update data
+            if (changed)
+                (item as SObject)?.reloadSprite();
+        }
     }
 
     /// <summary>Try to migrate mail IDs.</summary>

@@ -204,7 +204,7 @@
     "animal.produce-ready": "Produto pronto",
     "animal.growth": "Crescimento",
     "animal.sells-for": "Vende por",
-    "animal.golden-cracker": "Golden animal cracker", // also used for fish ponds // TODO
+    "animal.golden-cracker": "Golden animal cracker", // TODO // also used for fish ponds
 
     // values
     "animal.complaints.hungry": "Não foi alimentado ontem",
@@ -383,7 +383,7 @@
     "item.sells-to.shipping-box": "Caixa de envio",
     "item.recipes-for-ingredient.entry": "{{name}} (precisa de {{count}})",
     "item.recipes-for-machine.multiple-items": "{{name}} x {{count}}",
-    "item.recipes-for-machine.same-as-input": "[same as input]", // e.g. crystalarium produces same item that was put in // TODO
+    "item.recipes-for-machine.same-as-input": "[same as input]", // TODO // e.g. crystalarium produces same item that was put in
     "item.recipes-for-machine.too-complex": "Some machine rules are too dynamic to display.", // TODO
     "item.number-owned.summary": "Possui {{count}} desses",
     "item.number-owned-flavored.summary": "you own {{count}} ({{name}}) or {{baseCount}} ({{baseName}}) of these", // TODO // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
@@ -541,7 +541,7 @@
     "npc.unowned-gift-taste": "{{count}} itens não possuídos",
     "npc.schedule.current-position": "Currently at {{locationName}} ({{x}}, {{y}}).", // TODO
     "npc.schedule.no-entries": "No schedule loaded.", // TODO
-    "npc.schedule.not-following-schedule": "Currently not following a schedule. This usually means the NPC is doing special behaviors (e.g. at the movie theater).", //  TODO
+    "npc.schedule.not-following-schedule": "Currently not following a schedule. This usually means the NPC is doing special behaviors (e.g. at the movie theater).", // TODO
     "npc.schedule.entry": "{{time}}: walk to {{locationName}} ({{x}}, {{y}}).", // TODO
     "npc.schedule.farmhand.unknown-position": "Currently in an unknown location on the host.", // TODO
     "npc.schedule.farmhand.unknown-schedule": "In multiplayer, NPCs are managed by the host so their schedule isn't available.", // TODO
@@ -634,7 +634,7 @@
     /*********
     ** Puzzles > Fern Islands mermaid puzzle
     *********/
-    // label
+    // labels
     "puzzle.island-mermaid.title": "Quebra-cabeça da Sereia",
     "puzzle.island-mermaid.solution.intro": "Use blocos de flauta para tocar a música da Sereia.",
 
@@ -841,7 +841,6 @@
     "config.toggle-lookup-on-double-click.description": "Whether to toggle the lookup UI by clicking the left mouse button twice. This looks up the tapped position if possible.",
     "config.toggle-lookup-on-double-tap.name": "Toggle lookup on double tap",
     "config.toggle-lookup-on-double-tap.description": "Whether to toggle the lookup UI by tapping the screen twice. This looks up the tapped position if possible.",
-
     "config.toggle-search.name": "Alternar pesquisa",
     "config.toggle-search.desc": "As teclas que alternam a interface de pesquisa.",
     "config.scroll-up.name": "Rolar para cima",

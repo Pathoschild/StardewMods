@@ -139,7 +139,9 @@ Example Content Pack:
 `patch update` 会立即更新 Content Patcher 的条件上下文并重新检查所有补丁。 当您更改某些条件时（如更改日期）后，您可以使用这个命令在不睡觉的情况下更新补丁。
 
 ### `reload`
-`patch reload` 会重新加载特定内容包添加的补丁。这使您可以在游戏运行时更改内容包的 JSON 文件，并在不重启游戏的情况下看到更改。非补丁内容不会被重新加载，例如设置菜单和动态令牌。
+`patch reload` reloads a specific content pack (including its patches, config schema and `config.json`, dynamic tokens,
+and aliases). That lets you change your content pack's JSON files while the game is running, and see the changes
+in-game without restarting the game. (The deprecated [`CustomLocations`](custom-locations.md) field isn't reloaded.)
 
 例如：
 

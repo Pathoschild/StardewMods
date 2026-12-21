@@ -199,6 +199,48 @@
 </td>
 </tr>
 <tr>
+<td><code>DelimiterSkip</code></td>
+<td>
+
+（可选）When applying `Delimiter`, how many delimited values to skip at the start of the text.
+`DelimiterSkip` 从文本开头开始算，即便 `ReplaceMode` 为 `Last`.
+
+This only changes which text can be replaced by the text operation. It doesn't remove the skipped
+portion from the final result.
+
+例如，假设原文本为 `a/b/c/d/e/f` ，`Delimiter` 为 `/`， `DelimiterStep` 为 2:
+
+skip                 | 值1     | 值2     | 值3
+-------------------- | ------- | ------- | -------
+`"DelimiterSkip": 0` | `a/b`   | `c/d`   | `e/f`
+`"DelimiterSkip": 1` | `b/c`   | `d/e`   | `f`
+`"DelimiterSkip": 2` | `c/d`   | `e/f`   |
+
+默认为 `0`。
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterStep</code></td>
+<td>
+
+（可选）When applying `Delimiter`, separate the text into groups of this many values, keeping inner
+delimiters.
+
+例如，假设原文本为 `a/b/c/d/e/f` ，Delimiter为 `/`:
+
+step                 | 值1       | 值2     | 值3     | 值4     | 值5     | 值6
+-------------------- | --------- | ------- | ------- | ------- | ------- | -------
+`"DelimiterStep": 1` | `a`       | `b`     | `c`     | `d`     | `e`     | `f`
+`"DelimiterStep": 2` | `a/b`     | `c/d`   | `e/f`   |         |         |
+`"DelimiterStep": 3` | `a/b/c`   | `d/e/f` |         |         |         |
+`"DelimiterStep": 4` | `a/b/c/d` | `e/f`   |         |         |         |
+
+默认为 `1`。
+
+</td>
+</tr>
+<tr>
 <td><code>ReplaceMode</code></td>
 <td>
 
@@ -286,6 +328,48 @@
 ------------------ | ------- | ------- | -------
 `"Delimiter": "/"` | `A a`   | `B`     | `C`
 `"Delimiter": " "` | `A`     | `a/B/C` |
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterSkip</code></td>
+<td>
+
+（可选）When applying `Delimiter`, how many delimited values to skip at the start of the text.
+`DelimiterSkip` 从文本开头开始算，即便 `ReplaceMode` 为 `Last`.
+
+This only changes which text can be replaced by the text operation. It doesn't remove the skipped
+portion from the final result.
+
+例如，假设原文本为 `a/b/c/d/e/f` ，`Delimiter` 为 `/`， `DelimiterStep` 为 2:
+
+skip                 | 值1     | 值2     | 值3
+-------------------- | ------- | ------- | -------
+`"DelimiterSkip": 0` | `a/b`   | `c/d`   | `e/f`
+`"DelimiterSkip": 1` | `b/c`   | `d/e`   | `f`
+`"DelimiterSkip": 2` | `c/d`   | `e/f`   |
+
+默认为 `0`。
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterStep</code></td>
+<td>
+
+（可选）When applying `Delimiter`, separate the text into groups of this many values, keeping inner
+delimiters.
+
+例如，假设原文本为 `a/b/c/d/e/f` ，Delimiter为 `/`:
+
+step                 | 值1       | 值2     | 值3     | 值4     | 值5     | 值6
+-------------------- | --------- | ------- | ------- | ------- | ------- | -------
+`"DelimiterStep": 1` | `a`       | `b`     | `c`     | `d`     | `e`     | `f`
+`"DelimiterStep": 2` | `a/b`     | `c/d`   | `e/f`   |         |         |
+`"DelimiterStep": 3` | `a/b/c`   | `d/e/f` |         |         |         |
+`"DelimiterStep": 4` | `a/b/c/d` | `e/f`   |         |         |         |
+
+默认为 `1`。
 
 </td>
 </tr>

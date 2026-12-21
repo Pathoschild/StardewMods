@@ -214,6 +214,49 @@ delimiter          | value 1 | value 2 | value 3
 </td>
 </tr>
 <tr>
+<td><code>DelimiterSkip</code></td>
+<td>
+
+_(Optional)_ When applying `Delimiter`, how many delimited values to skip at the start of the text.
+This is always counted from the start of the text, even when `ReplaceMode` is `Last`.
+
+This only changes which text can be replaced by the text operation. It doesn't remove the skipped
+portion from the final result.
+
+For example, let's say the target text is `a/b/c/d/e/f`, the `Delimiter` is `/`, and the
+`DelimiterStep` is 2:
+
+skip                 | value 1 | value 2 | value 3
+-------------------- | ------- | ------- | -------
+`"DelimiterSkip": 0` | `a/b`   | `c/d`   | `e/f`
+`"DelimiterSkip": 1` | `b/c`   | `d/e`   | `f`
+`"DelimiterSkip": 2` | `c/d`   | `e/f`   |
+
+Defaults to `0`.
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterStep</code></td>
+<td>
+
+_(Optional)_ When applying `Delimiter`, separate the text into groups of this many values, keeping
+inner delimiters.
+
+For example, let's say the target text is `a/b/c/d/e/f` and the delimiter is `/`:
+
+step                 | value 1   | value 2 | value 3 | value 4 | value 5 | value 6
+-------------------- | --------- | ------- | ------- | ------- | ------- | -------
+`"DelimiterStep": 1` | `a`       | `b`     | `c`     | `d`     | `e`     | `f`
+`"DelimiterStep": 2` | `a/b`     | `c/d`   | `e/f`   |         |         |
+`"DelimiterStep": 3` | `a/b/c`   | `d/e/f` |         |         |         |
+`"DelimiterStep": 4` | `a/b/c/d` | `e/f`   |         |         |         |
+
+Defaults to `1`.
+
+</td>
+</tr>
+<tr>
 <td><code>ReplaceMode</code></td>
 <td>
 
@@ -305,6 +348,49 @@ delimiter          | value 1 | value 2 | value 3
 ------------------ | ------- | ------- | -------
 `"Delimiter": "/"` | `A a`   | `B`     | `C`
 `"Delimiter": " "` | `A`     | `a/B/C` |
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterSkip</code></td>
+<td>
+
+_(Optional)_ When applying `Delimiter`, how many delimited values to skip at the start of the text.
+This is always counted from the start of the text, even when `ReplaceMode` is `Last`.
+
+This only changes which text can be replaced by the text operation. It doesn't remove the skipped
+portion from the final result.
+
+For example, let's say the target text is `a/b/c/d/e/f`, the `Delimiter` is `/`, and the
+`DelimiterStep` is 2:
+
+skip                 | value 1 | value 2 | value 3
+-------------------- | ------- | ------- | -------
+`"DelimiterSkip": 0` | `a/b`   | `c/d`   | `e/f`
+`"DelimiterSkip": 1` | `b/c`   | `d/e`   | `f`
+`"DelimiterSkip": 2` | `c/d`   | `e/f`   |
+
+Defaults to `0`.
+
+</td>
+</tr>
+<tr>
+<td><code>DelimiterStep</code></td>
+<td>
+
+_(Optional)_ When applying `Delimiter`, separate the text into groups of this many values, keeping
+inner delimiters.
+
+For example, let's say the target text is `a/b/c/d/e/f` and the delimiter is `/`:
+
+step                 | value 1   | value 2 | value 3 | value 4 | value 5 | value 6
+-------------------- | --------- | ------- | ------- | ------- | ------- | -------
+`"DelimiterStep": 1` | `a`       | `b`     | `c`     | `d`     | `e`     | `f`
+`"DelimiterStep": 2` | `a/b`     | `c/d`   | `e/f`   |         |         |
+`"DelimiterStep": 3` | `a/b/c`   | `d/e/f` |         |         |         |
+`"DelimiterStep": 4` | `a/b/c/d` | `e/f`   |         |         |         |
+
+Defaults to `1`.
 
 </td>
 </tr>

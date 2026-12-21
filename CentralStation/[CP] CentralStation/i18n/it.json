@@ -17,23 +17,23 @@
     "destinations.stardew-valley.train": "Stardew Valley - Ferrovia",
 
     // stops from other mods
-    "destinations.from-bus-locations-mod": "{0} [Bus Locations mod]", // {0} = stop name
-    "destinations.from-train-station-mod": "{0} [Train Station mod]", // {0} = stop name
+    "destinations.from-bus-locations-mod": "{0} [Mod Bus Locations]", // {0} = stop name
+    "destinations.from-train-station-mod": "{0} [Mod Train Station]", // {0} = stop name
 
 
     /*********
     ** Shop dialogues
     *********/
-    "food-court.dialogue.1": "Prendete le vostre larve qui! La maggior parte non è fatta di vere larve.", // note for translators: this is a pun in English, since grub can mean either 'food' or 'larvae'. If you can't translate the pun, I suggest translating as "Get your food here! Mostly not made from grubs" or similar instead.
-    "food-court.dialogue.2": "Prezzi più bassi garantiti nell'area ristorazione.", // note for translators: this is a joke, since it's the only food shop in the food court.
-    "food-court.dialogue.3": "Abbiamo superato per un soffio l'ultima ispezione sulla sicurezza alimentare!",
+    "food-court.dialogue.1": "Prendete il vostro cibo qui! La maggior parte non è fatta di larve.", // note for translators: this is a pun in English, since grub can mean either 'food' or 'larvae'. If you can't translate the pun, I suggest translating as "Get your food here! Mostly not made from grubs" or similar instead.
+    "food-court.dialogue.2": "Garantiti prezzi più bassi nell'area ristorazione.", // note for translators: this is a joke, since it's the only food shop in the food court.
+    "food-court.dialogue.3": "Abbiamo superato per un soffio l'ultima ispezione!",
     "food-court.dialogue.4": "Oh, un cliente. Cosa vuoi?",
-    "food-court.dialogue.5": "Abbiamo cibo fresco e caldo! Beh, caldo se lo si mette nel microonde.", // note for translators: this is a joke which implies the food is neither hot nor fresh.
+    "food-court.dialogue.5": "Abbiamo cibo fresco e cibo caldo! Beh, caldo se lo si mette nel microonde.", // note for translators: this is a joke which implies the food is neither hot nor fresh.
 
     "gift-shop.dialogue.1": "Vai lontano? Assicurati di avere tutto il necessario!",
     "gift-shop.dialogue.2": "Stai tornando a casa? Prendi qualche souvenir da portare con te!",
     "gift-shop.dialogue.3": "Abbiamo un'ampia collezione di camicie fantasia. (Sono troppe, per favore comprane un paio.)",
-    "gift-shop.dialogue.4": "Abbiamo così tanta roba che non so dove conservarla. Per favore, compra qualcosa!",
+    "gift-shop.dialogue.4": "Abbiamo così tanta roba che non so dove metterla. Per favore, compra qualcosa!",
     "gift-shop.dialogue.5": "Stai andando in un posto freddo? Abbiamo in magazzino alcuni capi di abbigliamento per il freddo!",
     "gift-shop.dialogue.6": "Prova questi paraorecchie. Lo senti? È l'autentico velluto di Villaggio Castello!",
     "gift-shop.dialogue.7": "Si tratta di un legno raro proveniente dall'altra parte del Mar delle Gemme. Molto difficile da trovare.",
@@ -76,20 +76,17 @@
     // message from the transit area doors
     "location.transit-area-doors": "Queste conducono al molo e alle piattaforme. Prima è necessario acquistare un biglietto alla biglietteria.",
 
-    // messages from exit door
+    // rare messages in Central Station
     "location.exit-door.strange-sounds": "...?",
 
-    // rare messages from ticket counter
     "location.ticket-counter.1": "(Provi a sbirciare nella biglietteria, ma vedi solo una vaga ombra attraverso il vetro oscurato.)",
     "location.ticket-counter.2": "(Si sentono strani sussurri attraverso il vetro.)",
     "location.ticket-counter.3": "(Improvvisamente riesci a vedere attraverso il vetro oscurato, solo per un momento. Quando ci ripensi, non riesci a ricordare quello che hai visto.)",
 
-    // rare messages from ticket machine
     "location.ticket-machine.1": "(Percepisci un vago senso di disapprovazione provenire dalla biglietteria. O forse te lo stai solo immaginando.)",
     "location.ticket-machine.2": "(Provi un vago senso di disagio per aver saltato la biglietteria.)",
     "location.ticket-machine.3": "(La biglietteria elenca decine di destinazioni che non hai mai sentito nominare. Sbatti le palpebre e torna l'elenco normale.)",
 
-    // rare messages from cola machine
     "location.cola-machine.1": "(Questo distributore vende solo Joja Cola, ma quando ti avvicini qualcosa sbatte sul vassoio di raccolta.)",
     "location.cola-machine.2": "(Ti avvicini al distributore. Prima che tu possa fare qualcosa, un oggetto cade con un colpo secco.)",
     "location.cola-machine.3": "(In qualche modo, percepisci che il distributore ti vuole aiutare.)",
@@ -189,10 +186,9 @@
     /*********
     ** Generic Mod Config Menu UI
     *********/
-    "config.require-pam-bus.name": "Richiede l'autobus di Pam",
+    "config.require-pam-bus.name": "Necessario l'autobus di Pam",
     "config.require-pam-bus.desc": "Scegli se dover riparare l'autobus di Pam prima di partire dalla fermata dell'autobus di Stardew Valley. Se non è necessario, puoi prendere l'autobus per la stazione centrale (ma non per il deserto) prima che venga riparato.",
 
-    // TODO
-    "config.require-pam.name": "Require Pam",
-    "config.require-pam.desc": "Whether Pam must be standing at the Stardew Valley bus stop before you can depart from there (equivalent to when the mod isn't installed)."
+    "config.require-pam.name": "Necessaria Pam",
+    "config.require-pam.desc": "Scegli se è necessario che Pam si trovi alla fermata dell'autobus di Stardew Valley prima di poter partire da lì (come quando la mod non è installata)."
 }

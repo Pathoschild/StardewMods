@@ -82,7 +82,8 @@ internal class ModEntry : Mod
         new Migration_2_6(),
         new Migration_2_7(),
         new EmptyMigration(2, 8),
-        new Migration_2_9()
+        new Migration_2_9(),
+        new Migration_2_10()
     ];
 
     /// <summary>The special validation logic to apply to assets affected by patches.</summary>
@@ -105,11 +106,17 @@ internal class ModEntry : Mod
     /// <summary>The mod tokens queued for addition. This is null after the first update tick, when new tokens can no longer be added.</summary>
     private readonly List<ModProvidedToken> QueuedModTokens = [];
 
+    /// <summary>The Generic Mod Config Menu integrations for content packs which have been registered with it, indexed by content pack ID.</summary>
+    private readonly Dictionary<string, GenericModConfigMenuIntegration<InvariantDictionary<ConfigField>>> ConfigMenus = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The game tick when the conditions API became ready for use.</summary>
     private int ConditionsApiReadyTick = int.MaxValue;
 
     /// <summary>Whether the next tick is the first one for the main screen.</summary>
     private bool IsFirstTick = true;
+
+    /// <summary>Whether to try registering content pack config menus with Generic Mod Config Menu.</summary>
+    private bool CanRegisterConfigMenus = true;
 
 
     /*********
@@ -299,34 +306,60 @@ internal class ModEntry : Mod
             contentHelper: this.Helper.GameContent,
             contentPacks: this.ContentPacks,
             getContext: modId => modId == null ? this.ScreenManager.Value.TokenManager : this.ScreenManager.Value.TokenManager.GetContextFor(modId),
-            updateContext: () => this.ScreenManager.Value.UpdateContext(ContextUpdateType.All)
+            updateContext: () => this.ScreenManager.Value.UpdateContext(ContextUpdateType.All),
+            registerConfigMenu: this.RegisterConfigMenuForPack
         );
         this.CommandHandler.RegisterWith(helper.ConsoleCommands);
 
         // register content packs with Generic Mod Config Menu
         foreach (LoadedContentPack contentPack in this.ContentPacks)
+            this.RegisterConfigMenuForPack(contentPack);
+    }
+
+    /// <summary>Reset a content pack's config menu registration with Generic Mod Config Menu to match its data.</summary>
+    /// <param name="contentPack">The content pack whose config menu to reset.</param>
+    private void RegisterConfigMenuForPack(LoadedContentPack contentPack)
+    {
+        if (!this.CanRegisterConfigMenus)
+            return;
+
+        // get info
+        string modId = contentPack.Manifest.UniqueID;
+        bool hasConfig = contentPack.Config.Any();
+
+        // reset to match
+        if (hasConfig)
         {
-            if (contentPack.Config.Any())
+            if (!this.ConfigMenus.TryGetValue(modId, out var api))
             {
-                InvariantDictionary<ConfigField> config = contentPack.Config;
-                var api = new GenericModConfigMenuIntegration<InvariantDictionary<ConfigField>>(
+                api = new GenericModConfigMenuIntegration<InvariantDictionary<ConfigField>>(
                     modRegistry: this.Helper.ModRegistry,
                     monitor: this.Monitor,
                     manifest: contentPack.Manifest,
-                    getConfig: () => config,
+                    getConfig: () => contentPack.Config,
                     reset: () =>
                     {
-                        foreach (ConfigField configField in config.Values)
+                        foreach (ConfigField configField in contentPack.Config.Values)
                             configField.SetValue(configField.DefaultValues);
                     },
                     saveAndApply: () => this.OnContentPackConfigChanged(contentPack)
                 );
                 if (!api.IsLoaded)
-                    break;
+                {
+                    this.CanRegisterConfigMenus = false; // avoid a repeated error for each pack if the integration fails
+                    return;
+                }
 
-                var configMenu = new GenericModConfigMenuIntegrationForContentPack(contentPack.ContentPack, this.ParseCommaDelimitedField, config);
-                configMenu.Register(api, this.Monitor);
+                this.ConfigMenus[modId] = api;
             }
+
+            var configMenu = new GenericModConfigMenuIntegrationForContentPack(contentPack.ContentPack, this.ParseCommaDelimitedField, contentPack.Config);
+            configMenu.Register(api, this.Monitor);
+        }
+        else
+        {
+            this.ConfigMenus.GetValueOrDefault(modId)?.Unregister();
+            this.ConfigMenus.Remove(modId);
         }
     }
 
@@ -371,7 +404,7 @@ internal class ModEntry : Mod
     private void OnContentPackConfigChanged(LoadedContentPack contentPack)
     {
         // re-save config.json
-        contentPack.ConfigFileHandler.Save(contentPack.ContentPack, contentPack.Config, this.Helper);
+        contentPack.ConfigFileHandler.Save(contentPack.ContentPack, contentPack.Config);
 
         // update tokens
         foreach (var screenManager in this.ScreenManager.GetActiveValues())
@@ -476,7 +509,7 @@ internal class ModEntry : Mod
             {
                 configFileHandler = new ConfigFileHandler("config.json", this.ParseCommaDelimitedField, (pack, label, reason) => this.Monitor.Log($"Ignored {pack.Manifest.Name} > {label}: {reason}", LogLevel.Warn));
                 config = configFileHandler.Read(contentPack, rawContentPack.Content.ConfigSchema, rawContentPack.Content.Format!);
-                configFileHandler.Save(contentPack, config, this.Helper);
+                configFileHandler.Save(contentPack, config);
             }
             catch (Exception ex)
             {

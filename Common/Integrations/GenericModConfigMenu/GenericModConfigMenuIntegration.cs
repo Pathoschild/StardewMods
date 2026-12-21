@@ -56,6 +56,14 @@ internal class GenericModConfigMenuIntegration<TConfig> : BaseIntegration<IGener
         return this;
     }
 
+    /// <summary>Remove the mod config from the config UI, if it's registered.</summary>
+    public void Unregister()
+    {
+        this.AssertLoaded();
+
+        this.ModApi.Unregister(this.ConsumerManifest);
+    }
+
     /// <summary>Add a section title at the current position in the form.</summary>
     /// <param name="text">The title text shown in the form.</param>
     /// <param name="tooltip">The tooltip text shown when the cursor hovers on the title, or <c>null</c> to disable the tooltip.</param>

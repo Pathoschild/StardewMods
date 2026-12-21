@@ -29,12 +29,13 @@ internal class CharacterLookupProvider : BaseLookupProvider
     ** Public methods
     *********/
     /// <summary>Construct an instance.</summary>
+    /// <param name="monitor">Encapsulates monitoring and logging.</param>
     /// <param name="reflection">Simplifies access to private game code.</param>
     /// <param name="gameHelper">Provides utility methods for interacting with the game code.</param>
     /// <param name="config">The mod configuration.</param>
     /// <param name="codex">Provides subject entries.</param>
-    public CharacterLookupProvider(IReflectionHelper reflection, GameHelper gameHelper, Func<ModConfig> config, ISubjectRegistry codex)
-        : base(reflection, gameHelper)
+    public CharacterLookupProvider(IMonitor monitor, IReflectionHelper reflection, GameHelper gameHelper, Func<ModConfig> config, ISubjectRegistry codex)
+        : base(monitor, reflection, gameHelper)
     {
         this.Config = config;
         this.Codex = codex;
@@ -134,14 +135,24 @@ internal class CharacterLookupProvider : BaseLookupProvider
                         }
                     }
                     if (selectedDay == -1)
-                        return null;
+                        break;
 
-                    // get villager with a birthday on that date
+                    // get birthday event
+                    Billboard.BillboardDay? dayData = billboard.calendarDayData.GetValueOrDefault(selectedDay);
+                    Billboard.BillboardEvent? birthday =
+                        dayData?.Events.FirstOrDefault(p => p.Type == Billboard.BillboardEventType.Birthday && p.Texture == dayData.Texture) // if target day has multiple birthdays, choose the one that's visible
+                        ?? dayData?.GetEventOfType(Billboard.BillboardEventType.Birthday);
+                    string? npcName = birthday?.Arguments.FirstOrDefault();
+                    if (npcName is null)
+                        break;
+
+                    // get NPC
                     NPC? target = this.GameHelper
                         .GetAllCharacters()
-                        .Where(p => p.Birthday_Season == Game1.currentSeason && p.Birthday_Day == selectedDay)
+                        .Where(p => p.Name == npcName)
                         .MaxBy(p => p.CanSocialize); // SVE duplicates the Marlon NPC, but only one of them is marked social
-                    if (target != null)
+
+                    if (target is not null)
                         return this.BuildSubject(target);
                 }
                 break;
@@ -196,10 +207,7 @@ internal class CharacterLookupProvider : BaseLookupProvider
             ****/
             case not null:
                 {
-                    NPC? npc =
-                        this.Reflection.GetField<NPC>(targetMenu, "hoveredNpc", required: false)?.GetValue()
-                        ?? this.Reflection.GetField<NPC>(targetMenu, "HoveredNpc", required: false)?.GetValue();
-                    if (npc is not null)
+                    if (this.TryGetPropertyOrField(targetMenu, out NPC? npc, "HoveredNpc", "hoveredNpc"))
                         return this.BuildSubject(npc);
                 }
                 break;
