@@ -405,11 +405,16 @@ internal class ItemSubject : BaseSubject
                 int cropsPlanted = 0;
                 Utility.ForEachCrop((crop) =>
                 {
-                    if (crop.netSeedIndex.Value == item.ItemId ||
-                            (CommonHelper.IsItemId(crop.whichForageCrop.Value, allowZero: false) && crop.whichForageCrop.Value == item.ItemId))
-                    {
+                    bool isValidCrop =
+                        !crop.dead.Value
+                        && (
+                            crop.netSeedIndex.Value == item.ItemId
+                            || (crop.whichForageCrop.Value == item.ItemId && CommonHelper.IsItemId(crop.whichForageCrop.Value, allowZero: false))
+                        );
+
+                    if (isValidCrop)
                         cropsPlanted++;
-                    }
+
                     return true;
                 });
                 yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_Crops(count: cropsPlanted));
@@ -428,7 +433,7 @@ internal class ItemSubject : BaseSubject
                     }
                     foreach (var terrainFeature in location.terrainFeatures.Values)
                     {
-                        if (terrainFeature is Tree tree &&
+                        if (terrainFeature is Tree { stump.Value: false } tree &&
                                  ItemRegistry.QualifyItemId(tree.GetData()?.SeedItemId) == item.QualifiedItemId)
                         {
                             seedsPlanted++;
@@ -452,7 +457,7 @@ internal class ItemSubject : BaseSubject
                     }
                     foreach (var terrainFeature in location.terrainFeatures.Values)
                     {
-                        if (terrainFeature is FruitTree fruitTree &&
+                        if (terrainFeature is FruitTree { stump.Value: false } fruitTree &&
                                  fruitTree.treeId.Value == item.ItemId)
                         {
                             saplingsPlanted++;
