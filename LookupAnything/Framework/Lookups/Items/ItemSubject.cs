@@ -399,6 +399,88 @@ internal class ItemSubject : BaseSubject
             // owned
             yield return new GenericField(I18n.Item_NumberOwned(), this.GetNumberOwnedText(item));
 
+            // crops planted
+            if (isSeed)
+            {
+                int cropsPlanted = 0;
+                Utility.ForEachCrop(crop =>
+                {
+                    bool isValidCrop =
+                        !crop.dead.Value
+                        && (
+                            crop.netSeedIndex.Value == item.ItemId
+                            || (crop.whichForageCrop.Value == item.ItemId && CommonHelper.IsItemId(crop.whichForageCrop.Value, allowZero: false))
+                        );
+
+                    if (isValidCrop)
+                        cropsPlanted++;
+
+                    return true;
+                });
+
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_Crops(count: cropsPlanted));
+            }
+
+            // wild tree seeds planted
+            if (obj?.IsWildTreeSapling() is true)
+            {
+                int seedsPlanted = 0;
+                Utility.ForEachLocation(location =>
+                {
+                    if (!this.IsLocationPlantable(location))
+                        return true; // ignore wild trees spawned in non-plantable locations
+
+                    foreach (TerrainFeature terrainFeature in location.terrainFeatures.Values)
+                    {
+                        if (terrainFeature is Tree { stump.Value: false } tree && ItemRegistry.QualifyItemId(tree.GetData()?.SeedItemId) == item.QualifiedItemId)
+                            seedsPlanted++;
+                    }
+
+                    return true;
+                });
+
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_WildTrees(count: seedsPlanted));
+            }
+
+            // fruit tree saplings planted
+            if (obj?.IsFruitTreeSapling() is true)
+            {
+                int saplingsPlanted = 0;
+                Utility.ForEachLocation(location =>
+                {
+                    if (!this.IsLocationPlantable(location))
+                        return true; // ignore "wild" fruit trees spawned on non-plantable locations by mods
+
+                    foreach (TerrainFeature terrainFeature in location.terrainFeatures.Values)
+                    {
+                        if (terrainFeature is FruitTree { stump.Value: false } fruitTree && fruitTree.treeId.Value == item.ItemId)
+                            saplingsPlanted++;
+                    }
+
+                    return true;
+                });
+
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_FruitTrees(count: saplingsPlanted));
+            }
+
+            // tea bushes planted
+            if (obj?.IsTeaSapling() is true)
+            {
+                int bushesPlanted = 0;
+                Utility.ForEachLocation(location =>
+                {
+                    foreach (Bush bush in this.GetEveryBushInLocation(location))
+                    {
+                        if (item.QualifiedItemId == this.GetSaplingQualifiedIdForBush(bush))
+                            bushesPlanted++;
+                    }
+
+                    return true;
+                });
+
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_Bushes(count: bushesPlanted));
+            }
+
             // times crafted
             RecipeModel[] recipes = this.GameHelper
                 .GetRecipes()
@@ -1087,6 +1169,51 @@ internal class ItemSubject : BaseSubject
             .GetIngredientsFromBundle(bundle, item)
             .Where(p => this.IsIngredientNeeded(bundle, p))
             .Sum(p => p.Stack);
+    }
+
+    /// <summary>Get whether this location is normally plantable by the farmer.</summary>
+    /// <param name="location">The location to check.</param>
+    private bool IsLocationPlantable(GameLocation location)
+    {
+        return
+            location.GetData()?.CanPlantHere
+            ?? location.IsFarm;
+    }
+
+    /// <summary>Get the qualified item ID for the sapling which produces the given bush, if any.</summary>
+    /// <param name="bush">The bush for which to get a sapling item ID.</param>
+    private string? GetSaplingQualifiedIdForBush(Bush bush)
+    {
+        // modded bush from Custom Bush
+        if (this.GameHelper.CustomBush.IsLoaded && this.GameHelper.CustomBush.TryGetCustomBush(bush, out string? id))
+            return id;
+
+        // vanilla bush
+        return bush.size.Value == Bush.greenTeaBush
+            ? "(O)251"
+            : null;
+    }
+
+    /// <summary>Get every bush in a location, either planted in the ground (for a plantable location) or planted in garden pots (for any location).</summary>
+    /// <param name="location">The location to scan for bushes.</param>
+    private IEnumerable<Bush> GetEveryBushInLocation(GameLocation location)
+    {
+        // planted in the ground
+        if (this.IsLocationPlantable(location))
+        {
+            foreach (TerrainFeature terrainFeature in location.terrainFeatures.Values)
+            {
+                if (terrainFeature is Bush bush)
+                    yield return bush;
+            }
+        }
+
+        // planted in garden pots
+        foreach (SObject obj in location.Objects.Values)
+        {
+            if (obj is IndoorPot pot && pot.bush.Value is not null)
+                yield return pot.bush.Value;
+        }
     }
 
     /// <summary>The basic metadata for a recipe.</summary>
