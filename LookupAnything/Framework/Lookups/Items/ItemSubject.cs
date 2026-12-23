@@ -412,7 +412,7 @@ internal class ItemSubject : BaseSubject
                     }
                     return true;
                 });
-                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_CropCount_Summary(count: cropsPlanted));
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_Crops(count: cropsPlanted));
             }
 
             // wild tree seeds planted
@@ -436,7 +436,7 @@ internal class ItemSubject : BaseSubject
                     }
                     return true;
                 });
-                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_WildTreeCount_Summary(count: seedsPlanted));
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_WildTrees(count: seedsPlanted));
             }
 
             // fruit tree saplings planted
@@ -460,7 +460,7 @@ internal class ItemSubject : BaseSubject
                     }
                     return true;
                 });
-                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_FruitTreeCount_Summary(count: saplingsPlanted));
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_FruitTrees(count: saplingsPlanted));
             }
 
             if (obj?.IsTeaSapling() is true)
@@ -477,7 +477,7 @@ internal class ItemSubject : BaseSubject
                     }
                     return true;
                 });
-                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_BushCount_Summary(count: bushesPlanted));
+                yield return new GenericField(I18n.Item_NumberPlanted(), I18n.Item_NumberPlanted_Bushes(count: bushesPlanted));
             }
 
             // times crafted

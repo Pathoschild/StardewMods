@@ -385,12 +385,12 @@
     "item.recipes-for-machine.too-complex": "Some machine rules are too dynamic to display.",
     "item.number-owned.summary": "you own {{count}} of these",
     "item.number-owned-flavored.summary": "you own {{count}} ({{name}}) or {{baseCount}} ({{baseName}}) of these", // e.g. "you own 5 (Sturgeon Roe) or 20 (Roe) of these"
+    "item.number-planted.crops": "you have {{count}} of this crop planted",
+    "item.number-planted.fruit-trees": "you have {{count}} of this fruit tree planted",
+    "item.number-planted.wild-trees": "you have {{count}} of this tree planted",
+    "item.number-planted.bushes": "you have {{count}} of this bush planted",
     "item.number-crafted.summary": "you made {{count}} of these",
     "item.internal-id.summary": "{{itemId}} (globally unique 'qualified ID': {{qualifiedItemId}})",
-    "item.crop-count.summary": "you have {{count}} of this crop planted",
-    "item.fruit-tree-count.summary": "you have {{count}} of this fruit tree planted",
-    "item.wild-tree-count.summary": "you have {{count}} of this tree planted",
-    "item.bush-count.summary": "you have {{count}} of this bush planted",
 
 
     /*********
