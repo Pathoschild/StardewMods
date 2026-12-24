@@ -11,7 +11,7 @@
     // default category names
     "default-category.cabin-owned": "Cabana ({{owner}})",
     "default-category.cabin-unowned": "Cabana (vazia)",
-    "default-category.cellar-owned": "Cellar ({{owner}})", // TODO
+    "default-category.cellar-owned": "Adega ({{owner}})",
     "default-category.cellar-unowned": "Cellar #{{cellarNumber}}", // TODO
     "default-category.farmhouse": "Farmhouse", // TODO
     "default-category.island-farmhouse": "Island Farmhouse", // TODO
