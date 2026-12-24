@@ -12,9 +12,9 @@
     "default-category.cabin-owned": "Cabana ({{owner}})",
     "default-category.cabin-unowned": "Cabana (vazia)",
     "default-category.cellar-owned": "Adega ({{owner}})",
-    "default-category.cellar-unowned": "Cellar #{{cellarNumber}}", // TODO
-    "default-category.farmhouse": "Farmhouse", // TODO
-    "default-category.island-farmhouse": "Island Farmhouse", // TODO
+    "default-category.cellar-unowned": "Adega #{{cellarNumber}}",
+    "default-category.farmhouse": "Casa da Fazenda",
+    "default-category.island-farmhouse": "Casa da Fazenda da Ilha",
     "default-category.duplicate": "{{locationName}} #{{number}}",
 
     // edit-chest labels
