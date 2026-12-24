@@ -40,9 +40,8 @@
     "button.reset": "padrão",
 
     // chest search menu
-    // TODO
-    "search-box.chest-name": "Search Chest Name:",
-    "search-box.item-name": "Search Items:",
+    "search-box.chest-name": "Pesquisar Baú:",
+    "search-box.item-name": "Pesquisar Itens:",
 
 
     /**********
