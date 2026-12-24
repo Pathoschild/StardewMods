@@ -11,10 +11,10 @@
     // default category names
     "default-category.cabin-owned": "Cabana ({{owner}})",
     "default-category.cabin-unowned": "Cabana (vazia)",
-    "default-category.cellar-owned": "Cellar ({{owner}})", // TODO
-    "default-category.cellar-unowned": "Cellar #{{cellarNumber}}", // TODO
-    "default-category.farmhouse": "Farmhouse", // TODO
-    "default-category.island-farmhouse": "Island Farmhouse", // TODO
+    "default-category.cellar-owned": "Adega ({{owner}})",
+    "default-category.cellar-unowned": "Adega #{{cellarNumber}}",
+    "default-category.farmhouse": "Casa da Fazenda",
+    "default-category.island-farmhouse": "Casa da Fazenda da Ilha",
     "default-category.duplicate": "{{locationName}} #{{number}}",
 
     // edit-chest labels
@@ -40,9 +40,8 @@
     "button.reset": "padrão",
 
     // chest search menu
-    // TODO
-    "search-box.chest-name": "Search Chest Name:",
-    "search-box.item-name": "Search Items:",
+    "search-box.chest-name": "Pesquisar Baú:",
+    "search-box.item-name": "Pesquisar Itens:",
 
 
     /**********
@@ -135,12 +134,11 @@
     "config.hold-to-scroll-chests.name": "Segurar para rolar baús",
     "config.hold-to-scroll-chests.desc": "Teclas que, ao serem mantidas pressionadas, permitem rolar a lista de baús com a roda do mouse.",
 
-    // TODO
-    "config.open-search-menu.name": "Open Search Menu",
-    "config.open-search-menu.desc": "While viewing a chest UI, the keys which open the search menu for all chests.",
+    "config.open-search-menu.name": "Abrir menu de pesquisa",
+    "config.open-search-menu.desc": "Ao visualizar a interface de um baú, as teclas que abrem o menu de pesquisa para todos os baús.",
 
-    "config.search-menu-preview.name": "Search Menu Preview Chest",
-    "config.search-menu-preview.desc": "While viewing the search UI, the keys which can be held to show a preview tooltip of the hovered chest's contents.",
+    "config.search-menu-preview.name": "Menu de pesquisa: pré-visualizar baú",
+    "config.search-menu-preview.desc": "Ao visualizar a interface de pesquisa, as teclas que podem ser mantidas pressionadas para exibir uma dica com uma prévia do conteúdo do baú sobre o qual o cursor está posicionado.",
 
 
     /*********
