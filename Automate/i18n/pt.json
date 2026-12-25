@@ -20,8 +20,7 @@
     "config.connector.desc": "Define se {{itemName}} conecta máquinas e baús .",
     "config.custom-connectors.name": "Conectores Customizados",
 
-    // TODO
-    "config.custom-connectors.desc": "The items which connect adjacent machines together. You can specify either the internal English name (like \"Wood Path\") or qualified item ID (like \"(O)405\"), and list multiple items with commas.", // note: connector names must be English even when playing in other languages
+    "config.custom-connectors.desc": "Os itens que conectam máquinas adjacentes. Você pode especificar o nome interno em inglês (como \"Wood Path\") ou o ID completo do item (como \"(O)405\"), e listar vários itens separando-os por vírgulas.", // note: connector names must be English even when playing in other languages
 
     // Junimo hut options
     "config.title.junimo-huts": "Comportamento das cabanas de Junimo",
@@ -32,11 +31,10 @@
     "config.junimo-hut-seeds.name": "Sementes",
     "config.junimo-hut-seeds.desc": "O que as cabanas de Junimo devem fazer com itens de sementes. 'Auto-detecção' irá ignorá-los se o mod Better Junimos estiver instalado, caso contrário, irá movê-los da cabana para os baús conectados.",
 
-    // TODO
-    "config.junimo-hut-move-items-into-hut.name": "Move item IDs into hut",
-    "config.junimo-hut-move-items-into-hut.desc": "The items which should be moved into Junimo huts (regardless of other fields like {{gemFieldName}}). This is a comma-delimited list of qualified item IDs (as shown by the Lookup Anything mod in its 'internal ID' field).",
-    "config.junimo-hut-ignore-items.name": "Ignore item IDs",
-    "config.junimo-hut-ignore-items.desc": "The items which should be ignored (not moved regardless of other fields like {{gemFieldName}}). This is a comma-delimited list of qualified item IDs (as shown by the Lookup Anything mod in its 'internal ID' field).",
+    "config.junimo-hut-move-items-into-hut.name": "Mover os IDs dos itens para dentro da cabana",
+    "config.junimo-hut-move-items-into-hut.desc": "Os itens que devem ser movidos para as cabanas de Junimo (independentemente de outros campos, como {{gemFieldName}}). Trata-se de uma lista, separada por vírgulas, de IDs completos de itens (conforme exibido pelo mod Lookup Anything no campo 'internal ID').",
+    "config.junimo-hut-ignore-items.name": "Ignorar IDs de item",
+    "config.junimo-hut-ignore-items.desc": "Os itens que devem ser ignorados (não movidos, independentemente de outros campos, como {{gemFieldName}}). Trata-se de uma lista, separada por vírgulas, de IDs completos de itens (conforme exibido pelo mod Lookup Anything no campo 'internal ID').",
 
     // Junimo hut dropdown values
     "config.junimo-huts.auto-detect": "Auto-detecção",
@@ -49,9 +47,9 @@
     "config.default-chest-override.name": "Comportamento padrão",
     "config.default-chest-override.desc": "Define se os baús devem estar habilitados ou desabilitados por padrão (exceto os escolhidos abaixo). Baús habilitados automaticamente serão conectados à máquinas, e os desabilitados serão ignorados.",
     "config.chest-override.name": "{{chestName}}",
-    "config.chest-override.name.take-only": "{{chestName}} (take items only)", // TODO
+    "config.chest-override.name.take-only": "{{chestName}} (apenas retirada de itens)",
     "config.chest-override.desc": "Define se os items de {{chestName}} ser habilitados como baús. Veja a dica em '{{defaultBehaviorField}}'.",
-    "config.chest-override.desc.take-only": "{{description}} (When enabled, this chest type only allows taking items out of the chest.)", // TODO // {{description}} contains the previous translation line
+    "config.chest-override.desc.take-only": "{{description}} (Quando habilitado, este tipo de baú permite apenas a retirada de itens dele.)", // {{description}} contains the previous translation line
     "config.chest-override.values.default": "Padrão",
     "config.chest-override.values.enabled": "Habilitado",
     "config.chest-override.values.disabled": "Desabilitado",

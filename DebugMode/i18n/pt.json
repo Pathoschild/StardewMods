@@ -8,11 +8,11 @@
     "label.menu": "menu",
     "label.submenu": "submenu",
     "label.minigame": "minijogo",
-    "label.dialogue": "dialogue", // TODO
+    "label.dialogue": "diálogo",
     "label.event-id": "ID do evento",
     "label.event-script": "script do evento",
     "label.festival-name": "festival",
-    "label.shop-id": "shop ID", // TODO
+    "label.shop-id": "ID da loja",
     "label.song": "canção",
 
 
@@ -35,7 +35,6 @@
     /*********
     ** Iconic Framework icon
     *********/
-    // TODO
     "icon.toggle-debug-mode.name": "Debug Mode",
-    "icon.toggle-debug-mode.desc": "Toggle Debug Mode"
+    "icon.toggle-debug-mode.desc": "Alternar modo de depuração"
 }
