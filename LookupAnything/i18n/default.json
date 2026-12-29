@@ -365,6 +365,8 @@
     "item.contents.placed": "{{name}} placed",
     "item.contents.ready": "{{name}} ready",
     "item.contents.partial": "{{name}} in {{time}}",
+    "item.contents.tomorrow": "{{name}} tomorrow",
+    "item.contents.in-x-days": "{{name}} in {{count}} days ({{date}})",
     "item.undiscovered-gift-taste": "{{count}} unrevealed villagers",
     "item.undiscovered-gift-taste-appended": ", and {{count}} unrevealed villagers",
     "item.needed-for.community-center": "community center ({{bundles}})",

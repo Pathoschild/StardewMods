@@ -368,6 +368,8 @@
     "item.contents.placed": "{{name}} colocado",
     "item.contents.ready": "{{name}} pronto",
     "item.contents.partial": "{{name}} em {{time}}",
+    "item.contents.tomorrow": "{{name}} amanhã",
+    "item.contents.in-x-days": "{{name}} em {{count}} dias ({{date}})",
     "item.undiscovered-gift-taste": "{{count}} cidadãos não revelados",
     "item.undiscovered-gift-taste-appended": ", e {{count}} cidadãos não revelados",
     "item.needed-for.community-center": "Centro Comunitário ({{bundles}})",

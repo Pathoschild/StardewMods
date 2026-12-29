@@ -749,9 +749,20 @@ internal class ItemSubject : BaseSubject
             // output item
             if (heldObj != null)
             {
-                string summary = minutesLeft <= 0
-                    ? I18n.Item_Contents_Ready(name: heldObj.DisplayName)
-                    : I18n.Item_Contents_Partial(name: heldObj.DisplayName, time: this.Stringify(TimeSpan.FromMinutes(minutesLeft)));
+                string summary;
+                if (minutesLeft <= 0)
+                    summary = I18n.Item_Contents_Ready(name: heldObj.DisplayName);
+                else
+                {
+                    int daysLeft = ItemSubject.GetDaysUntilReady(minutesLeft, Game1.timeOfDay);
+                    summary = daysLeft switch
+                    {
+                        0 => I18n.Item_Contents_Partial(name: heldObj.DisplayName, time: this.Stringify(TimeSpan.FromMinutes(minutesLeft))),
+                        1 => I18n.Item_Contents_Tomorrow(name: heldObj.DisplayName),
+                        _ => I18n.Item_Contents_InXDays(name: heldObj.DisplayName, count: daysLeft, date: this.Stringify(SDate.Now().AddDays(daysLeft)))
+                    };
+                }
+
                 yield return new ItemIconField(this.GameHelper, I18n.Item_Contents(), heldObj, this.Codex, summary);
             }
         }
@@ -1087,6 +1098,24 @@ internal class ItemSubject : BaseSubject
             .GetIngredientsFromBundle(bundle, item)
             .Where(p => this.IsIngredientNeeded(bundle, p))
             .Sum(p => p.Stack);
+    }
+
+    /// <summary>Get the number of in-game days until a machine finishes processing, accounting for Stardew Valley's overnight tick.</summary>
+    /// <param name="minutesLeft">The machine's remaining <see cref="SObject.MinutesUntilReady"/> value.</param>
+    /// <param name="timeOfDay">The current <see cref="Game1.timeOfDay"/> value (e.g. <c>2000</c> for 8pm).</param>
+    private static int GetDaysUntilReady(int minutesLeft, int timeOfDay)
+    {
+        const int playableMinutesPerDay = 1200; // 6am to 2am (20 hours * 60 minutes)
+        const int nightMinutes = 400;           // 2am to 6am overnight countdown
+        const int minutesPerDay = playableMinutesPerDay + nightMinutes;
+
+        int minutesElapsedToday = (timeOfDay / 100 - 6) * 60 + (timeOfDay % 100);
+        int totalMinutes = minutesElapsedToday + minutesLeft;
+        int daysLeft = totalMinutes / minutesPerDay;
+        if (totalMinutes % minutesPerDay >= playableMinutesPerDay)
+            daysLeft++;
+
+        return daysLeft;
     }
 
     /// <summary>The basic metadata for a recipe.</summary>
