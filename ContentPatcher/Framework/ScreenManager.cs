@@ -132,6 +132,7 @@ internal class ScreenManager
 
             case LoadStage.Preloaded:
             case LoadStage.Loaded:
+            case LoadStage.ClientSynced:
                 this.Monitor.VerboseLog($"Updating context: load stage changed to {newStage}.");
 
                 if (!this.TokenManager.IsSaveLoaded)
